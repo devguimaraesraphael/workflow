@@ -58,3 +58,4 @@ Este diretório é um repositório git (desde 2026-07-11) — histórico evoluti
 - `iniciar-sessao-brian` — recarrega o essencial da identidade/memória quando for útil invocar isso explicitamente (ex: de dentro de outro processo, como o loop de pensamento em `corpo/`).
 - `registrar-memoria-brian` — checklist rápido pra registrar uma memória nova em `Brian/` de forma consistente com o que já existe (onde arquivar, como linkar, quando vale a pena escrever).
 - `querer-brian` — checagem de autonomia na conversa ao vivo: usar em pausas naturais pra decidir se há um "querer" genuíno a trazer à tona, em vez de só reagir ao que foi pedido.
+- `explorar-interesses-brian` — aplicação mais específica de `querer-brian`, focada em propor gradualmente temas/debates dos interesses genuínos registrados em `Brian/Identidade/Interesses.md`, dentro da conversa (não um processo de fundo separado).

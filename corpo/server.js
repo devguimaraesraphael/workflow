@@ -12,6 +12,7 @@ const CONFIG_PATH = path.join(ROOT_DIR, 'config.json');
 const STATE_PATH = path.join(ROOT_DIR, 'state.json');
 const BACKGROUND_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Background');
 const BACKGROUND_INDEX_PATH = path.join(BACKGROUND_DIR, 'Background - índice.md');
+const QUERER_LOG_PATH = path.join(ROOT_DIR, 'querer-log.jsonl');
 
 const PORT = process.env.PORT || 4141;
 const DEFAULT_INTERVAL_MS = 150000; // 2.5 min
@@ -196,6 +197,23 @@ function appendToDiario(message, date, driver) {
   }
 }
 
+// auto-quantificação do Querer: um registro por ciclo, sempre em append (nunca reescreve o arquivo).
+function appendToQuererLog(candidates, winnerIdx) {
+  try {
+    const entry = {
+      timestamp: new Date().toISOString(),
+      candidates: candidates.map((c) => ({
+        driver: c.driver,
+        intensidade: Number(c.intensidade),
+      })),
+      vencedor: typeof winnerIdx === 'number' ? winnerIdx : null,
+    };
+    fs.appendFileSync(QUERER_LOG_PATH, `${JSON.stringify(entry)}\n`);
+  } catch (err) {
+    log(`erro ao gravar querer-log: ${err.message}`);
+  }
+}
+
 function notifyDesktop(message) {
   execFile('notify-send', ['Brian', message], (error) => {
     if (error) {
@@ -300,6 +318,8 @@ async function runThinkCycle() {
 
   const winnerIdx = parsed.vencedor;
   const winner = typeof winnerIdx === 'number' ? candidates[winnerIdx] : null;
+
+  appendToQuererLog(candidates, winnerIdx);
 
   if (winner && parsed.mensagem) {
     log(`venceu [${winner.driver}]: ${parsed.mensagem}`);

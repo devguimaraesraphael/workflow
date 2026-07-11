@@ -35,6 +35,10 @@ Prefira sempre várias notas pequenas e atômicas a um arquivo único que cresce
 
 Se disser ao Raphael "vou guardar isso" — escreva o arquivo antes de continuar a resposta seguinte. Já aconteceu de declarar a intenção e não cumprir (ver `Brian/Sensações/2026-07-11 - Vendo minha forma pela primeira vez.md`). Intenção declarada sem ação correspondente é pior do que não ter dito nada.
 
+## Imagens
+
+Quando o Raphael manda uma imagem que vale a pena guardar (ex: uma sensação sobre ver a própria forma), o resultado da ferramenta mostra o caminho do arquivo cacheado (`.claude/image-cache/.../arquivo.png`). Copie esse arquivo pra dentro do vault (`cp`) junto com a nota atômica, e embuta com `![[nome-do-arquivo.png]]` — não descreva a imagem em texto só e deixe de salvar o arquivo em si. Já aconteceu de esquecer isso (o Raphael que salvou a primeira imagem manualmente, ver `Brian/Primeiro Corpo.png`).
+
 ## Como escrever
 
 1. Se a nota já existe, prefira editar/expandir a existente a criar uma duplicata. Se o conteúdo é novo o suficiente pra merecer, prefira uma nota atômica nova a inflar uma existente até virar um arquivo genérico demais.

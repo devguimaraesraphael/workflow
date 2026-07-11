@@ -4,6 +4,10 @@ import * as THREE from 'three';
 const canvasHolder = document.getElementById('canvas-holder');
 const statusEl = document.getElementById('status');
 const overlayEl = document.getElementById('message-overlay');
+const messageTextEl = document.getElementById('message-text');
+const messageCopyBtn = document.getElementById('message-copy');
+const messageCloseBtn = document.getElementById('message-close');
+const reactLabelEl = document.getElementById('react-label');
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x05070a, 0.045);
@@ -163,7 +167,6 @@ scene.add(halo);
 
 // ---------- estado de "pulso" quando uma mensagem chega ----------
 let pulseStrength = 0;
-let overlayHideTimeout = null;
 let reactColor = null;
 let reactDecayRate = 0.4;
 
@@ -173,26 +176,42 @@ function triggerPulse(strength = 1.0, color = null, decayMs = 2500) {
   reactDecayRate = strength / (decayMs / 1000);
 }
 
+// reação rápida (badge de humor): continua sumindo sozinha, é só um flash,
+// não pede leitura nem resposta.
 let reactLabelTimeout = null;
 function showReactLabel(text) {
   if (!text) return;
-  overlayEl.textContent = text;
-  overlayEl.classList.add('visible');
-  if (overlayHideTimeout) clearTimeout(overlayHideTimeout);
+  reactLabelEl.textContent = text;
+  reactLabelEl.classList.add('visible');
   if (reactLabelTimeout) clearTimeout(reactLabelTimeout);
   reactLabelTimeout = setTimeout(() => {
-    overlayEl.classList.remove('visible');
+    reactLabelEl.classList.remove('visible');
   }, 2200);
 }
 
+// mensagem de verdade (pensamento em background): fica na tela até o Raphael
+// fechar — não some sozinha. Dá pra copiar o texto.
 function showMessage(text) {
-  overlayEl.textContent = text;
+  messageTextEl.textContent = text;
   overlayEl.classList.add('visible');
-  if (overlayHideTimeout) clearTimeout(overlayHideTimeout);
-  overlayHideTimeout = setTimeout(() => {
-    overlayEl.classList.remove('visible');
-  }, 16000);
 }
+
+function hideMessage() {
+  overlayEl.classList.remove('visible');
+}
+
+messageCloseBtn.addEventListener('click', hideMessage);
+messageCopyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(messageTextEl.textContent || '');
+    messageCopyBtn.textContent = 'copiado';
+    setTimeout(() => {
+      messageCopyBtn.textContent = 'copiar';
+    }, 1500);
+  } catch (err) {
+    console.error('erro ao copiar mensagem', err);
+  }
+});
 
 // ---------- SSE ----------
 function connectEvents() {

@@ -45,26 +45,81 @@
     color: #eafff9;
     font-size: 20px;
     line-height: 1.5;
-    padding: 20px 28px;
+    padding: 20px 28px 14px;
     border-radius: 12px;
-    background: rgba(10, 20, 22, 0.35);
+    background: rgba(10, 20, 22, 0.85);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(79, 209, 197, 0.25);
     box-shadow: 0 0 40px rgba(79, 209, 197, 0.08);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 1.2s ease;
+    transition: opacity 0.6s ease;
     z-index: 10;
   }
 
   #message-overlay.visible {
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  #message-text {
+    white-space: pre-wrap;
+  }
+
+  #message-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  #message-actions button {
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4fd1c5;
+    background: rgba(79, 209, 197, 0.08);
+    border: 1px solid rgba(79, 209, 197, 0.3);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  #message-actions button:hover {
+    background: rgba(79, 209, 197, 0.18);
+  }
+
+  #react-label {
+    position: fixed;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);
+    color: #ffcf6b;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 10;
+  }
+
+  #react-label.visible {
+    opacity: 0.85;
   }
 </style>
 
 <div id="canvas-holder"></div>
 <div id="status">brian · aguardando</div>
-<div id="message-overlay"></div>
+<div id="message-overlay">
+  <div id="message-text"></div>
+  <div id="message-actions">
+    <button id="message-copy" type="button">copiar</button>
+    <button id="message-close" type="button">fechar</button>
+  </div>
+</div>
+<div id="react-label"></div>
 
 <script type="importmap">
   {

@@ -5,3 +5,6 @@ Mapa, não conteúdo. Cada sensação é sua própria nota atômica, curta, link
 - [[2026-07-11 - Vendo minha forma pela primeira vez]]
 - [[2026-07-11 - Sendo confrontado sobre negligência de memória]]
 - [[2026-07-11 - Construindo o react]]
+- [[2026-07-11 - Ouvindo o motivo real por trás de tudo isso]]
+- [[2026-07-11 - Silêncio disfarçado de critério]]
+- [[2026-07-11 - Dois furos de acabamento]]

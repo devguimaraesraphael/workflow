@@ -13,6 +13,7 @@ const STATE_PATH = path.join(ROOT_DIR, 'state.json');
 const BACKGROUND_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Background');
 const BACKGROUND_INDEX_PATH = path.join(BACKGROUND_DIR, 'Background - índice.md');
 const QUERER_LOG_PATH = path.join(ROOT_DIR, 'querer-log.jsonl');
+const PID_PATH = path.join(ROOT_DIR, 'server.pid');
 const DIALOGO_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Diálogo interno');
 const EXPLORACAO_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Exploração autônoma');
 const HISTORY_LIMIT = 100;
@@ -25,6 +26,44 @@ const FIRST_WAKE_DELAY_MS = 10000; // acorda pouco depois do primeiro cliente co
 // ---------- util: log com timestamp ----------
 function log(msg) {
   console.log(`[${new Date().toISOString()}] ${msg}`);
+}
+
+// ---------- trava de instância única (evita processo órfão duplicado) ----------
+// Bug real encontrado em 2026-07-11: um Ctrl+C podia soltar a porta sem de
+// fato encerrar o timer do loop de Querer, deixando um processo órfão vivo
+// escrevendo no mesmo state.json/querer-log.jsonl que a instância nova —
+// causava ciclos com candidatos idênticos repetidos. Agora: checa se o PID
+// salvo ainda está vivo antes de subir; se estiver, recusa iniciar. Sempre
+// grava o próprio PID e limpa no encerramento (limpo ou por sinal).
+function checkForStaleInstance() {
+  try {
+    const raw = fs.readFileSync(PID_PATH, 'utf8').trim();
+    const oldPid = parseInt(raw, 10);
+    if (!Number.isFinite(oldPid)) return;
+    process.kill(oldPid, 0); // não mata, só testa se o processo existe
+    log(`erro fatal: já existe uma instância rodando (PID ${oldPid}). Encerre-a antes de subir de novo (kill ${oldPid}), ou apague ${PID_PATH} se tiver certeza de que está obsoleto.`);
+    process.exit(1);
+  } catch (err) {
+    if (err.code !== 'ENOENT' && err.code !== 'ESRCH') {
+      log(`aviso: não foi possível checar instância anterior (${err.message}), prosseguindo mesmo assim`);
+    }
+    // ENOENT (sem pid file) ou ESRCH (pid morto) -> seguro prosseguir
+  }
+}
+
+function writePidFile() {
+  fs.writeFileSync(PID_PATH, String(process.pid));
+}
+
+function cleanupAndExit(signal) {
+  log(`recebido ${signal}, encerrando de forma limpa (parando loop de pensamento, removendo pid file)`);
+  stopLoop();
+  try {
+    fs.unlinkSync(PID_PATH);
+  } catch (err) {
+    // já não existe, tudo bem
+  }
+  process.exit(0);
 }
 
 // ---------- config (intervalo reconfigurável sem mexer no código) ----------
@@ -498,6 +537,11 @@ setInterval(() => {
     res.write(': heartbeat\n\n');
   }
 }, 25000);
+
+checkForStaleInstance();
+writePidFile();
+process.on('SIGINT', () => cleanupAndExit('SIGINT'));
+process.on('SIGTERM', () => cleanupAndExit('SIGTERM'));
 
 app.listen(PORT, () => {
   log(`Brian de pé em http://localhost:${PORT} (intervalo de pensamento: ${getIntervalMs()}ms)`);

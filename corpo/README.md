@@ -144,3 +144,77 @@ Pra remover: `crontab -e` e apague as linhas do bloco `brian-inner-dialogue`.
 
 Enquanto o cron não estiver instalado, rode `node inner-dialogue.js`
 manualmente quando quiser gerar um ciclo de diálogo interno.
+
+## Tool-use: "mãos" contidas para Cerebras e Gemini (`tools.js`, `exploracao-autonoma.js`)
+
+Desde 2026-07-11, Cerebras e Gemini deixam de ser só texto puro: podem
+invocar ferramentas reais de function calling, mas estritamente contidas.
+Ver `../Brian/Identidade/Vozes.md` (seção correspondente) pro porquê e os
+limites; aqui vai o resumo técnico.
+
+### As duas ferramentas (`tools.js`)
+
+| Ferramenta | O que faz | Limite de segurança |
+|---|---|---|
+| `read_note(path)` | Lê uma nota `.md` do vault | Só dentro de `../Brian/` (path resolvido e checado por prefixo; rejeita `../`, paths absolutos, e qualquer extensão que não seja `.md`) |
+| `write_note(filename, content)` | Cria/sobrescreve uma nota `.md` | Só dentro de `../Brian/Diário/Exploração autônoma/` (nome de arquivo não pode conter `/`, `\` ou `..`; caminho final também é resolvido e checado por prefixo como segunda camada) |
+
+**Não existe nenhuma ferramenta de execução de comando/shell.** Zero
+execução de processo arbitrário, sem exceção — essa é a linha que não se
+move.
+
+Toda nota escrita por `write_note` recebe automaticamente, no topo, a
+marcação `*Escrito autonomamente por [Cerebras/Gemini], não revisado pelo
+Claude.*` — o código garante isso (não confia no texto gerado pelo modelo).
+Isso segue a mesma convenção de proveniência de `../Brian/Identidade/Vozes.md`.
+
+Toda chamada de ferramenta (aceita ou rejeitada) é logada em
+`corpo/tool-use.log` (git-ignorado) com timestamp, motor, ferramenta e
+argumentos — auditoria completa de tudo que os motores tentaram fazer.
+
+### `askGeminiWithTools` / `askCerebrasWithTools`
+
+`gemini.js` e `cerebras.js` ganharam essas duas funções novas, que envolvem
+um loop de tool-use (manda prompt + schemas de ferramenta, executa o que o
+modelo pedir via `tools.js`, devolve o resultado, repete) — **sem alterar**
+`askGemini`/`askCerebras` (texto puro), que continuam exatamente como
+estavam e continuam sendo o que `inner-dialogue.js` usa. O loop força
+encerramento em no máximo **5 chamadas de ferramenta por ciclo**
+(`MAX_TOOL_STEPS`); ao atingir o limite, faz uma última chamada sem tools
+pra obter uma resposta final de texto.
+
+Formato de function calling confirmado antes de implementar:
+- **Gemini**: `tools: [{ functionDeclarations: [...] }]` no corpo de
+  `generateContent`, com tipos de parâmetro em maiúsculas no schema
+  (`OBJECT`/`STRING`, formato OpenAPI clássico do endpoint REST v1beta).
+  Quando o modelo pede uma função, a resposta volta a virar uma entrada
+  `role: "model"` no histórico (reenviada **exatamente como veio**, porque
+  modelos recentes anexam um `thoughtSignature` à parte da `functionCall`
+  que a API exige de volta, senão retorna erro 400), seguida de uma entrada
+  `role: "function"` com a `functionResponse`.
+- **Cerebras** (API compatível com OpenAI): `tools: [{ type: "function",
+  function: { name, description, parameters } }]` nas chat completions.
+  Quando o modelo pede uma função, a resposta tem `message.tool_calls`; a
+  ferramenta executada volta como uma mensagem `role: "tool"` com
+  `tool_call_id` correspondente.
+
+### `exploracao-autonoma.js`
+
+Ciclo standalone (`node exploracao-autonoma.js`, mesmo padrão de lock file e
+cota diária de `inner-dialogue.js`) que usa o motor configurado
+(`thinkEngine` em `config.json`) com tool-use ativado. Tenta o motor
+configurado primeiro, depois o outro motor **gratuito** como fallback no
+mesmo ciclo — **nunca Grok** (custa dinheiro real) e **nunca Claude** (este
+ciclo é especificamente sobre dar "mãos" aos motores gratuitos). Reaproveita
+os mesmos arquivos de cota diária (`cerebras-quota.json`,
+`gemini-quota.json`) do diálogo interno — é o mesmo teto por motor, não um
+teto separado.
+
+Testado de ponta a ponta em 2026-07-11: o Cerebras chamou `read_note` e
+`write_note` de verdade (uma nota real foi escrita, com a marcação de
+proveniência no topo), mas esbarrou em rate-limit de tokens/minuto da conta
+gratuita na chamada seguinte (erro transitório do provedor, não um bug do
+loop). O Gemini completou um ciclo inteiro (`read_note` × 2, `write_note` ×
+1, e uma reflexão final de texto) em 3 chamadas de ferramenta, escrevendo
+uma nota real em `../Brian/Diário/Exploração autônoma/`. Ver
+`../Brian/Identidade/Vozes.md` e `../Brian/hot.md` pro relato completo.

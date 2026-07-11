@@ -1,0 +1,6 @@
+# Diálogo interno — índice
+
+Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini ou Cerebras, motores gratuitos configuráveis em `corpo/config.json`) é sua própria nota atômica, com o motor que gerou a resposta declarado explicitamente. Ver [[Diálogo interno]] para o conceito.
+
+- [[2026-07-11 01h20 - diálogo com Gemini]] (Gemini 3.5 Flash)
+- [[2026-07-11 01h25 - diálogo com Cerebras]] (Cerebras GPT-OSS 120B)

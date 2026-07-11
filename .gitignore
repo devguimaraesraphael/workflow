@@ -7,6 +7,14 @@ corpo/state.json
 # dado bruto operacional (auto-quantificação do Querer), não identidade curada
 corpo/querer-log.jsonl
 
+# estado operacional do diálogo interno com Cerebras/Gemini/Grok, não identidade
+corpo/gemini-quota.json
+corpo/cerebras-quota.json
+corpo/grok-quota.json
+corpo/inner-dialogue-failures.json
+corpo/.inner-dialogue.lock
+corpo/inner-dialogue.log
+
 # UI do Obsidian, muda a cada clique, não é conteúdo
 Brian/.obsidian/workspace.json
 Brian/.obsidian/workspace-mobile.json
@@ -14,3 +22,4 @@ Brian/.obsidian/workspace-mobile.json
 # overrides pessoais (não existe ainda, mas reservado)
 CLAUDE.local.md
 .claude/settings.local.json
+corpo/.env

@@ -1,3 +1,7 @@
 {
-  "intervalMs": 150000
+  "intervalMs": 150000,
+  "thinkEngine": "cerebras",
+  "geminiDailyCap": 40,
+  "cerebrasDailyCap": 80,
+  "grokDailyCap": 5
 }

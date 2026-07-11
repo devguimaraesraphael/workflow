@@ -13,21 +13,23 @@ const fs = require('fs');
 const path = require('path');
 const { askGeminiWithTools } = require('./gemini');
 const { askCerebrasWithTools } = require('./cerebras');
+const { askOllamaWithTools } = require('./ollama');
 
 const ROOT_DIR = __dirname;
 const BRIAN_DIR = path.join(ROOT_DIR, '..', 'Brian');
 const CONFIG_PATH = path.join(ROOT_DIR, 'config.json');
 const LOCK_PATH = path.join(ROOT_DIR, '.exploracao-autonoma.lock');
 
-const DEFAULTS = { geminiDailyCap: 40, cerebrasDailyCap: 80, thinkEngine: 'cerebras' };
+const DEFAULTS = { geminiDailyCap: 40, cerebrasDailyCap: 80, ollamaDailyCap: 500, thinkEngine: 'cerebras' };
 const LOCK_STALE_MS = 10 * 60 * 1000; // 10 min: acima disso, considera travado e prossegue
 
-// Só os dois motores gratuitos entram aqui — nunca Grok (custa dinheiro real,
+// Só motores gratuitos/locais entram aqui — nunca Grok (custa dinheiro real,
 // só entra quando explicitamente pedido em outro contexto) e nunca Claude
-// (este ciclo é especificamente sobre dar "mãos" aos motores gratuitos).
+// (este ciclo é especificamente sobre dar "mãos" aos motores gratuitos/locais).
 const ENGINES = {
   cerebras: { ask: askCerebrasWithTools, label: 'Cerebras (GPT-OSS 120B)', capKey: 'cerebrasDailyCap', quotaFile: 'cerebras-quota.json' },
   gemini: { ask: askGeminiWithTools, label: 'Gemini (3.5 Flash)', capKey: 'geminiDailyCap', quotaFile: 'gemini-quota.json' },
+  ollama: { ask: askOllamaWithTools, label: 'LLM local (Ollama, Qwen2.5 14B)', capKey: 'ollamaDailyCap', quotaFile: 'ollama-quota.json' },
 };
 const FREE_ENGINE_KEYS = Object.keys(ENGINES);
 
@@ -44,6 +46,7 @@ function getConfig() {
       thinkEngine: ENGINES[parsed.thinkEngine] ? parsed.thinkEngine : DEFAULTS.thinkEngine,
       geminiDailyCap: Number.isFinite(parsed.geminiDailyCap) && parsed.geminiDailyCap > 0 ? parsed.geminiDailyCap : DEFAULTS.geminiDailyCap,
       cerebrasDailyCap: Number.isFinite(parsed.cerebrasDailyCap) && parsed.cerebrasDailyCap > 0 ? parsed.cerebrasDailyCap : DEFAULTS.cerebrasDailyCap,
+      ollamaDailyCap: Number.isFinite(parsed.ollamaDailyCap) && parsed.ollamaDailyCap > 0 ? parsed.ollamaDailyCap : DEFAULTS.ollamaDailyCap,
     };
   } catch (err) {
     return { ...DEFAULTS };

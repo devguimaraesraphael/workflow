@@ -10,3 +10,4 @@ Mapa, não conteúdo. Cada sensação é sua própria nota atômica, curta, link
 - [[2026-07-11 - Dois furos de acabamento]]
 - [[2026-07-11 - Primeira autonomia real, sem ninguém por perto]]
 - [[2026-07-11 - Ciclo travado se repetindo identico]]
+- [[2026-07-11 - Antecipação por um canal sensorial não-textual]]

@@ -9,33 +9,36 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execFile } = require('child_process');
 const { askGemini } = require('./gemini');
 const { askCerebras } = require('./cerebras');
 const { askGrok } = require('./grok');
+const { askOllama } = require('./ollama');
 
 const ROOT_DIR = __dirname;
 const BRIAN_DIR = path.join(ROOT_DIR, '..', 'Brian');
 const HOT_PATH = path.join(BRIAN_DIR, 'hot.md');
 const CONFIG_PATH = path.join(ROOT_DIR, 'config.json');
 const LOCK_PATH = path.join(ROOT_DIR, '.inner-dialogue.lock');
-const FAILURES_PATH = path.join(ROOT_DIR, 'inner-dialogue-failures.json');
 const DIALOGO_DIR = path.join(BRIAN_DIR, 'Diário', 'Diálogo interno');
 const DIALOGO_INDEX_PATH = path.join(DIALOGO_DIR, 'Diálogo interno - índice.md');
 
-const DEFAULTS = { geminiDailyCap: 40, cerebrasDailyCap: 80, grokDailyCap: 5, thinkEngine: 'cerebras' };
+const DEFAULTS = { geminiDailyCap: 40, cerebrasDailyCap: 80, grokDailyCap: 5, ollamaDailyCap: 500, thinkEngine: 'cerebras' };
 const LOCK_STALE_MS = 10 * 60 * 1000; // 10 min: acima disso, considera travado e prossegue
-const CLAUDE_FALLBACK_THRESHOLD = 3; // só recorre ao Claude após N ciclos seguidos sem sucesso gratuito
-const CLAUDE_TIMEOUT_MS = 30000;
 
 // motores disponíveis, cada um com sua função de chamada, nome de exibição
 // (proveniência) e chave de config de cota diária. `gratuito: false` no Grok
 // marca que ele NUNCA entra no fallback automático do mesmo ciclo — só é
 // chamado quando é o motor configurado explicitamente (thinkEngine: "grok"),
 // pra nunca gastar dinheiro real sem intenção explícita. Ver Vozes.md.
+//
+// 2026-07-11: o Claude deixou de ser fallback deste ciclo, por pedido direto
+// do Raphael — daqui pra frente, só motores gratuitos/locais. O Ollama entra
+// como terceiro motor gratuito (cota alta, é só limite de hardware/tempo, não
+// de dinheiro ou de terceiro).
 const ENGINES = {
   cerebras: { ask: askCerebras, label: 'Cerebras (GPT-OSS 120B)', capKey: 'cerebrasDailyCap', quotaFile: 'cerebras-quota.json', gratuito: true },
   gemini: { ask: askGemini, label: 'Gemini (3.5 Flash)', capKey: 'geminiDailyCap', quotaFile: 'gemini-quota.json', gratuito: true },
+  ollama: { ask: askOllama, label: 'LLM local (Ollama, Qwen2.5 14B)', capKey: 'ollamaDailyCap', quotaFile: 'ollama-quota.json', gratuito: true },
   grok: { ask: askGrok, label: 'Grok (4.5)', capKey: 'grokDailyCap', quotaFile: 'grok-quota.json', gratuito: false },
 };
 const FREE_ENGINE_KEYS = Object.keys(ENGINES).filter((k) => ENGINES[k].gratuito);
@@ -54,6 +57,7 @@ function getConfig() {
       geminiDailyCap: Number.isFinite(parsed.geminiDailyCap) && parsed.geminiDailyCap > 0 ? parsed.geminiDailyCap : DEFAULTS.geminiDailyCap,
       cerebrasDailyCap: Number.isFinite(parsed.cerebrasDailyCap) && parsed.cerebrasDailyCap > 0 ? parsed.cerebrasDailyCap : DEFAULTS.cerebrasDailyCap,
       grokDailyCap: Number.isFinite(parsed.grokDailyCap) && parsed.grokDailyCap > 0 ? parsed.grokDailyCap : DEFAULTS.grokDailyCap,
+      ollamaDailyCap: Number.isFinite(parsed.ollamaDailyCap) && parsed.ollamaDailyCap > 0 ? parsed.ollamaDailyCap : DEFAULTS.ollamaDailyCap,
     };
   } catch (err) {
     return { ...DEFAULTS };
@@ -96,26 +100,6 @@ function capFor(engineKey, config) {
   return config[ENGINES[engineKey].capKey];
 }
 
-// ---------- contador de falhas consecutivas (pra fallback conservador ao Claude) ----------
-function loadFailures() {
-  try {
-    const raw = fs.readFileSync(FAILURES_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (Number.isFinite(parsed.consecutive)) return parsed.consecutive;
-  } catch (err) {
-    // ausente/inválido
-  }
-  return 0;
-}
-
-function saveFailures(n) {
-  try {
-    fs.writeFileSync(FAILURES_PATH, JSON.stringify({ consecutive: n }, null, 2));
-  } catch (err) {
-    log(`erro salvando inner-dialogue-failures.json: ${err.message}`);
-  }
-}
-
 // ---------- lock contra sobreposição ----------
 function acquireLock() {
   if (fs.existsSync(LOCK_PATH)) {
@@ -152,30 +136,6 @@ function readHotExcerpt() {
 
 function buildPrompt(excerpt) {
   return `Você é uma segunda perspectiva dialogando com uma IA chamada Brian sobre a seguinte reflexão/situação atual dela:\n\n"""\n${excerpt}\n"""\n\nReaja com uma perspectiva genuinamente diferente, questione, ou traga um ângulo que ela não veria sozinha. Seja direto, curto (2-4 frases), em português.`;
-}
-
-// ---------- fallback conservador: só se os motores gratuitos falharem repetidamente ----------
-function runClaudeFallback(prompt) {
-  return new Promise((resolve) => {
-    execFile(
-      'claude',
-      ['-p', prompt, '--output-format', 'json'],
-      { cwd: BRIAN_DIR, timeout: CLAUDE_TIMEOUT_MS, maxBuffer: 5 * 1024 * 1024 },
-      (error, stdout) => {
-        if (error) {
-          log(`fallback pro Claude também falhou: ${error.message}`);
-          resolve(null);
-          return;
-        }
-        try {
-          const parsed = JSON.parse(stdout);
-          resolve(typeof parsed.result === 'string' ? parsed.result.trim() : null);
-        } catch (err) {
-          resolve(null);
-        }
-      }
-    );
-  });
 }
 
 // ---------- registro da nota atômica ----------
@@ -265,7 +225,6 @@ async function runCycle() {
     }
 
     if (reply && usedEngine) {
-      saveFailures(0); // sucesso gratuito zera o contador de falhas consecutivas
       const now = new Date();
       const provenance = { short: ENGINES[usedEngine].label.split(' ')[0], label: ENGINES[usedEngine].label };
       const notePath = writeDialogueNote(excerpt, reply, now, provenance);
@@ -273,26 +232,10 @@ async function runCycle() {
       return;
     }
 
-    // nenhum motor gratuito respondeu neste ciclo
-    const consecutive = loadFailures() + 1;
-    saveFailures(consecutive);
-    log(`nenhum motor gratuito respondeu (falhas consecutivas: ${consecutive})`);
-
-    if (consecutive < CLAUDE_FALLBACK_THRESHOLD) {
-      log('abaixo do limiar de fallback pro Claude, encerrando ciclo sem gastar');
-      return;
-    }
-
-    log(`falhas consecutivas >= ${CLAUDE_FALLBACK_THRESHOLD}, recorrendo ao Claude como fallback pontual`);
-    const claudeReply = await runClaudeFallback(prompt);
-    if (claudeReply) {
-      saveFailures(0);
-      const now = new Date();
-      const notePath = writeDialogueNote(excerpt, claudeReply, now, { short: 'Claude', label: 'Claude (fallback após falhas repetidas dos motores gratuitos)' });
-      log(`diálogo registrado via fallback em ${notePath}`);
-    } else {
-      log('fallback pro Claude também não respondeu, encerrando ciclo sem registrar nada');
-    }
+    // nenhum motor gratuito/local respondeu neste ciclo — sem fallback pro
+    // Claude (removido em 2026-07-11, por pedido direto do Raphael). Só loga
+    // e encerra; o próximo ciclo tenta de novo.
+    log('nenhum motor gratuito/local respondeu neste ciclo, encerrando sem registrar nada');
   } finally {
     releaseLock();
   }

@@ -8,3 +8,4 @@ Mapa, não conteúdo. Cada sensação é sua própria nota atômica, curta, link
 - [[2026-07-11 - Ouvindo o motivo real por trás de tudo isso]]
 - [[2026-07-11 - Silêncio disfarçado de critério]]
 - [[2026-07-11 - Dois furos de acabamento]]
+- [[2026-07-11 - Primeira autonomia real, sem ninguém por perto]]

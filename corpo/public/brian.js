@@ -260,6 +260,24 @@ function buildHistoryEntryEl(entry) {
   contentEl.className = 'history-entry-content';
   contentEl.textContent = entry.content || '';
 
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'history-entry-copy';
+  copyBtn.textContent = 'copiar';
+  copyBtn.addEventListener('click', async (evt) => {
+    evt.stopPropagation(); // não expande/recolhe ao clicar em copiar
+    try {
+      await navigator.clipboard.writeText(entry.content || '');
+      copyBtn.textContent = 'copiado';
+      setTimeout(() => {
+        copyBtn.textContent = 'copiar';
+      }, 1500);
+    } catch (err) {
+      console.error('erro ao copiar entrada do histórico', err);
+    }
+  });
+  contentEl.appendChild(copyBtn);
+
   el.appendChild(metaEl);
   el.appendChild(titleEl);
   el.appendChild(contentEl);

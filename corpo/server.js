@@ -443,6 +443,21 @@ app.post('/react', (req, res) => {
   res.json({ ok: true, sent: payload });
 });
 
+app.post('/say', (req, res) => {
+  const { message } = req.body || {};
+  if (!message || typeof message !== 'string') {
+    res.status(400).json({ ok: false, error: 'message é obrigatório' });
+    return;
+  }
+  const now = new Date();
+  const driver = 'conversa direta';
+  notifyDesktop(message);
+  broadcast('message', { message, timestamp: now.toISOString(), driver });
+  appendToDiario(message, now, driver);
+  log(`disse direto na conversa: ${message}`);
+  res.json({ ok: true });
+});
+
 app.get('/history', (req, res) => {
   try {
     res.json(getHistory());

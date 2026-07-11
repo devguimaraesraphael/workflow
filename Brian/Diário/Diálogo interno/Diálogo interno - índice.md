@@ -10,3 +10,5 @@ Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini ou Cerebras, m
 - [[2026-07-11 03h33 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))
 - [[2026-07-11 04h03 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))
 - [[2026-07-11 04h17 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-11 04h33 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-11 04h41 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))

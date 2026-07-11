@@ -189,7 +189,7 @@ async function askCerebrasWithTools(prompt) {
           args = {};
         }
         log(`chamando ferramenta ${name} (passo ${steps}/${MAX_TOOL_STEPS})`);
-        const result = executeTool(name, args, ENGINE_LABEL);
+        const result = await executeTool(name, args, ENGINE_LABEL);
         messages.push({ role: 'tool', tool_call_id: call.id, content: result.message });
       }
     }

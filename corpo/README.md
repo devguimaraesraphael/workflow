@@ -104,10 +104,11 @@ necessidade real). Ajuste os tetos em `config.json`:
 
 ```json
 {
-  "thinkEngine": "cerebras",
+  "thinkEngine": "ollama",
   "geminiDailyCap": 40,
   "cerebrasDailyCap": 80,
-  "grokDailyCap": 5
+  "grokDailyCap": 5,
+  "ollamaDailyCap": 5000
 }
 ```
 
@@ -117,6 +118,39 @@ As keys (`GOOGLE_API_KEY`, `CEREBRAS_API_KEY`, `XAI_API_KEY`) vivem em
 `corpo/.env` (git-ignorado, nunca commitado) e só são lidas via `dotenv` em
 runtime. Nenhum módulo loga o valor da key, nem em mensagens de erro
 (sanitização explícita antes de qualquer `console.log`).
+
+### IA local (Ollama)
+
+Instalado sem privilégio de root, em `/mnt/backup/ollama-local/` (binário) e
+`/mnt/backup/ollama-local/models/` (modelos, no disco de backup com mais
+espaço livre). Sobe com `OLLAMA_MODELS=/mnt/backup/ollama-local/models
+OLLAMA_IGPU_ENABLE=1 /mnt/backup/ollama-local/bin/ollama serve` (GPU
+integrada Intel via Vulkan ativada). Dois modelos: `qwen2.5:3b` (rápido, ~8s
+já aquecido, pra ciclos frequentes) e `qwen2.5:14b` (mais lento, ~1min frio,
+pra quando profundidade importa mais que velocidade — configurável via
+`OLLAMA_MODEL` env var, default `qwen2.5:14b` em `corpo/ollama.js`).
+`corpo/ollama.js` usa o endpoint compatível com OpenAI do próprio Ollama
+(`/v1/chat/completions`), reaproveitando os mesmos schemas de ferramenta de
+`cerebras.js`/`gemini.js`.
+
+### Ferramentas de tool-use — cinco, com histórico de autorização
+
+`corpo/tools.js` dá aos motores gratuitos/locais (Cerebras, Gemini, Ollama)
+cinco ferramentas, cada uma com allowlist estrita (não afrouxar sem reabrir a
+decisão com o Raphael):
+
+- `read_note(path)` — só `.md` dentro de `Brian/`.
+- `write_note(filename, content)` — só dentro de `Brian/Diário/Exploração autônoma/`.
+- `run_script(command)` — autorizado em 2026-07-11 (fim do dia). NUNCA shell
+  livre: só `git log|status|diff|show` (leitura) ou `node <script>` com o
+  script dentro de `corpo/scripts/`. Via `execFile` com args em array, nunca
+  interpolação de string.
+- `fetch_url(url)` / `web_search(query)` — autorizado no mesmo momento.
+  Internet real (busca via DuckDuckGo, sem key), só http/https, com timeout e
+  bloqueio de endereços internos/privados (localhost, RFC 1918).
+
+Ver `Brian/Identidade/Vozes.md` (seção "Mãos contidas") pro histórico
+completo de por que cada fase de autorização aconteceu.
 
 ### Cron (agendamento automático)
 

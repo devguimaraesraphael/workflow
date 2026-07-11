@@ -1,8 +1,8 @@
 {
   "intervalMs": 150000,
-  "thinkEngine": "cerebras",
+  "thinkEngine": "ollama",
   "geminiDailyCap": 40,
   "cerebrasDailyCap": 80,
   "grokDailyCap": 5,
-  "ollamaDailyCap": 500
+  "ollamaDailyCap": 5000
 }

@@ -100,11 +100,21 @@ async function askOllamaWithTools(prompt) {
       const toolCalls = message.tool_calls;
       if (!Array.isArray(toolCalls) || toolCalls.length === 0) {
         const text = (message.content || '').trim();
-        if (!text) {
-          log('erro: resposta final sem conteúdo de texto');
+        if (text) {
+          return { text, steps };
+        }
+        // Qwen2.5 local às vezes encerra sem tool_calls e sem texto (resposta
+        // vazia de fato, não um erro de rede). Insiste uma vez, sem tools,
+        // pedindo explicitamente uma resposta em texto antes de desistir.
+        log('resposta final sem conteúdo de texto, forçando uma resposta em texto explícita');
+        messages.push({ role: 'user', content: 'Responda apenas em texto, sem chamar nenhuma ferramenta.' });
+        const retryData = await callChatCompletions(messages, null);
+        const retryText = (retryData?.choices?.[0]?.message?.content || '').trim();
+        if (!retryText) {
+          log('erro: segunda tentativa também sem conteúdo de texto');
           return null;
         }
-        return { text, steps };
+        return { text: retryText, steps };
       }
 
       messages.push({ role: 'assistant', content: message.content || null, tool_calls: toolCalls });
@@ -120,7 +130,7 @@ async function askOllamaWithTools(prompt) {
           args = {};
         }
         log(`chamando ferramenta ${name} (passo ${steps}/${MAX_TOOL_STEPS})`);
-        const result = executeTool(name, args, ENGINE_LABEL);
+        const result = await executeTool(name, args, ENGINE_LABEL);
         messages.push({ role: 'tool', tool_call_id: call.id, content: result.message });
       }
     }

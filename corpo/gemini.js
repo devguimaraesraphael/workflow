@@ -167,7 +167,7 @@ async function askGeminiWithTools(prompt) {
       steps += 1;
       const { name, args } = functionCallPart.functionCall;
       log(`chamando ferramenta ${name} (passo ${steps}/${MAX_TOOL_STEPS})`);
-      const result = executeTool(name, args, ENGINE_LABEL);
+      const result = await executeTool(name, args, ENGINE_LABEL);
 
       // registra a rodada do modelo EXATAMENTE como veio (não reconstruída):
       // modelos recentes anexam um `thoughtSignature` à parte da functionCall

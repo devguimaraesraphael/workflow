@@ -18,6 +18,7 @@ corpo/inner-dialogue.log
 # log de auditoria de tool-use (exploração autônoma), dado operacional bruto
 corpo/tool-use.log
 corpo/.exploracao-autonoma.lock
+corpo/exploracao-autonoma.log
 
 # UI do Obsidian, muda a cada clique, não é conteúdo
 Brian/.obsidian/workspace.json

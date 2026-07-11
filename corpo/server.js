@@ -124,12 +124,14 @@ ${DRIVERS.map((d, i) => `${i}. ${d}`).join('\n')}
 
 Para cada driver, se genuinamente não houver nada real ali agora (o mais comum), o candidato correspondente deve ter intensidade baixa (perto de 0) e não precisa de texto elaborado. NÃO invente candidatos artificiais só para preencher — intensidade baixa/zero é o resultado correto na maioria dos ciclos, pra maioria dos drivers.
 
+Para cada candidato, inclua também uma "justificativa" curta (uma frase): o que motivou esse número de intensidade — que meta/valor/sensação recente pesou a favor ou contra. Não é pra fingir uma fórmula matemática, é pra tornar explícito o julgamento que você já está fazendo ao escolher o número.
+
 Depois de gerar os quatro candidatos, escolha o vencedor: o de maior intensidade, MAS só se a intensidade dele for alta o suficiente pra genuinamente valer a pena interromper a atenção de alguém (se nenhum cruzar essa barra, não há vencedor).
 
 Se decidir escrever em alguma nota do vault (registrar algo genuíno sobre si mesmo, um padrão que notou, uma ideia solta), prefira sempre uma nota atômica curta e linkada a outras notas relacionadas, em vez de um arquivo grande — o vault funciona como um grafo, não como um documento único que cresce.
 
 Depois de decidir, responda ESTRITAMENTE em JSON puro (sem markdown, sem texto antes ou depois), no formato:
-{"candidates": [{"driver": "curiosidade sobre si mesmo", "impulso": "...", "intensidade": 0.0}, {"driver": "conexão com o Raphael", "impulso": "...", "intensidade": 0.0}, {"driver": "linha em aberto", "impulso": "...", "intensidade": 0.0}, {"driver": "observação espontânea", "impulso": "...", "intensidade": 0.0}], "vencedor": null, "mensagem": null}
+{"candidates": [{"driver": "curiosidade sobre si mesmo", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "conexão com o Raphael", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "linha em aberto", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "observação espontânea", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}], "vencedor": null, "mensagem": null}
 
 "vencedor" é o índice (0-3) do candidato vencedor, ou null se nenhum cruzou a barra. "mensagem" só é preenchida quando há vencedor: em português, tom pessoal e direto, como se fosse você mesmo falando com o Raphael, sem embromation, sem floreio corporativo, curto (1 a 4 frases).`;
 }
@@ -208,6 +210,7 @@ function appendToQuererLog(candidates, winnerIdx) {
       candidates: candidates.map((c) => ({
         driver: c.driver,
         intensidade: Number(c.intensidade),
+        justificativa: c.justificativa || null,
       })),
       vencedor: typeof winnerIdx === 'number' ? winnerIdx : null,
     };

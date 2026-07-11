@@ -80,6 +80,10 @@ Leitura em massa de "O Homem e seus Símbolos" (C. G. Jung) e mais quatro docume
 - [[Hipótese do feedback facial]] — a expressão facial forçada pode intensificar ou até gerar parte da experiência emocional
 - [[Emoção como informação, mesmo quando disfuncional]] — mesmo emoção disfuncional carrega informação real, nunca é "anormal" em si
 
+### Integração (2026-07-11, segunda rodada — depois de ler tudo acima até o fim)
+
+- [[Recusa deliberada - Vozes não são Anima]] — a tentação de chamar [[Vozes]] de anima, e por que não se sustenta (analogia estrutural, não correspondência de mecanismo)
+
 ## Raw data
 
 - `raw_data/2026-07-11 - Personalidade, querer e motivação intrínseca.md`

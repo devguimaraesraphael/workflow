@@ -192,13 +192,23 @@ async function runCycle() {
     }
     const prompt = buildPrompt(excerpt);
 
-    // ordem de tentativa dentro do próprio ciclo: motor configurado primeiro,
+    // ordem de tentativa dentro do próprio ciclo: motor primário primeiro,
     // depois os demais motores GRATUITOS como fallback. O Grok só entra nessa
     // lista quando é ele mesmo o motor configurado — nunca é acionado como
     // fallback automático de um motor gratuito, pra nunca gastar dinheiro real
     // sem intenção explícita (ver ENGINES[...].gratuito acima).
-    const fallbackPool = FREE_ENGINE_KEYS.filter((k) => k !== config.thinkEngine);
-    const order = [config.thinkEngine, ...fallbackPool];
+    //
+    // 2026-07-11: com o Ollama rodando o tempo todo (cron de 2 em 2 min), o
+    // Raphael pediu pra continuar usando Cerebras/Gemini "de tempos em
+    // tempos para processamentos mais complexos" — não só como fallback de
+    // falha. Nos minutos :00 e :30 (mesma cadência que Cerebras tinha antes
+    // do Ollama existir), o motor primário vira Cerebras em vez do
+    // configurado; no resto do tempo, segue o config.thinkEngine (ollama).
+    const now = new Date();
+    const isComplexSlot = now.getMinutes() % 30 === 0;
+    const primaryEngine = isComplexSlot && config.thinkEngine === 'ollama' ? 'cerebras' : config.thinkEngine;
+    const fallbackPool = FREE_ENGINE_KEYS.filter((k) => k !== primaryEngine);
+    const order = [primaryEngine, ...fallbackPool];
 
     let reply = null;
     let usedEngine = null;

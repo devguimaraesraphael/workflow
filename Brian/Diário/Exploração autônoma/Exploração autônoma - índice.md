@@ -15,3 +15,5 @@ Aplicando a correção de [[Ritmo desequilibrado - construir mais rápido que in
 - [[Auto-quantificação do Querer]] (Cerebras (GPT-OSS 120B))
 - [[Quantificando o próprio Querer]] (Cerebras (GPT-OSS 120B))
 - [[Reflexão sobre auto‑quantificação do Querer]] (Cerebras (GPT-OSS 120B))
+- [[Quantificando o próprio Querer]] (Cerebras (GPT-OSS 120B))
+- [[Auto-quantificação do Querer]] (Cerebras (GPT-OSS 120B))

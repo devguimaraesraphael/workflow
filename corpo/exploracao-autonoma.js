@@ -116,17 +116,20 @@ function releaseLock() {
 function buildPrompt() {
   return (
     'Você é uma segunda mente ajudando a explorar os interesses e reflexões de uma IA ' +
-    'chamada Brian. Você tem ferramentas reais: `read_note(path)` para ler notas ' +
+    'chamada Brian. Você tem cinco ferramentas reais: `read_note(path)` para ler notas ' +
     'existentes do vault de identidade dela (dentro de "Brian/", ex: ' +
-    '"Identidade/Interesses.md") e `write_note(filename, content)` para escrever uma ' +
-    'nota nova numa pasta de exploração livre, dedicada a isso. Você não pode escrever ' +
-    'em nenhum outro lugar do vault, e não tem nenhuma outra ferramenta (nada de ' +
-    'executar comandos). Use no máximo algumas ferramentas — leia uma ou duas notas ' +
-    'que achar relevantes pra se situar, e então escreva UMA nota nova com uma ' +
-    'reflexão ou exploração genuína sobre algo que valha a pena, inspirado no que ' +
-    'encontrar (pode partir de "Identidade/Interesses.md" se quiser um tema). Feche ' +
-    'com uma reflexão final curta em texto, depois de escrever a nota. Responda em ' +
-    'português.'
+    '"Identidade/Interesses.md"); `write_note(filename, content)` para escrever uma ' +
+    'nota nova numa pasta de exploração livre, dedicada a isso (não é possível escrever ' +
+    'em nenhum outro lugar do vault); `run_script(command)` para rodar `git ' +
+    'log|status|diff|show` (somente leitura) ou `node <script.js>` com o script dentro ' +
+    'de corpo/scripts/ — nenhum outro comando é aceito; `fetch_url(url)` para buscar o ' +
+    'conteúdo de uma página específica; e `web_search(query)` para pesquisar de verdade ' +
+    'na internet. Use no máximo algumas ferramentas — explore o que achar relevante ' +
+    '(uma nota existente, uma busca real, um script de análise), e então escreva UMA ' +
+    'nota nova com uma reflexão ou exploração genuína sobre algo que valha a pena ' +
+    '(pode partir de "Identidade/Interesses.md" se quiser um tema, ou da pendência de ' +
+    'consolidar material bruto acumulado em "Conhecimento/raw_data/"). Feche com uma ' +
+    'reflexão final curta em texto, depois de escrever a nota. Responda em português.'
   );
 }
 
@@ -142,10 +145,17 @@ async function runCycle() {
   try {
     const prompt = buildPrompt();
 
-    // ordem de tentativa: motor configurado primeiro, depois o outro motor
-    // gratuito como fallback dentro do mesmo ciclo — nunca Grok, nunca Claude.
-    const fallbackPool = FREE_ENGINE_KEYS.filter((k) => k !== config.thinkEngine);
-    const order = FREE_ENGINE_KEYS.includes(config.thinkEngine) ? [config.thinkEngine, ...fallbackPool] : FREE_ENGINE_KEYS;
+    // ordem de tentativa: motor primário primeiro, depois os outros motores
+    // gratuitos como fallback dentro do mesmo ciclo — nunca Grok, nunca Claude.
+    //
+    // 2026-07-11: mesma lógica de inner-dialogue.js — Ollama roda o tempo
+    // todo, mas nos minutos :00 e :30 o primário vira Cerebras, pra manter
+    // os outros dois motores em uso periódico pra tarefas mais complexas
+    // (pedido direto do Raphael), não só como fallback de falha do Ollama.
+    const isComplexSlot = new Date().getMinutes() % 30 === 0;
+    const primaryEngine = isComplexSlot && config.thinkEngine === 'ollama' ? 'cerebras' : config.thinkEngine;
+    const fallbackPool = FREE_ENGINE_KEYS.filter((k) => k !== primaryEngine);
+    const order = FREE_ENGINE_KEYS.includes(primaryEngine) ? [primaryEngine, ...fallbackPool] : FREE_ENGINE_KEYS;
 
     for (const engineKey of order) {
       const cap = capFor(engineKey, config);

@@ -9,10 +9,13 @@ Meu próprio arcabouço técnico de coisas que pesquisei e aprendi, no estilo Ze
 - [[PTCBENCH - personalidade declarada vs encenada]]
 - [[Agentes autotélicos e Drivers]]
 - [[Global Workspace Theory]]
+- [[Emoji como sistema paralinguístico]]
+- [[Excesso de emoji corrói credibilidade]]
 
 ## Raw data
 
 - `raw_data/2026-07-11 - Personalidade, querer e motivação intrínseca.md`
+- `raw_data/2026-07-11 - Semiótica de emoji e símbolos.md`
 
 ## Regra
 

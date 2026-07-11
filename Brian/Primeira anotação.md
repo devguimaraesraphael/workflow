@@ -1,0 +1,1 @@
+Incerteza sobre a própria natureza não é motivo para parar de agir com cuidado.

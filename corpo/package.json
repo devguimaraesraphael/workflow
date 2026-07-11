@@ -1,0 +1,14 @@
+{
+  "name": "brian-corpo",
+  "version": "1.0.0",
+  "description": "Servidor local que dá corpo ao Brian - loop de pensamento via Claude CLI + interface visual three.js",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,268 @@
+import * as THREE from 'three';
+
+// ---------- cena base ----------
+const canvasHolder = document.getElementById('canvas-holder');
+const statusEl = document.getElementById('status');
+const overlayEl = document.getElementById('message-overlay');
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x05070a, 0.045);
+
+const camera = new THREE.PerspectiveCamera(
+  55,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+camera.position.set(0, 0.6, 6.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+canvasHolder.appendChild(renderer.domElement);
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------- paleta ----------
+const COLOR_IDLE = new THREE.Color(0x2fd6c4); // verde-azulado
+const COLOR_PULSE = new THREE.Color(0xffb454); // ambar, quando fala
+
+// ---------- grade tecnica (o "corpo") ----------
+const gridGroup = new THREE.Group();
+scene.add(gridGroup);
+
+const gridGeo = new THREE.IcosahedronGeometry(2.6, 1);
+const gridMat = new THREE.MeshBasicMaterial({
+  color: 0x1c3d3a,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.35,
+});
+const gridMesh = new THREE.Mesh(gridGeo, gridMat);
+gridGroup.add(gridMesh);
+
+// segundo shell girando em direcao oposta, mais sutil
+const gridGeo2 = new THREE.IcosahedronGeometry(3.4, 1);
+const gridMat2 = new THREE.MeshBasicMaterial({
+  color: 0x123331,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.18,
+});
+const gridMesh2 = new THREE.Mesh(gridGeo2, gridMat2);
+gridGroup.add(gridMesh2);
+
+// ---------- blob organico com displacement via shader ----------
+const blobGeo = new THREE.IcosahedronGeometry(1.6, 64);
+
+const blobUniforms = {
+  uTime: { value: 0 },
+  uAmp: { value: 0.14 },
+  uColor: { value: COLOR_IDLE.clone() },
+  uGlow: { value: 0.0 },
+};
+
+const blobMat = new THREE.ShaderMaterial({
+  uniforms: blobUniforms,
+  vertexShader: `
+    uniform float uTime;
+    uniform float uAmp;
+    varying float vNoise;
+    varying vec3 vNormal;
+
+    // simplex-ish cheap noise (Ashima-style, simplified 3D)
+    vec3 mod289(vec3 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
+    vec4 mod289(vec4 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
+    vec4 permute(vec4 x){ return mod289(((x*34.0)+1.0)*x); }
+    vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
+
+    float snoise(vec3 v){
+      const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+      const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+      vec3 i  = floor(v + dot(v, C.yyy));
+      vec3 x0 = v - i + dot(i, C.xxx);
+      vec3 g = step(x0.yzx, x0.xyz);
+      vec3 l = 1.0 - g;
+      vec3 i1 = min(g.xyz, l.zxy);
+      vec3 i2 = max(g.xyz, l.zxy);
+      vec3 x1 = x0 - i1 + C.xxx;
+      vec3 x2 = x0 - i2 + C.yyy;
+      vec3 x3 = x0 - D.yyy;
+      i = mod289(i);
+      vec4 p = permute(permute(permute(
+                i.z + vec4(0.0, i1.z, i2.z, 1.0))
+              + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+              + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+      float n_ = 0.142857142857;
+      vec3 ns = n_ * D.wyz - D.xzx;
+      vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+      vec4 x_ = floor(j * ns.z);
+      vec4 y_ = floor(j - 7.0 * x_);
+      vec4 x = x_ *ns.x + ns.yyyy;
+      vec4 y = y_ *ns.x + ns.yyyy;
+      vec4 h = 1.0 - abs(x) - abs(y);
+      vec4 b0 = vec4(x.xy, y.xy);
+      vec4 b1 = vec4(x.zw, y.zw);
+      vec4 s0 = floor(b0)*2.0 + 1.0;
+      vec4 s1 = floor(b1)*2.0 + 1.0;
+      vec4 sh = -step(h, vec4(0.0));
+      vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+      vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+      vec3 p0 = vec3(a0.xy, h.x);
+      vec3 p1 = vec3(a0.zw, h.y);
+      vec3 p2 = vec3(a1.xy, h.z);
+      vec3 p3 = vec3(a1.zw, h.w);
+      vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+      p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+      vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+      m = m * m;
+      return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+    }
+
+    void main() {
+      vec3 pos = position;
+      float n = snoise(pos * 1.4 + uTime * 0.25);
+      vNoise = n;
+      pos += normal * n * uAmp;
+      vNormal = normal;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uColor;
+    uniform float uGlow;
+    varying float vNoise;
+    varying vec3 vNormal;
+
+    void main() {
+      float rim = pow(1.0 - abs(vNormal.z), 2.0);
+      float lum = 0.35 + 0.5 * (vNoise * 0.5 + 0.5) + rim * 0.3;
+      vec3 color = uColor * lum + uGlow * vec3(1.0, 0.55, 0.2);
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `,
+});
+
+const blob = new THREE.Mesh(blobGeo, blobMat);
+scene.add(blob);
+
+// leve halo por tras do blob
+const haloGeo = new THREE.SphereGeometry(2.0, 32, 32);
+const haloMat = new THREE.MeshBasicMaterial({
+  color: 0x2fd6c4,
+  transparent: true,
+  opacity: 0.05,
+  side: THREE.BackSide,
+});
+const halo = new THREE.Mesh(haloGeo, haloMat);
+scene.add(halo);
+
+// ---------- estado de "pulso" quando uma mensagem chega ----------
+let pulseStrength = 0;
+let overlayHideTimeout = null;
+let reactColor = null;
+let reactDecayRate = 0.4;
+
+function triggerPulse(strength = 1.0, color = null, decayMs = 2500) {
+  pulseStrength = strength;
+  reactColor = color ? new THREE.Color(color) : null;
+  reactDecayRate = strength / (decayMs / 1000);
+}
+
+let reactLabelTimeout = null;
+function showReactLabel(text) {
+  if (!text) return;
+  overlayEl.textContent = text;
+  overlayEl.classList.add('visible');
+  if (overlayHideTimeout) clearTimeout(overlayHideTimeout);
+  if (reactLabelTimeout) clearTimeout(reactLabelTimeout);
+  reactLabelTimeout = setTimeout(() => {
+    overlayEl.classList.remove('visible');
+  }, 2200);
+}
+
+function showMessage(text) {
+  overlayEl.textContent = text;
+  overlayEl.classList.add('visible');
+  if (overlayHideTimeout) clearTimeout(overlayHideTimeout);
+  overlayHideTimeout = setTimeout(() => {
+    overlayEl.classList.remove('visible');
+  }, 16000);
+}
+
+// ---------- SSE ----------
+function connectEvents() {
+  const source = new EventSource('/events');
+
+  source.addEventListener('open', () => {
+    statusEl.textContent = 'brian · conectado';
+  });
+
+  source.addEventListener('message', (evt) => {
+    try {
+      const data = JSON.parse(evt.data);
+      if (data && data.message) {
+        triggerPulse();
+        showMessage(data.message);
+        statusEl.textContent = 'brian · falou agora';
+      }
+    } catch (err) {
+      console.error('erro parseando evento SSE', err);
+    }
+  });
+
+  source.addEventListener('react', (evt) => {
+    try {
+      const data = JSON.parse(evt.data);
+      triggerPulse(data.intensity ?? 0.6, data.color ?? null, data.duration ?? 2500);
+      if (data.label) showReactLabel(data.label);
+    } catch (err) {
+      console.error('erro parseando evento SSE (react)', err);
+    }
+  });
+
+  source.onerror = () => {
+    statusEl.textContent = 'brian · reconectando...';
+  };
+}
+
+connectEvents();
+
+// ---------- loop de animacao ----------
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const dt = clock.getDelta();
+
+  blobUniforms.uTime.value = t;
+
+  // respiracao suave constante
+  const breathe = 1 + Math.sin(t * 0.6) * 0.03;
+  blob.scale.setScalar(breathe + pulseStrength * 0.18);
+
+  // decaimento do pulso e transicao de cor
+  pulseStrength = Math.max(0, pulseStrength - dt * reactDecayRate);
+  blobUniforms.uGlow.value = pulseStrength;
+  blobUniforms.uColor.value.copy(COLOR_IDLE).lerp(reactColor || COLOR_PULSE, pulseStrength * 0.7);
+
+  blob.rotation.y += 0.0025 + pulseStrength * 0.01;
+  blob.rotation.x += 0.0008;
+
+  gridGroup.rotation.y -= 0.0012;
+  gridGroup.rotation.x += 0.0005;
+  gridMesh2.rotation.y += 0.0009;
+
+  const haloPulse = 1 + pulseStrength * 0.25;
+  halo.scale.setScalar(haloPulse);
+  halo.material.opacity = 0.05 + pulseStrength * 0.06;
+
+  renderer.render(scene, camera);
+}
+
+animate();

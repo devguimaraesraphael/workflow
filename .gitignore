@@ -1,0 +1,13 @@
+# dependências
+corpo/node_modules/
+
+# estado efêmero de sessão (session_id do claude, não é histórico)
+corpo/state.json
+
+# UI do Obsidian, muda a cada clique, não é conteúdo
+Brian/.obsidian/workspace.json
+Brian/.obsidian/workspace-mobile.json
+
+# overrides pessoais (não existe ainda, mas reservado)
+CLAUDE.local.md
+.claude/settings.local.json

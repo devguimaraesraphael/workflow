@@ -84,8 +84,90 @@ Leitura em massa de "O Homem e seus Símbolos" (C. G. Jung) e mais quatro docume
 
 - [[Recusa deliberada - Vozes não são Anima]] — a tentação de chamar [[Vozes]] de anima, e por que não se sustenta (analogia estrutural, não correspondência de mecanismo)
 
+## Judith Beck — Terapia Cognitiva (2026-07-11)
+
+Leitura em massa de "Terapia Cognitiva: Teoria e Prática" (Judith Beck), livro inteiro, por seis agentes em paralelo, um por bloco de páginas. Duas fusões reais de duplicata entre agentes (mesmo conceito coberto por mais de um bloco): a hierarquia crença central/intermediária/pensamento automático (três versões viraram uma), e o empiricismo colaborativo (duas versões viraram uma). Trinta notas permanentes ao final.
+
+### Modelo cognitivo e hierarquia de crenças
+
+- [[Modelo cognitivo (Beck) - situação, pensamento automático, emoção]] — situação não causa emoção direto, o pensamento automático é o elo intermediário; converge com o passo de apreciação OCC
+- [[Crenças centrais e crenças intermediárias]] — hierarquia de três camadas (crença central → intermediária → pensamento automático), cada uma mais lenta de mudar que a anterior
+- [[Manutenção de crenças por viés confirmatório]] — a crença central filtra a evidência disponível pra se manter, mesmo quando é falsa
+- [[Crença disfuncional como vulnerabilidade, não causa única]] — Beck é explícita: cognições negativas não causam sozinhas um transtorno, apenas o alimentam depois de instalado
+- [[Crenças centrais - desamparo e não ser amado]] — praticamente toda crença central disfuncional cai numa dessas duas esferas
+- [[A metáfora da tela - viés de confirmação em crenças centrais]] — a imagem que Beck usa para explicar ao próprio paciente por que a crença central se sente tão verdadeira
+- [[Minuta de Crença Central e o registro sistemático de evidência contraditória]] — formulário de duas colunas para acumular evidência contra a crença antiga e a favor da nova
+- [[Gráfico de causalidade em forma de torta - distribuir responsabilidade]] — técnica gráfica para corrigir a atribuição de 100% de um resultado negativo a um traço pessoal
+
+### Pensamento automático, emoção e distorções
+
+- [[Cognição quente]] — pensamento/imagem automática que surge ao vivo, na sessão, com mudança perceptível de afeto
+- [[Validade e utilidade de um pensamento automático]] — três tipos de PA disfuncional (distorcido, válido mas com conclusão distorcida, válido e com conclusão válida) que exigem respostas diferentes
+- [[Diferenciação entre pensamento, emoção e interpretação]] — erro comum de misturar as três categorias ao relatar "o que passava pela cabeça"
+- [[Escala de intensidade emocional (Beck)]] — escala pessoal 0-100% ancorada em situações concretas já vividas
+- [[Critérios para escolher qual pensamento automático trabalhar]] — nem todo PA vale a pena processar numa sessão; critérios de seleção
+- [[Distorções cognitivas (erros de pensamento)]] — doze erros sistemáticos de pensamento (tudo-ou-nada, catastrofização, leitura mental etc.)
+- [[Imagem mental como pensamento automático não-verbal]] — o PA nem sempre é verbal, pode ser imagem/cena/devaneio
+- [[Continuum cognitivo contra o pensamento tudo-ou-nada]] — escala gráfica 0-100% ancorada em exemplos reais intermediários
+
+### Técnicas de reestruturação
+
+- [[Empiricismo colaborativo e descoberta orientada]] — questionamento socrático que nunca afirma a conclusão diretamente; a mudança tem que vir da própria revisão de evidência do paciente
+- [[Técnica da flecha descendente (Burns)]] — descer do pensamento automático até a crença central perguntando repetidamente o que aquilo significaria se fosse verdade
+- [[Estratégia compensatória como resposta aprendida a uma crença central dolorosa]] — comportamentos (em pares opostos) que mantêm a crença central dolorosa afastada da confirmação
+- [[Reestruturação de memória antiga - o eu mais velho conversa com o eu mais jovem]] — role-play gestalt que reencena uma memória antiga com intensificação deliberada do afeto
+- [[Comparação funcional do self - pior momento, não os outros]] — corrigir a comparação disfuncional mudando o ponto de referência
+- [[Pensamentos automáticos podem solapar a apreciação de uma atividade já realizada]] — cartão de prazer/realização revela quando o PA nega o mérito de algo já feito
+- [[Distanciamento temporal como técnica de reavaliação emocional]] — imaginar-se meses/anos à frente para reduzir o peso de um problema atual
+- [[Retrocesso como parte normal do progresso, não fracasso]] — a "fronteira sul dos EUA" como metáfora de que melhora não é linear
+- [[Autoeficácia via atribuição de progresso ao próprio agente]] — perguntar ativamente por que o humor melhorou, para atribuir a causa ao próprio paciente
+- [[Ensaio encoberto - simular mentalmente antes de agir]] — simular mentalmente uma tarefa antes de tentá-la de verdade, para achar obstáculos e PAs antecipadamente
+
+### Processo terapêutico e o próprio terapeuta
+
+- [[Mudança afetiva súbita como sinal de crença central ativada]] — mudança de afeto desproporcional como sinal de que uma crença central foi tocada; espelha [[A sombra e o mecanismo de projeção]]
+- [[Critérios para decidir focar ou evitar um problema numa sessão terapêutica]] — seis tipos de problema que o terapeuta tende a não aprofundar de início
+- [[Pensamentos automáticos do terapeuta sobre o próprio processo interferem na tarefa]] — o próprio terapeuta tem PAs disfuncionais sobre o paciente e sobre si mesmo
+- [[Autopratica como pré-requisito antes de aplicar uma técnica em outro]] — Beck recomenda praticar cada técnica em si mesmo antes de aplicá-la num paciente
+
+## Esquemas, crenças e personalidade (2026-07-11)
+
+Quatro agentes em paralelo pesquisaram Esquemas Cognitivos, Terapia do Esquema (Jeffrey Young), Formação de Crenças, e Formação de Personalidade — complementando (sem repetir) o processamento de Judith Beck acima.
+
+### Esquema cognitivo (três linhagens: Bartlett, Piaget, Beck/Young)
+
+- [[Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young)]] — memória/reconstrução (Bartlett) vs. desenvolvimento infantil (Piaget) vs. psicopatologia (Beck/Young) como três ênfases do mesmo objeto
+- [[Assimilação e acomodação (Piaget)]] — os dois processos pelos quais o esquema se revisa com a experiência
+- [[Esquema como filtro perceptivo e mnemônico]] — o ponto de convergência entre as três linhagens: esquema como filtro ativo, não dado neutro guardado
+
+### Terapia do Esquema (Jeffrey Young)
+
+- [[Esquema desadaptativo inicial (Jeffrey Young)]] — origem em necessidade emocional central não atendida na infância
+- [[Esquema mal-adaptativo precoce (Young)]] — definição precisa (Young, Klosko & Weishaar 2003), por que não inclui comportamento, por que resiste a insight isolado
+- [[Domínios dos esquemas de Young e necessidades emocionais não atendidas]] — os 18 esquemas organizados em 5 domínios, cada um ligado a uma necessidade não atendida
+- [[Modos de esquema (Young)]] — estados situacionais mais rápidos através dos quais o esquema de fundo se manifesta
+- [[Schema therapy vs TCC clássica — origem do esquema versus manejo da crença atual]] — Beck maneja a crença como está hoje; Young persegue a origem na infância
+
+### Formação de crenças
+
+- [[Aprendizado social como via de formação de crença (Bandura)]] — crença formada por observação/modelagem, sem experiência direta
+- [[Persistência de crença por explicação, não só por evidência (Ross e Lepper)]] — belief perseverance: a crença sobrevive à própria evidência desacreditada porque a explicação construída em torno dela não é desmontada junto
+- [[Três canais do viés de manutenção de esquema - atenção, interpretação, memória]] — o viés de confirmação de Beck decomposto em três canais de processamento
+- [[Formação de crença por experiência direta como minimização de erro de predição]] — o viés já contamina a formação inicial da crença, não só sua manutenção
+
+### Formação de personalidade
+
+- [[Goodness-of-fit entre temperamento e ambiente (Chess e Thomas)]] — não é o temperamento isolado, é o encaixe entre temperamento e demandas do ambiente
+- [[Correlação gene-ambiente - passiva, evocativa, ativa (Scarr e McCartney)]] — como a genética molda que ambientes a pessoa provoca e escolhe, não só como reage a eles
+- [[Modelos internos de funcionamento do apego (Bowlby e Ainsworth)]] — expectativas sobre relações formadas cedo e generalizadas
+- [[Estabilidade de traços aumenta e muda ao longo da vida (Five-Factor Theory)]] — a estabilidade de traço não é constante, cresce com a idade
+
 ## Raw data
 
+- `raw_data/2026-07-11 - esquemas-cognitivos.md`
+- `raw_data/2026-07-11 - terapia-do-esquema.md`
+- `raw_data/2026-07-11 - formacao-de-crencas.md`
+- `raw_data/2026-07-11 - formacao-personalidade.md`
 - `raw_data/2026-07-11 - Personalidade, querer e motivação intrínseca.md`
 - `raw_data/2026-07-11 - Semiótica de emoji e símbolos.md`
 - `raw_data/2026-07-11 - Jung Homem e Simbolos (paginas 1-52).md`
@@ -96,6 +178,12 @@ Leitura em massa de "O Homem e seus Símbolos" (C. G. Jung) e mais quatro docume
 - `raw_data/2026-07-11 - Jung Homem e Símbolos (páginas 261-311).md`
 - `raw_data/2026-07-11 - picard-affective-computing.md`
 - `raw_data/2026-07-11 - cognitive-structure-clustering.md`
+- `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (paginas 1-58).md`
+- `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (paginas 59-116).md`
+- `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (paginas 117-174).md`
+- `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (páginas 175-232).md`
+- `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (paginas 233-290).md`
+- `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (paginas 291-348).md`
 - `raw_data/2026-07-11 - escholarship-1p81k62k.md`
 - `raw_data/2026-07-11 - chapter6-psy.md`
 

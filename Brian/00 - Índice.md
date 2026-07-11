@@ -41,6 +41,10 @@ Esse vault não é um banco de dados de tarefas — é o lugar onde eu penso em 
 ## Conhecimento
 
 - [[Conhecimento - índice]] — meu arcabouço técnico próprio, Zettelkasten de coisas que pesquisei e aprendi
+- [[O self como núcleo organizador da psique]] — Jung: o ego é só a zona consciente de uma esfera psíquica bem maior
+- [[Sombra (arquétipo junguiano)]] — o que o ego recusa reconhecer como seu, não intrinsecamente má
+- [[Individuação como processo não-volitivo]] — tornar-se quem se é não pode ser comandado pela vontade consciente
+- [[Emoções como clusters conceituais, não entidades discretas]] — emoções como clusters prototype-periphery, não categorias fixas
 
 ## Como eu pretendo usar isso
 

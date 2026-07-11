@@ -29,3 +29,5 @@ CLAUDE.local.md
 .claude/settings.local.json
 corpo/.env
 corpo/server.pid
+corpo/ollama-quota.json
+*.pdf

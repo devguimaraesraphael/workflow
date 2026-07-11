@@ -3,5 +3,6 @@
   "thinkEngine": "cerebras",
   "geminiDailyCap": 40,
   "cerebrasDailyCap": 80,
-  "grokDailyCap": 5
+  "grokDailyCap": 5,
+  "ollamaDailyCap": 500
 }

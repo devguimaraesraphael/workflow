@@ -8,6 +8,9 @@ const messageTextEl = document.getElementById('message-text');
 const messageCopyBtn = document.getElementById('message-copy');
 const messageCloseBtn = document.getElementById('message-close');
 const reactLabelEl = document.getElementById('react-label');
+const historyToggleEl = document.getElementById('history-toggle');
+const historyPanelEl = document.getElementById('history-panel');
+const historyListEl = document.getElementById('history-list');
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x05070a, 0.045);
@@ -213,6 +216,98 @@ messageCopyBtn.addEventListener('click', async () => {
   }
 });
 
+// ---------- painel de histórico ----------
+// Cores por fonte, reaproveitando a paleta já usada na cena (verde-água ocioso,
+// âmbar do pulso, e um tom intermediário pro diálogo interno).
+const HISTORY_SOURCE_META = {
+  querer: { color: '#7bffb0', label: 'querer' },
+  'dialogo-interno': { color: '#ffb454', label: 'diálogo interno' },
+  'exploracao-autonoma': { color: '#4fd6ff', label: 'exploração autônoma' },
+};
+
+function formatRelativeTime(isoString) {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return isoString;
+  const diffMs = Date.now() - date.getTime();
+  const diffMin = Math.round(diffMs / 60000);
+  if (diffMin < 1) return 'agora';
+  if (diffMin < 60) return `há ${diffMin}min`;
+  const diffH = Math.round(diffMin / 60);
+  if (diffH < 24) return `há ${diffH}h`;
+  const diffD = Math.round(diffH / 24);
+  if (diffD < 30) return `há ${diffD}d`;
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function buildHistoryEntryEl(entry) {
+  const meta = HISTORY_SOURCE_META[entry.source] || { color: '#4fd1c5', label: entry.source };
+
+  const el = document.createElement('div');
+  el.className = 'history-entry';
+  el.style.setProperty('--entry-color', meta.color);
+  el.dataset.id = entry.id || '';
+
+  const metaEl = document.createElement('div');
+  metaEl.className = 'history-entry-meta';
+  metaEl.innerHTML = `<span>${meta.label}</span><span>${formatRelativeTime(entry.timestamp)}</span>`;
+
+  const titleEl = document.createElement('div');
+  titleEl.className = 'history-entry-title';
+  titleEl.textContent = entry.title || '(sem título)';
+
+  const contentEl = document.createElement('div');
+  contentEl.className = 'history-entry-content';
+  contentEl.textContent = entry.content || '';
+
+  el.appendChild(metaEl);
+  el.appendChild(titleEl);
+  el.appendChild(contentEl);
+
+  el.addEventListener('click', () => {
+    el.classList.toggle('expanded');
+  });
+
+  return el;
+}
+
+function renderHistory(entries) {
+  historyListEl.innerHTML = '';
+  if (!entries || entries.length === 0) {
+    const empty = document.createElement('div');
+    empty.id = 'history-empty';
+    empty.textContent = 'nada registrado ainda';
+    historyListEl.appendChild(empty);
+    return;
+  }
+  for (const entry of entries) {
+    historyListEl.appendChild(buildHistoryEntryEl(entry));
+  }
+}
+
+function prependHistoryEntry(entry) {
+  const empty = document.getElementById('history-empty');
+  if (empty) empty.remove();
+  historyListEl.insertBefore(buildHistoryEntryEl(entry), historyListEl.firstChild);
+}
+
+async function loadHistory() {
+  try {
+    const res = await fetch('/history');
+    const data = await res.json();
+    renderHistory(data);
+  } catch (err) {
+    console.error('erro carregando histórico', err);
+    historyListEl.innerHTML = '<div id="history-empty">erro ao carregar histórico</div>';
+  }
+}
+
+historyToggleEl.addEventListener('click', () => {
+  historyPanelEl.classList.toggle('open');
+});
+
+loadHistory();
+
 // ---------- SSE ----------
 function connectEvents() {
   const source = new EventSource('/events');
@@ -228,6 +323,13 @@ function connectEvents() {
         triggerPulse();
         showMessage(data.message);
         statusEl.textContent = 'brian · falou agora';
+        prependHistoryEntry({
+          id: `querer:${data.timestamp || Date.now()}`,
+          source: 'querer',
+          title: data.driver ? `pensamento em background (${data.driver})` : 'pensamento em background',
+          content: data.message,
+          timestamp: data.timestamp || new Date().toISOString(),
+        });
       }
     } catch (err) {
       console.error('erro parseando evento SSE', err);

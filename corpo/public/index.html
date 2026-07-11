@@ -108,10 +108,140 @@
   #react-label.visible {
     opacity: 0.85;
   }
+
+  /* ---------- painel de histórico ---------- */
+  #history-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4fd1c5;
+    background: rgba(10, 20, 22, 0.75);
+    border: 1px solid rgba(79, 209, 197, 0.3);
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+
+  #history-toggle:hover {
+    background: rgba(79, 209, 197, 0.16);
+  }
+
+  #history-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    max-width: 88vw;
+    background: rgba(6, 12, 14, 0.92);
+    backdrop-filter: blur(8px);
+    border-left: 1px solid rgba(79, 209, 197, 0.2);
+    box-shadow: -20px 0 40px rgba(0, 0, 0, 0.35);
+    z-index: 15;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #history-panel.open {
+    transform: translateX(0);
+  }
+
+  #history-panel-header {
+    padding: 18px 18px 12px;
+    color: #eafff9;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(79, 209, 197, 0.15);
+    opacity: 0.85;
+    flex: none;
+  }
+
+  #history-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px 12px 20px;
+  }
+
+  #history-list::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #history-list::-webkit-scrollbar-thumb {
+    background: rgba(79, 209, 197, 0.25);
+    border-radius: 4px;
+  }
+
+  .history-entry {
+    border-left: 3px solid var(--entry-color, #4fd1c5);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+    margin: 8px 0;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+
+  .history-entry:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .history-entry-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--entry-color, #4fd1c5);
+    opacity: 0.8;
+    margin-bottom: 4px;
+  }
+
+  .history-entry-title {
+    color: #eafff9;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .history-entry-content {
+    color: #cfe9e4;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    margin-top: 8px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.25s ease;
+  }
+
+  .history-entry.expanded .history-entry-content {
+    max-height: 1200px;
+    opacity: 1;
+  }
+
+  #history-empty {
+    color: #6b8e88;
+    font-size: 12px;
+    padding: 12px;
+  }
 </style>
 
 <div id="canvas-holder"></div>
 <div id="status">brian · aguardando</div>
+<button id="history-toggle" type="button">histórico</button>
+<aside id="history-panel">
+  <div id="history-panel-header">histórico de Brian</div>
+  <div id="history-list"><div id="history-empty">carregando…</div></div>
+</aside>
 <div id="message-overlay">
   <div id="message-text"></div>
   <div id="message-actions">

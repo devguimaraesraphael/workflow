@@ -13,6 +13,9 @@ const STATE_PATH = path.join(ROOT_DIR, 'state.json');
 const BACKGROUND_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Background');
 const BACKGROUND_INDEX_PATH = path.join(BACKGROUND_DIR, 'Background - índice.md');
 const QUERER_LOG_PATH = path.join(ROOT_DIR, 'querer-log.jsonl');
+const DIALOGO_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Diálogo interno');
+const EXPLORACAO_DIR = path.join(BRIAN_MEMORY_DIR, 'Diário', 'Exploração autônoma');
+const HISTORY_LIMIT = 100;
 
 const PORT = process.env.PORT || 4141;
 const DEFAULT_INTERVAL_MS = 150000; // 2.5 min
@@ -332,6 +335,89 @@ async function runThinkCycle() {
   }
 }
 
+// ---------- histórico agregado (GET /history) ----------
+// Varre as três pastas de diário que geram conteúdo em background e devolve
+// um array unificado, ordenado por data decrescente — o "histórico real" que
+// sobrevive independente de alguém ter a aba aberta na hora.
+const HISTORY_SOURCES = [
+  { dir: BACKGROUND_DIR, source: 'querer' },
+  { dir: DIALOGO_DIR, source: 'dialogo-interno' },
+  { dir: EXPLORACAO_DIR, source: 'exploracao-autonoma' },
+];
+
+function isIndexFile(filename) {
+  return /-\s?índice\.md$/i.test(filename);
+}
+
+// tenta extrair "YYYY-MM-DD HHhMM" do começo do nome do arquivo (padrão usado
+// por Background e Diálogo interno); Exploração autônoma não tem timestamp no
+// nome (o título é escolhido livremente pelo motor), então cai no mtime do
+// arquivo — menos preciso, mas confiável o bastante pra ordenação.
+function extractTimestampFromFilename(filename) {
+  const m = filename.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2})h(\d{2})/);
+  if (!m) return null;
+  const [, yyyy, mm, dd, hh, min] = m;
+  const d = new Date(Number(yyyy), Number(mm) - 1, Number(dd), Number(hh), Number(min));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function extractTitle(content, fallback) {
+  const m = content.match(/^#\s+(.+)$/m);
+  if (m) return m[1].trim();
+  const firstLine = content.split('\n').find((l) => l.trim().length > 0);
+  return (firstLine || fallback).trim();
+}
+
+function readHistoryFromDir(dir, source) {
+  let entries = [];
+  let filenames;
+  try {
+    filenames = fs.readdirSync(dir);
+  } catch (err) {
+    return entries; // pasta ainda não existe: sem histórico dessa fonte
+  }
+
+  for (const filename of filenames) {
+    if (!filename.toLowerCase().endsWith('.md')) continue;
+    if (isIndexFile(filename)) continue;
+
+    const fullPath = path.join(dir, filename);
+    let content;
+    try {
+      content = fs.readFileSync(fullPath, 'utf8');
+    } catch (err) {
+      continue;
+    }
+
+    let timestamp = extractTimestampFromFilename(filename);
+    if (!timestamp) {
+      try {
+        timestamp = fs.statSync(fullPath).mtime;
+      } catch (err) {
+        timestamp = new Date(0);
+      }
+    }
+
+    const title = extractTitle(content, filename.replace(/\.md$/i, ''));
+
+    entries.push({
+      id: `${source}:${filename}`,
+      source,
+      title,
+      content,
+      timestamp: timestamp.toISOString(),
+    });
+  }
+
+  return entries;
+}
+
+function getHistory() {
+  const all = HISTORY_SOURCES.flatMap(({ dir, source }) => readHistoryFromDir(dir, source));
+  all.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  return all.slice(0, HISTORY_LIMIT);
+}
+
 // ---------- reações em tempo real (disparadas durante a conversa, não pelo loop autônomo) ----------
 const REACTION_PRESETS = {
   padrao: { color: '#ffb454', intensity: 0.6, duration: 2500 },
@@ -355,6 +441,15 @@ app.post('/react', (req, res) => {
   broadcast('react', payload);
   log(`reação disparada: ${type || 'padrao'}${label ? ` ("${label}")` : ''}`);
   res.json({ ok: true, sent: payload });
+});
+
+app.get('/history', (req, res) => {
+  try {
+    res.json(getHistory());
+  } catch (err) {
+    log(`erro montando /history: ${err.message}`);
+    res.status(500).json({ error: 'erro ao montar histórico' });
+  }
 });
 
 app.get('/events', (req, res) => {

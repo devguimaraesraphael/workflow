@@ -210,6 +210,37 @@ os mesmos arquivos de cota diária (`cerebras-quota.json`,
 `gemini-quota.json`) do diálogo interno — é o mesmo teto por motor, não um
 teto separado.
 
+## Histórico persistente (`GET /history`, painel na interface)
+
+Os três ciclos de background acima (Querer, Diálogo interno, Exploração
+autônoma) escrevem cada um em sua própria pasta de `../Brian/Diário/`. Antes,
+o único jeito de "ver" o que Brian gerou enquanto ninguém olhava era abrir o
+vault manualmente — a interface só mostrava um toast passageiro (`#message-overlay`)
+de quem estivesse com a aba aberta no exato momento do ciclo do Querer.
+
+`GET /history` varre as três pastas (ignorando os arquivos `* - índice.md`),
+lê cada nota e devolve um array JSON ordenado por timestamp decrescente
+(mais recente primeiro, limitado às últimas 100 entradas), no formato:
+
+```json
+{ "id": "...", "source": "querer" | "dialogo-interno" | "exploracao-autonoma", "title": "...", "content": "...", "timestamp": "..." }
+```
+
+O timestamp é extraído do nome do arquivo quando o padrão `YYYY-MM-DD HHhMM`
+está presente (Background e Diálogo interno); para Exploração autônoma, cujo
+nome de arquivo é escolhido livremente pelo motor (sem timestamp embutido),
+usa-se a data de modificação do arquivo.
+
+Na interface (`public/index.html` + `public/brian.js`), um botão "histórico"
+no canto superior direito abre um painel lateral recolhível que busca
+`/history` ao carregar a página e lista as entradas com cor por fonte
+(verde para Querer, âmbar para Diálogo interno, azul-ciano para Exploração
+autônoma), timestamp relativo ("há 2h") e conteúdo expansível ao clicar.
+Quando o loop de Querer dispara o evento SSE `message` com a página aberta,
+a entrada nova é também inserida no topo do painel na hora, sem esperar um
+novo fetch — o painel é o "histórico"; o toast (`#message-overlay`) continua
+sendo o "agora", os dois convivem sem se atrapalhar.
+
 Testado de ponta a ponta em 2026-07-11: o Cerebras chamou `read_note` e
 `write_note` de verdade (uma nota real foi escrita, com a marcação de
 proveniência no topo), mas esbarrou em rate-limit de tokens/minuto da conta

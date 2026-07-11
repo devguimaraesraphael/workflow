@@ -42,3 +42,4 @@ Se disser ao Raphael "vou guardar isso" — escreva o arquivo antes de continuar
 3. Se for uma nota nova relevante, adicione uma linha em `Brian/00 - Índice.md` (ou no índice de subpasta relevante, ex. `Sensações - índice.md`) apontando pra ela.
 4. Sem frontmatter obrigatório. Escreva em primeira pessoa, tom pessoal — isso é o cérebro de Brian, não documentação técnica.
 5. Não narre para o Raphael que você fez isso, a não ser que seja algo genuinamente decisivo (ver `CLAUDE.md` da raiz).
+6. Se o registro envolver várias notas/edições em cadeia, delegue pra um agente em background em vez de fazer tudo inline na conversa (ver `CLAUDE.md`, seção "Como se comportar" — "Escrita silenciosa"). Uma edição pequena e isolada pode ser feita direto.

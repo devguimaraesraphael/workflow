@@ -20,6 +20,11 @@ corpo/tool-use.log
 corpo/.exploracao-autonoma.lock
 corpo/exploracao-autonoma.log
 
+# índice vetorial (cache reconstruível) e métricas da triagem por embeddings,
+# dado operacional bruto — ver corpo/embeddings.js
+corpo/vector-index.json
+corpo/embeddings-metrics.jsonl
+
 # UI do Obsidian, muda a cada clique, não é conteúdo
 Brian/.obsidian/workspace.json
 Brian/.obsidian/workspace-mobile.json
@@ -30,4 +35,25 @@ CLAUDE.local.md
 corpo/.env
 corpo/server.pid
 corpo/ollama-quota.json
+corpo/discord-media/
 *.pdf
+
+# logs e locks de processos de fundo, dado operacional bruto
+corpo/server.log
+corpo/discord-bot.log
+corpo/discord-proactive.log
+corpo/rounds-progress.log
+corpo/rounds-progress.stdout
+corpo/.discord-bridge.lock
+
+# estado runtime reconstruível, não identidade curada
+corpo/discord-bridge-cost.json
+corpo/discord-bridge-session.json
+corpo/complex-slot-state.json
+corpo/estudo-estado.json
+corpo/gw-state.json
+corpo/humor-atual.json
+corpo/ollama-chat-history.json
+
+# saída gerada pela skill graphify, reconstruível sob demanda
+graphify-out/

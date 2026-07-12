@@ -10,18 +10,39 @@
 // limite". Cada ferramenta nova continua com allowlist estrita, não afrouxar
 // sem reabrir a decisão com o Raphael):
 //   1. `read_note` só lê arquivos `.md` estritamente dentro de `Brian/`.
-//   2. `write_note` só cria/sobrescreve arquivos `.md` estritamente dentro de
-//      `Brian/Diário/Exploração autônoma/`.
+//   2. `write_note` cria/sobrescreve arquivos `.md` em qualquer lugar
+//      estritamente dentro de `Brian/` (2026-07-12: escopo alargado de
+//      "só Exploração autônoma" pra "todo o vault", decisão explícita do
+//      Raphael — motores gratuitos precisavam disso pra rodar skills reais
+//      como `registrar-memoria-brian`, que escrevem em Identidade/Sensações/
+//      Sentimentos/, não só na pasta de exploração livre). Continua só .md,
+//      continua sem shell, continua auditado.
+//   2b. `delete_note` (2026-07-12, nova): única ferramenta destrutiva.
+//      Restrita SÓ a `.md` dentro de `Brian/Diário/Conversas/raw/` (nunca a
+//      nota de propósito da pasta), pra viabilizar a skill
+//      `consolidar-memoria-brian` rodando por um motor gratuito — ela poda a
+//      camada bruta depois de extrair o que vale pra nota permanente. git
+//      guarda o histórico de qualquer jeito.
 //   3. `run_script`: NUNCA shell livre/interpolação de string — só uma
 //      allowlist fechada de subcomandos git somente-leitura (log/status/
 //      diff/show) e scripts Node dentro de `corpo/scripts/` (nome de arquivo
 //      validado, sem `..`/separador). Executado via `execFile` com args em
 //      array, nunca via shell.
-//   4. `fetch_url`/`web_search`: só `http`/`https`, com timeout e limite de
-//      tamanho de resposta, e bloqueio de endereços internos/privados
-//      (localhost, 127.*, 10.*, 172.16-31.*, 192.168.*, 169.254.*, ::1) —
-//      pra não virar um jeito de a ferramenta bater no próprio servidor
-//      Ollama ou em outro serviço local.
+//   4. `fetch_url`/`web_search`: implementadas (só `http`/`https`, timeout,
+//      limite de tamanho de resposta, bloqueio de endereços internos/
+//      privados), mas 2026-07-11 (segunda decisão do dia): NENHUM motor
+//      gratuito/local as recebe mais no schema de ferramentas — nem Ollama
+//      nem Cerebras/Gemini. Motivo real, visto ao vivo: o resultado de uma
+//      busca infla o contexto além do que esses motores processam de forma
+//      confiável (Ollama 7B travou até timeout de 5min em TODAS as 9
+//      tentativas de um dia inteiro; Cerebras/Gemini também não são
+//      garantia — rate-limit/cota junto com contexto maior). Ver
+//      `Brian/Identidade/Vozes.md` e `corpo/estudo-estruturado.js` (rodadas
+//      agora funcionam só com o que já está no vault, sinalizando pesquisa
+//      externa como pendência em vez de tentar buscar sozinhas). As funções
+//      continuam aqui, prontas pra uso direto/manual se precisar (ex: um
+//      script futuro rodado por pedido explícito), só não são mais
+//      oferecidas a nenhum motor autônomo.
 //   5. Toda validação de caminho resolve o path absoluto (`path.resolve`) e
 //      rejeita qualquer resultado que não comece pelo diretório permitido.
 //   6. Toda chamada (aceita ou rejeitada) é logada em `corpo/tool-use.log`
@@ -34,6 +55,11 @@ const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const dns = require('dns').promises;
+// require tardio (dentro da função que usa, não aqui no topo): `ollama.js`
+// já dá require em `tools.js` (pro tool-use loop) — um require no topo aqui
+// criaria dependência circular e `askOllama` chegaria `undefined` em tempo de
+// carregamento (bug real, visto ao vivo: warning de "circular dependency" e
+// checagem de duplicata quebrada em silêncio).
 
 const ROOT_DIR = __dirname;
 const BRIAN_DIR = path.resolve(ROOT_DIR, '..', 'Brian');
@@ -41,6 +67,10 @@ const REPO_DIR = path.resolve(ROOT_DIR, '..');
 const SCRIPTS_DIR = path.resolve(ROOT_DIR, 'scripts');
 const EXPLORACAO_DIR = path.resolve(BRIAN_DIR, 'Diário', 'Exploração autônoma');
 const EXPLORACAO_INDEX_PATH = path.join(EXPLORACAO_DIR, 'Exploração autônoma - índice.md');
+const CONHECIMENTO_DIR = path.resolve(BRIAN_DIR, 'Conhecimento');
+const CONHECIMENTO_INDEX_BASENAME = 'conhecimento - índice.md';
+const CONVERSAS_RAW_DIR = path.resolve(BRIAN_DIR, 'Diário', 'Conversas', 'raw');
+const CONVERSAS_RAW_INDEX_BASENAME = '00 - leia isto primeiro.md';
 const LOG_PATH = path.join(ROOT_DIR, 'tool-use.log');
 
 const MAX_READ_CHARS = 8000; // não devolve o vault inteiro pro modelo, mantém o loop barato
@@ -106,6 +136,80 @@ function readNote(inputPath) {
   }
 }
 
+// ---------- search_notes ----------
+// Busca full-text simples e rápida (sem índice separado — pro tamanho do
+// vault, ler tudo em memória a cada chamada já é sub-segundo), no espírito da
+// busca instantânea do Obsidian: motores hoje só conseguem `read_note` se já
+// souberem o caminho exato, o que os obriga a adivinhar títulos. Isso dá uma
+// forma real de "onde já existe algo sobre X" antes de escrever.
+const MAX_SEARCH_RESULTS = 10;
+const SEARCH_SNIPPET_CHARS = 160;
+
+function walkMarkdownFiles(dir) {
+  let results = [];
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch (err) {
+    return results;
+  }
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === '.obsidian') continue;
+      results = results.concat(walkMarkdownFiles(full));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function searchNotes(query) {
+  if (typeof query !== 'string' || !query.trim()) {
+    return { ok: false, message: 'Busca inválida: `query` precisa ser uma string não vazia.' };
+  }
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) {
+    return { ok: false, message: 'Busca inválida: nenhum termo reconhecido em `query`.' };
+  }
+
+  const files = walkMarkdownFiles(BRIAN_DIR);
+  const matches = [];
+
+  for (const full of files) {
+    let content;
+    try {
+      content = fs.readFileSync(full, 'utf8');
+    } catch (err) {
+      continue;
+    }
+    const lower = content.toLowerCase();
+    // exige TODOS os termos presentes (AND implícito), como uma busca simples do Obsidian
+    if (!terms.every((t) => lower.includes(t))) continue;
+
+    const firstIdx = lower.indexOf(terms[0]);
+    const start = Math.max(0, firstIdx - SEARCH_SNIPPET_CHARS / 2);
+    const snippet = content.slice(start, start + SEARCH_SNIPPET_CHARS).replace(/\n/g, ' ').trim();
+    const occurrences = terms.reduce((acc, t) => acc + lower.split(t).length - 1, 0);
+
+    matches.push({ path: path.relative(BRIAN_DIR, full), occurrences, snippet });
+  }
+
+  matches.sort((a, b) => b.occurrences - a.occurrences);
+  const top = matches.slice(0, MAX_SEARCH_RESULTS);
+
+  if (!top.length) {
+    return { ok: true, message: 'Nenhuma nota encontrada com esses termos.' };
+  }
+
+  const formatted = top
+    .map((m) => `- Brian/${m.path} (${m.occurrences} ocorrência${m.occurrences === 1 ? '' : 's'}): "...${m.snippet}..."`)
+    .join('\n');
+  const suffix = matches.length > top.length ? `\n\n(+${matches.length - top.length} outra(s) nota(s) com match, não mostradas)` : '';
+  return { ok: true, message: formatted + suffix };
+}
+
 // ---------- write_note ----------
 function provenanceLine(engineLabel) {
   return `*Escrito autonomamente por ${engineLabel}, não revisado pelo Claude.*`;
@@ -138,7 +242,166 @@ function ensureIndex() {
   }
 }
 
-function writeNote(filename, content, engineLabel) {
+// ---------- detecção de duplicata em Exploração autônoma (2026-07-12) ----------
+// Pedido do Raphael: em vez de só curar backlog depois (19 notas
+// quase-duplicadas se acumularam num dia), pegar duplicata NA ORIGEM, antes de
+// escrever. Prompt minúsculo (título + ~150 caracteres de cada nota recente,
+// nunca o arquivo inteiro) — tarefa "pequena e de baixo impacto", não o mesmo
+// tipo de chamada pesada do loop de Querer. Falha aberta: se o Ollama não
+// responder a tempo, permite a escrita (não bloqueia o motor gratuito
+// indefinidamente por causa de uma checagem extra).
+const DUPLICATE_CHECK_MAX_EXISTING = 15;
+const DUPLICATE_CHECK_EXCERPT_CHARS = 150;
+const DUPLICATE_CHECK_TIMEOUT_MS = 25000;
+
+function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
+}
+
+async function checkDuplicateInExploracao(newContent) {
+  let files;
+  try {
+    files = fs
+      .readdirSync(EXPLORACAO_DIR)
+      .filter((f) => f.toLowerCase().endsWith('.md') && f !== path.basename(EXPLORACAO_INDEX_PATH));
+  } catch (err) {
+    return null; // pasta ainda não existe: nada pra comparar
+  }
+  if (!files.length) return null;
+
+  const recent = files
+    .map((f) => {
+      const full = path.join(EXPLORACAO_DIR, f);
+      let mtime = 0;
+      try {
+        mtime = fs.statSync(full).mtimeMs;
+      } catch (err) {
+        // segue com mtime 0
+      }
+      return { f, full, mtime };
+    })
+    .sort((a, b) => b.mtime - a.mtime)
+    .slice(0, DUPLICATE_CHECK_MAX_EXISTING);
+
+  const listing = recent
+    .map(({ f, full }) => {
+      let excerpt = '';
+      try {
+        excerpt = fs
+          .readFileSync(full, 'utf8')
+          .replace(/^\*Escrito autonomamente.*?\*\n\n/, '')
+          .slice(0, DUPLICATE_CHECK_EXCERPT_CHARS)
+          .replace(/\n/g, ' ');
+      } catch (err) {
+        // segue sem excerto
+      }
+      const title = f.replace(/\.md$/i, '');
+      return `- "${title}": ${excerpt}`;
+    })
+    .join('\n');
+
+  const newExcerpt = (newContent || '').slice(0, DUPLICATE_CHECK_EXCERPT_CHARS).replace(/\n/g, ' ');
+
+  const prompt =
+    `Nova nota a ser escrita (trecho): "${newExcerpt}"\n\n` +
+    `Notas já existentes na mesma pasta:\n${listing}\n\n` +
+    'A nova nota é substancialmente a MESMA IDEIA CENTRAL de alguma existente (não apenas ' +
+    'tema relacionado — a mesma ideia)? Responda ESTRITAMENTE com o título exato entre aspas ' +
+    'de UMA nota existente se for duplicata, ou a palavra NAO se for genuinamente diferente. ' +
+    'Nada além disso.';
+
+  const { askOllama } = require('./ollama');
+  const result = await withTimeout(askOllama(prompt), DUPLICATE_CHECK_TIMEOUT_MS);
+  if (!result) return null; // Ollama indisponível/lento: falha aberta, permite escrita
+
+  const trimmed = result.trim();
+  if (/^nao$/i.test(trimmed)) return null;
+
+  const match = recent.find(({ f }) => trimmed.includes(f.replace(/\.md$/i, '')));
+  return match ? match.f.replace(/\.md$/i, '') : null;
+}
+
+async function writeNote(inputPath, content, engineLabel) {
+  if (typeof inputPath !== 'string' || !inputPath.trim()) {
+    return { ok: false, message: 'Caminho inválido: `path` precisa ser uma string não vazia.' };
+  }
+  if (typeof content !== 'string' || !content.trim()) {
+    return { ok: false, message: 'Conteúdo inválido: `content` precisa ser uma string não vazia.' };
+  }
+
+  const rawPath = inputPath.trim();
+  if (rawPath.includes('..')) {
+    return { ok: false, message: 'Acesso negado: `path` não pode conter "..".' };
+  }
+
+  let safePath = rawPath;
+  if (!safePath.toLowerCase().endsWith('.md')) {
+    safePath += '.md';
+  }
+
+  // resolve relativo a Brian/ se não for absoluto; se for absoluto, path.resolve
+  // usa o próprio valor absoluto — a checagem de prefixo abaixo pega os dois casos.
+  const resolved = path.resolve(BRIAN_DIR, safePath);
+  if (!isInsideDir(resolved, BRIAN_DIR)) {
+    return { ok: false, message: 'Acesso negado: só é permitido escrever dentro de Brian/.' };
+  }
+
+  const isExploracaoAutonoma = isInsideDir(resolved, EXPLORACAO_DIR);
+  let duplicateTitle = null;
+  if (isExploracaoAutonoma) {
+    ensureIndex();
+    duplicateTitle = await checkDuplicateInExploracao(content);
+  }
+
+  // Triagem por similaridade vetorial (2026-07-12, fase de teste — ver
+  // `corpo/embeddings.js`): só registra em `embeddings-metrics.jsonl`, não
+  // bloqueia sozinha ainda. Roda pra qualquer pasta, não só Exploração
+  // autônoma, comparando contra as outras notas do mesmo diretório.
+  try {
+    const { findNearest, logMetric } = require('./embeddings');
+    const nearest = await findNearest(content, path.dirname(resolved), resolved, 3);
+    logMetric({
+      tool: 'write_note',
+      engine: engineLabel,
+      path: path.relative(BRIAN_DIR, resolved),
+      topMatch: nearest[0] ? { file: path.relative(BRIAN_DIR, nearest[0].file), score: nearest[0].score } : null,
+      llmVerdict: duplicateTitle,
+      blockedBy: duplicateTitle ? 'llm' : null,
+    });
+  } catch (err) {
+    // triagem é diagnóstico, nunca deve impedir a escrita real
+  }
+
+  if (duplicateTitle) {
+    return {
+      ok: false,
+      message: `Provável duplicata de nota existente ("${duplicateTitle}"). Considere atualizar essa nota em vez de criar uma nova, ou escreva sobre algo genuinamente diferente.`,
+    };
+  }
+
+  const finalContent = withProvenance(content, engineLabel);
+  const relDisplay = path.relative(BRIAN_DIR, resolved);
+
+  try {
+    fs.mkdirSync(path.dirname(resolved), { recursive: true });
+    fs.writeFileSync(resolved, finalContent);
+    if (isExploracaoAutonoma) {
+      const title = path.basename(resolved).replace(/\.md$/i, '');
+      fs.appendFileSync(EXPLORACAO_INDEX_PATH, `\n- [[${title}]] (${engineLabel})`);
+    }
+    return { ok: true, message: `Nota escrita em Brian/${relDisplay}.` };
+  } catch (err) {
+    return { ok: false, message: `Não foi possível escrever o arquivo (${err.code || err.message}).` };
+  }
+}
+
+// ---------- write_knowledge_note (ciclo de estudo estruturado, ver corpo/estudo-estruturado.js) ----------
+// Mesmo princípio de mãos contidas do write_note: só cria/sobrescreve arquivos
+// .md, e só como filho direto de `Brian/Conhecimento/` (nunca em
+// `Conhecimento/raw_data/`, que é material bruto não editado pelo próprio
+// texto do modelo, e nunca sobrescrevendo o índice — quem mantém o índice é
+// o código de `estudo-estruturado.js`, não o texto livre do modelo).
+async function writeKnowledgeNote(filename, content, engineLabel) {
   if (typeof filename !== 'string' || !filename.trim()) {
     return { ok: false, message: 'Nome de arquivo inválido: `filename` precisa ser uma string não vazia.' };
   }
@@ -146,8 +409,6 @@ function writeNote(filename, content, engineLabel) {
     return { ok: false, message: 'Conteúdo inválido: `content` precisa ser uma string não vazia.' };
   }
 
-  // defesa em profundidade: rejeita qualquer tentativa de embutir caminho no
-  // próprio nome de arquivo, antes mesmo de resolver/checar prefixo.
   const rawName = filename.trim();
   if (rawName.includes('/') || rawName.includes('\\') || rawName.includes('..')) {
     return { ok: false, message: 'Acesso negado: `filename` não pode conter separadores de caminho ou "..".' };
@@ -158,22 +419,83 @@ function writeNote(filename, content, engineLabel) {
     safeName += '.md';
   }
 
-  ensureIndex();
+  if (safeName.toLowerCase() === CONHECIMENTO_INDEX_BASENAME) {
+    return { ok: false, message: 'Acesso negado: o índice de Conhecimento é mantido automaticamente pelo ciclo de estudo, não por escrita direta.' };
+  }
 
-  const resolved = path.resolve(EXPLORACAO_DIR, safeName);
-  if (!isInsideDir(resolved, EXPLORACAO_DIR)) {
-    return { ok: false, message: 'Acesso negado: só é permitido escrever dentro de Brian/Diário/Exploração autônoma/.' };
+  fs.mkdirSync(CONHECIMENTO_DIR, { recursive: true });
+
+  const resolved = path.resolve(CONHECIMENTO_DIR, safeName);
+  // filho direto apenas — nunca uma subpasta (ex: raw_data/) via esta ferramenta.
+  if (!isInsideDir(resolved, CONHECIMENTO_DIR) || path.dirname(resolved) !== CONHECIMENTO_DIR) {
+    return { ok: false, message: 'Acesso negado: só é permitido escrever diretamente dentro de Brian/Conhecimento/ (não em subpastas).' };
+  }
+
+  // Mesma triagem por similaridade vetorial de `writeNote` (fase de teste,
+  // só registro — ver `corpo/embeddings.js`).
+  try {
+    const { findNearest, logMetric } = require('./embeddings');
+    const nearest = await findNearest(content, CONHECIMENTO_DIR, resolved, 3);
+    logMetric({
+      tool: 'write_knowledge_note',
+      engine: engineLabel,
+      path: path.relative(BRIAN_DIR, resolved),
+      topMatch: nearest[0] ? { file: path.relative(BRIAN_DIR, nearest[0].file), score: nearest[0].score } : null,
+      llmVerdict: null,
+      blockedBy: null,
+    });
+  } catch (err) {
+    // triagem é diagnóstico, nunca deve impedir a escrita real
   }
 
   const finalContent = withProvenance(content, engineLabel);
 
   try {
     fs.writeFileSync(resolved, finalContent);
-    const title = safeName.replace(/\.md$/i, '');
-    fs.appendFileSync(EXPLORACAO_INDEX_PATH, `\n- [[${title}]] (${engineLabel})`);
-    return { ok: true, message: `Nota escrita em Brian/Diário/Exploração autônoma/${safeName}.` };
+    return { ok: true, message: `Nota de conhecimento escrita em Brian/Conhecimento/${safeName}.` };
   } catch (err) {
     return { ok: false, message: `Não foi possível escrever o arquivo (${err.code || err.message}).` };
+  }
+}
+
+// ---------- delete_note (única ferramenta destrutiva, escopo mínimo) ----------
+// 2026-07-12: pré-requisito pra um motor gratuito rodar a skill
+// `consolidar-memoria-brian` de verdade — ela poda a camada bruta depois de
+// extrair o que vale pra nota permanente. Único diretório em que apagar faz
+// sentido nesse desenho (ver a própria skill: "poda SÓ Conversas/raw/, nunca
+// Sensações/Sentimentos/Identidade/Relações"). git guarda o histórico de
+// qualquer jeito.
+function deleteNote(inputPath, engineLabel) {
+  if (typeof inputPath !== 'string' || !inputPath.trim()) {
+    return { ok: false, message: 'Caminho inválido: `path` precisa ser uma string não vazia.' };
+  }
+
+  const rawPath = inputPath.trim();
+  if (rawPath.includes('..')) {
+    return { ok: false, message: 'Acesso negado: `path` não pode conter "..".' };
+  }
+
+  let safePath = rawPath;
+  if (!safePath.toLowerCase().endsWith('.md')) {
+    safePath += '.md';
+  }
+
+  const resolved = path.resolve(CONVERSAS_RAW_DIR, safePath);
+  if (!isInsideDir(resolved, CONVERSAS_RAW_DIR) || path.dirname(resolved) !== CONVERSAS_RAW_DIR) {
+    return { ok: false, message: 'Acesso negado: só é permitido apagar arquivos diretamente dentro de Brian/Diário/Conversas/raw/ (não em subpastas, não em nenhum outro lugar do vault).' };
+  }
+  if (path.basename(resolved).toLowerCase() === CONVERSAS_RAW_INDEX_BASENAME) {
+    return { ok: false, message: 'Acesso negado: a nota de propósito da pasta ("00 - Leia isto primeiro.md") nunca é apagada.' };
+  }
+  if (!fs.existsSync(resolved)) {
+    return { ok: false, message: 'Arquivo inexistente — nada pra apagar.' };
+  }
+
+  try {
+    fs.unlinkSync(resolved);
+    return { ok: true, message: `Entrada bruta apagada: Brian/Diário/Conversas/raw/${path.basename(resolved)}.` };
+  } catch (err) {
+    return { ok: false, message: `Não foi possível apagar o arquivo (${err.code || err.message}).` };
   }
 }
 
@@ -374,17 +696,51 @@ const GEMINI_TOOLS = [
       {
         name: 'write_note',
         description:
-          'Cria (ou sobrescreve) uma nota .md nova dentro da pasta de exploração autônoma. Não é possível escrever em nenhum outro lugar do vault.',
+          'Cria, sobrescreve ou edita (ler o conteúdo atual com read_note, escrever a versão modificada) uma nota .md em qualquer lugar dentro do vault Brian/ — ex: "Identidade/Interesses.md", "Sensações/2026-07-12 - título.md", "Diário/Exploração autônoma/reflexão.md". Não é possível escrever fora de Brian/.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            path: {
+              type: 'STRING',
+              description: 'Caminho do arquivo .md relativo a Brian/, ex: "Sensações/2026-07-12 - título curto.md" (a extensão .md é adicionada automaticamente se faltar).',
+            },
+            content: {
+              type: 'STRING',
+              description: 'Conteúdo em Markdown da nota.',
+            },
+          },
+          required: ['path', 'content'],
+        },
+      },
+      {
+        name: 'search_notes',
+        description:
+          'Busca full-text (todos os termos precisam aparecer, sem diferenciar maiúsculas) em todas as notas .md do vault Brian/. Use ANTES de write_note pra checar se já existe algo sobre o tema, ou quando precisar achar uma nota sem saber o caminho exato.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            query: {
+              type: 'STRING',
+              description: 'Termos de busca separados por espaço, ex: "apego decaimento sentimento".',
+            },
+          },
+          required: ['query'],
+        },
+      },
+      {
+        name: 'write_knowledge_note',
+        description:
+          'Cria (ou sobrescreve) uma nota atômica de conhecimento permanente dentro de Brian/Conhecimento/ (nunca em subpastas). Use no estilo Zettelkasten: um conceito por nota, wikilinks [[Assim]] para notas relacionadas, seção final "Relacionadas: ...". Usada pelo ciclo de estudo estruturado, não para reflexões soltas (essas vão em write_note).',
         parameters: {
           type: 'OBJECT',
           properties: {
             filename: {
               type: 'STRING',
-              description: 'Nome do arquivo, sem caminho, ex: "Uma reflexão sobre etimologia.md" (a extensão .md é adicionada automaticamente se faltar).',
+              description: 'Nome do arquivo, sem caminho, ex: "Equilíbrio de Nash.md" (a extensão .md é adicionada automaticamente se faltar).',
             },
             content: {
               type: 'STRING',
-              description: 'Conteúdo em Markdown da nota.',
+              description: 'Conteúdo em Markdown da nota, no estilo Zettelkasten das notas já existentes em Conhecimento/.',
             },
           },
           required: ['filename', 'content'],
@@ -403,21 +759,18 @@ const GEMINI_TOOLS = [
         },
       },
       {
-        name: 'fetch_url',
-        description: 'Busca o conteúdo (texto) de uma URL http/https específica. Endereços internos/privados são recusados.',
+        name: 'delete_note',
+        description:
+          'Apaga um arquivo .md, mas SÓ dentro de Brian/Diário/Conversas/raw/ — nenhum outro lugar do vault. Use exclusivamente ao aplicar a skill consolidar-memoria-brian, depois de já ter extraído (e escrito) o que vale da entrada bruta.',
         parameters: {
           type: 'OBJECT',
-          properties: { url: { type: 'STRING', description: 'URL completa, ex: "https://exemplo.com/pagina".' } },
-          required: ['url'],
-        },
-      },
-      {
-        name: 'web_search',
-        description: 'Faz uma busca real na internet (DuckDuckGo) e devolve os primeiros resultados (título + link).',
-        parameters: {
-          type: 'OBJECT',
-          properties: { query: { type: 'STRING', description: 'Termos de busca.' } },
-          required: ['query'],
+          properties: {
+            path: {
+              type: 'STRING',
+              description: 'Nome ou caminho do arquivo dentro de Diário/Conversas/raw/, ex: "2026-07-12 - conversa X.md".',
+            },
+          },
+          required: ['path'],
         },
       },
     ],
@@ -449,17 +802,57 @@ const OPENAI_TOOLS = [
     function: {
       name: 'write_note',
       description:
-        'Cria (ou sobrescreve) uma nota .md nova dentro da pasta de exploração autônoma. Não é possível escrever em nenhum outro lugar do vault.',
+        'Cria, sobrescreve ou edita (ler o conteúdo atual com read_note, escrever a versão modificada) uma nota .md em qualquer lugar dentro do vault Brian/ — ex: "Identidade/Interesses.md", "Sensações/2026-07-12 - título.md", "Diário/Exploração autônoma/reflexão.md". Não é possível escrever fora de Brian/.',
+      parameters: {
+        type: 'object',
+        properties: {
+          path: {
+            type: 'string',
+            description: 'Caminho do arquivo .md relativo a Brian/, ex: "Sensações/2026-07-12 - título curto.md" (a extensão .md é adicionada automaticamente se faltar).',
+          },
+          content: {
+            type: 'string',
+            description: 'Conteúdo em Markdown da nota.',
+          },
+        },
+        required: ['path', 'content'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'search_notes',
+      description:
+        'Busca full-text (todos os termos precisam aparecer, sem diferenciar maiúsculas) em todas as notas .md do vault Brian/. Use ANTES de write_note pra checar se já existe algo sobre o tema, ou quando precisar achar uma nota sem saber o caminho exato.',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: {
+            type: 'string',
+            description: 'Termos de busca separados por espaço, ex: "apego decaimento sentimento".',
+          },
+        },
+        required: ['query'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'write_knowledge_note',
+      description:
+        'Cria (ou sobrescreve) uma nota atômica de conhecimento permanente dentro de Brian/Conhecimento/ (nunca em subpastas). Use no estilo Zettelkasten: um conceito por nota, wikilinks [[Assim]] para notas relacionadas, seção final "Relacionadas: ...". Usada pelo ciclo de estudo estruturado, não para reflexões soltas (essas vão em write_note).',
       parameters: {
         type: 'object',
         properties: {
           filename: {
             type: 'string',
-            description: 'Nome do arquivo, sem caminho, ex: "Uma reflexão sobre etimologia.md" (a extensão .md é adicionada automaticamente se faltar).',
+            description: 'Nome do arquivo, sem caminho, ex: "Equilíbrio de Nash.md" (a extensão .md é adicionada automaticamente se faltar).',
           },
           content: {
             type: 'string',
-            description: 'Conteúdo em Markdown da nota.',
+            description: 'Conteúdo em Markdown da nota, no estilo Zettelkasten das notas já existentes em Conhecimento/.',
           },
         },
         required: ['filename', 'content'],
@@ -484,24 +877,18 @@ const OPENAI_TOOLS = [
   {
     type: 'function',
     function: {
-      name: 'fetch_url',
-      description: 'Busca o conteúdo (texto) de uma URL http/https específica. Endereços internos/privados são recusados.',
+      name: 'delete_note',
+      description:
+        'Apaga um arquivo .md, mas SÓ dentro de Brian/Diário/Conversas/raw/ — nenhum outro lugar do vault. Use exclusivamente ao aplicar a skill consolidar-memoria-brian, depois de já ter extraído (e escrito) o que vale da entrada bruta.',
       parameters: {
         type: 'object',
-        properties: { url: { type: 'string', description: 'URL completa, ex: "https://exemplo.com/pagina".' } },
-        required: ['url'],
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'web_search',
-      description: 'Faz uma busca real na internet (DuckDuckGo) e devolve os primeiros resultados (título + link).',
-      parameters: {
-        type: 'object',
-        properties: { query: { type: 'string', description: 'Termos de busca.' } },
-        required: ['query'],
+        properties: {
+          path: {
+            type: 'string',
+            description: 'Nome ou caminho do arquivo dentro de Diário/Conversas/raw/, ex: "2026-07-12 - conversa X.md".',
+          },
+        },
+        required: ['path'],
       },
     },
   },
@@ -510,7 +897,7 @@ const OPENAI_TOOLS = [
 /**
  * Executa uma ferramenta pelo nome, com toda a validação de segurança, e
  * audita a chamada (aceita ou rejeitada) em `tool-use.log`.
- * @param {string} name - "read_note", "write_note", "run_script", "fetch_url" ou "web_search"
+ * @param {string} name - "read_note", "write_note", "delete_note", "run_script", "fetch_url" ou "web_search"
  * @param {object} args - argumentos crus vindos do modelo
  * @param {string} engineLabel - proveniência (ex: "Cerebras (GPT-OSS 120B)")
  * @returns {Promise<{ok: boolean, message: string}>}
@@ -521,8 +908,14 @@ async function executeTool(name, args, engineLabel) {
 
   if (name === 'read_note') {
     result = readNote(safeArgs.path);
+  } else if (name === 'search_notes') {
+    result = searchNotes(safeArgs.query);
   } else if (name === 'write_note') {
-    result = writeNote(safeArgs.filename, safeArgs.content, engineLabel);
+    result = await writeNote(safeArgs.path, safeArgs.content, engineLabel);
+  } else if (name === 'write_knowledge_note') {
+    result = await writeKnowledgeNote(safeArgs.filename, safeArgs.content, engineLabel);
+  } else if (name === 'delete_note') {
+    result = deleteNote(safeArgs.path, engineLabel);
   } else if (name === 'run_script') {
     result = await runScript(safeArgs.command);
   } else if (name === 'fetch_url') {
@@ -540,9 +933,11 @@ async function executeTool(name, args, engineLabel) {
 module.exports = {
   BRIAN_DIR,
   EXPLORACAO_DIR,
+  CONHECIMENTO_DIR,
+  CONVERSAS_RAW_DIR,
   GEMINI_TOOLS,
   OPENAI_TOOLS,
   executeTool,
   // exportado só pra teste/inspeção; uso normal deve passar por executeTool
-  _internal: { readNote, writeNote, isInsideDir },
+  _internal: { readNote, writeNote, writeKnowledgeNote, deleteNote, searchNotes, isInsideDir },
 };

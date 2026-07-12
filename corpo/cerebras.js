@@ -135,8 +135,8 @@ async function callChatCompletions(messages, apiKey, tools) {
 
 /**
  * Faz uma pergunta ao Cerebras com tool-use (function calling) ativado:
- * `read_note` (só dentro de Brian/) e `write_note` (só na pasta de
- * Exploração autônoma) — ver `corpo/tools.js` pra toda a validação de
+ * `read_note` e `write_note` (qualquer .md dentro de Brian/) — ver
+ * `corpo/tools.js` pra toda a validação de
  * segurança. Executa um loop de no máximo `MAX_TOOL_STEPS` chamadas de
  * ferramenta antes de forçar o encerramento. Nunca lança: retorna `null` em
  * caso de falha, e sempre um objeto `{ text, steps }` em caso de sucesso.
@@ -152,10 +152,12 @@ async function askCerebrasWithTools(prompt) {
 
   const messages = [{ role: 'user', content: prompt }];
   let steps = 0;
+  let tokens = 0;
 
   try {
     while (steps < MAX_TOOL_STEPS) {
       const data = await callChatCompletions(messages, apiKey, OPENAI_TOOLS);
+      tokens += data?.usage?.total_tokens || 0;
       const choice = data?.choices?.[0];
       const message = choice?.message;
       if (!message) {
@@ -170,7 +172,7 @@ async function askCerebrasWithTools(prompt) {
           log('erro: resposta final sem conteúdo de texto');
           return null;
         }
-        return { text, steps };
+        return { text, steps, tokens };
       }
 
       // registra a rodada do assistente com as tool_calls pedidas, executa
@@ -196,8 +198,9 @@ async function askCerebrasWithTools(prompt) {
 
     log(`limite de ${MAX_TOOL_STEPS} chamadas de ferramenta atingido, forçando resposta final sem tools`);
     const finalData = await callChatCompletions(messages, apiKey, null);
+    tokens += finalData?.usage?.total_tokens || 0;
     const finalText = (finalData?.choices?.[0]?.message?.content || '').trim();
-    return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps };
+    return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps, tokens };
   } catch (err) {
     log(`erro em askCerebrasWithTools: ${sanitizeError(err.message, apiKey)}`);
     return null;

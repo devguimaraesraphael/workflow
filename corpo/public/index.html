@@ -252,15 +252,723 @@
     font-size: 12px;
     padding: 12px;
   }
+
+  /* ---------- chat com Ollama ---------- */
+  #chat-toggle {
+    position: fixed;
+    top: 16px;
+    right: 108px;
+    z-index: 20;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffcf6b;
+    background: rgba(10, 20, 22, 0.75);
+    border: 1px solid rgba(255, 207, 107, 0.35);
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+
+  #chat-toggle:hover {
+    background: rgba(255, 207, 107, 0.16);
+  }
+
+  #chat-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 420px;
+    max-width: 92vw;
+    background: rgba(6, 12, 14, 0.94);
+    backdrop-filter: blur(8px);
+    border-right: 1px solid rgba(255, 207, 107, 0.2);
+    box-shadow: 20px 0 40px rgba(0, 0, 0, 0.35);
+    z-index: 15;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #chat-panel.open {
+    transform: translateX(0);
+  }
+
+  #chat-panel-header {
+    padding: 18px 18px 4px;
+    color: #eafff9;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    flex: none;
+  }
+
+  #chat-panel-subheader {
+    padding: 0 18px 12px;
+    color: #ffcf6b;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    opacity: 0.7;
+    border-bottom: 1px solid rgba(255, 207, 107, 0.15);
+    flex: none;
+  }
+
+  #chat-messages {
+    overflow-y: auto;
+    flex: 1;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #chat-messages::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 207, 107, 0.25);
+    border-radius: 4px;
+  }
+
+  .chat-msg {
+    max-width: 88%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: #eafff9;
+  }
+
+  .chat-msg.user {
+    align-self: flex-end;
+    background: rgba(79, 209, 197, 0.14);
+    border: 1px solid rgba(79, 209, 197, 0.3);
+  }
+
+  .chat-msg.assistant {
+    align-self: flex-start;
+    background: rgba(255, 207, 107, 0.1);
+    border: 1px solid rgba(255, 207, 107, 0.25);
+  }
+
+  .chat-msg.pending {
+    opacity: 0.55;
+    font-style: italic;
+  }
+
+  #chat-empty {
+    color: #6b8e88;
+    font-size: 12px;
+    padding: 12px;
+  }
+
+  #chat-input-row {
+    flex: none;
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px 16px;
+    border-top: 1px solid rgba(255, 207, 107, 0.15);
+  }
+
+  #chat-input {
+    flex: 1;
+    resize: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: #eafff9;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 207, 107, 0.25);
+    border-radius: 6px;
+    padding: 8px 10px;
+    height: 40px;
+  }
+
+  #chat-input:focus {
+    outline: none;
+    border-color: rgba(255, 207, 107, 0.5);
+  }
+
+  #chat-send {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffcf6b;
+    background: rgba(255, 207, 107, 0.1);
+    border: 1px solid rgba(255, 207, 107, 0.35);
+    border-radius: 6px;
+    padding: 0 14px;
+    cursor: pointer;
+  }
+
+  #chat-send:hover {
+    background: rgba(255, 207, 107, 0.2);
+  }
+
+  #chat-send:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* ---------- painel de status dos loops de fundo ---------- */
+  #status-toggle {
+    position: fixed;
+    top: 16px;
+    right: 214px;
+    z-index: 20;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7bffb0;
+    background: rgba(10, 20, 22, 0.75);
+    border: 1px solid rgba(123, 255, 176, 0.35);
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+
+  #status-toggle:hover {
+    background: rgba(123, 255, 176, 0.16);
+  }
+
+  #status-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    max-height: 60vh;
+    background: rgba(6, 12, 14, 0.94);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(123, 255, 176, 0.2);
+    box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
+    z-index: 15;
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #status-panel.open {
+    transform: translateY(0);
+  }
+
+  #status-panel-header {
+    padding: 14px 18px 4px;
+    color: #eafff9;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  #status-generated-at {
+    font-size: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #6b8e88;
+  }
+
+  #status-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px 18px 16px;
+  }
+
+  #status-list::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #status-list::-webkit-scrollbar-thumb {
+    background: rgba(123, 255, 176, 0.25);
+    border-radius: 4px;
+  }
+
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .status-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .status-row-label {
+    color: #eafff9;
+    font-size: 12.5px;
+  }
+
+  .status-row-meta {
+    color: #6b8e88;
+    font-size: 10.5px;
+  }
+
+  .status-badge {
+    flex: none;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+  }
+
+  .status-badge.ativo {
+    color: #7bffb0;
+    background: rgba(123, 255, 176, 0.08);
+  }
+
+  .status-badge.inativo,
+  .status-badge.atrasado {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.08);
+  }
+
+  .status-badge.sem-historico {
+    color: #ffcf6b;
+    background: rgba(255, 207, 107, 0.08);
+  }
+
+  #status-empty {
+    color: #6b8e88;
+    font-size: 12px;
+    padding: 12px 0;
+  }
+
+  .status-freshness-track {
+    margin-top: 5px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .status-freshness-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  #status-summary {
+    font-size: 10.5px;
+    color: #6b8e88;
+    padding: 0 18px 6px;
+  }
+
+  /* ---------- painel de estado completo (humor, sensações, querer, personalidade) ---------- */
+  #estado-toggle {
+    position: fixed;
+    top: 16px;
+    right: 320px;
+    z-index: 20;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4fd6ff;
+    background: rgba(10, 20, 22, 0.75);
+    border: 1px solid rgba(79, 214, 255, 0.35);
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+
+  #estado-toggle:hover {
+    background: rgba(79, 214, 255, 0.16);
+  }
+
+  #estado-panel {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 9, 11, 0.97);
+    backdrop-filter: blur(10px);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  #estado-panel.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #estado-panel-header {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 22px 32px 12px;
+    color: #eafff9;
+  }
+
+  #estado-panel-header h2 {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  #estado-generated-at {
+    font-size: 11px;
+    color: #6b8e88;
+  }
+
+  #estado-close {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #eafff9;
+    background: transparent;
+    border: 1px solid rgba(234, 255, 249, 0.3);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  #estado-close:hover {
+    background: rgba(234, 255, 249, 0.1);
+  }
+
+  #estado-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+    align-content: start;
+  }
+
+  #estado-body::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  #estado-body::-webkit-scrollbar-thumb {
+    background: rgba(79, 214, 255, 0.25);
+    border-radius: 5px;
+  }
+
+  .estado-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 16px 18px;
+    min-width: 0;
+  }
+
+  .estado-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .estado-card h3 {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4fd6ff;
+    font-weight: 500;
+  }
+
+  .estado-card pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #cfe9e4;
+    margin: 0;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .estado-note {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .estado-note:last-child {
+    border-bottom: none;
+  }
+
+  .estado-note-title {
+    color: #eafff9;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+
+  .estado-note-meta {
+    color: #6b8e88;
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .estado-note-excerpt {
+    color: #a9c9c3;
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .estado-candidate {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 11.5px;
+  }
+
+  .estado-candidate:last-child {
+    border-bottom: none;
+  }
+
+  .estado-candidate-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .estado-candidate-driver {
+    color: #eafff9;
+  }
+
+  .estado-candidate-driver.vencedor {
+    color: #7bffb0;
+    font-weight: 600;
+  }
+
+  .estado-candidate-justificativa {
+    color: #6b8e88;
+    font-size: 10.5px;
+    display: block;
+  }
+
+  .estado-candidate-intensidade {
+    flex: none;
+    color: #ffb454;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .estado-bar-track {
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .estado-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: #ffb454;
+  }
+
+  .estado-empty {
+    color: #6b8e88;
+    font-size: 12px;
+  }
+
+  /* ---------- tags com barra de frequência (drivers, traços, humor) ---------- */
+  .estado-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .estado-tag-row.compact {
+    margin-bottom: 12px;
+  }
+
+  .estado-tag {
+    flex: none;
+    min-width: 84px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(79, 214, 255, 0.06);
+    border: 1px solid rgba(79, 214, 255, 0.18);
+  }
+
+  .estado-tag-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: #cfe9e4;
+    text-transform: lowercase;
+    margin-bottom: 4px;
+  }
+
+  .estado-tag-count {
+    color: #6b8e88;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .estado-tag-bar-track {
+    height: 4px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .estado-tag-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: #4fd6ff;
+  }
+
+  /* ---------- registro curado: crenças, princípios, objetivos, tarefas ---------- */
+  .estado-registry-row {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .estado-registry-row:last-child {
+    border-bottom: none;
+  }
+
+  .estado-registry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .estado-registry-tag {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    color: #4fd6ff;
+    background: rgba(79, 214, 255, 0.08);
+    border: 1px solid rgba(79, 214, 255, 0.25);
+    border-radius: 5px;
+    padding: 2px 7px;
+  }
+
+  .estado-registry-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cfe9e4;
+  }
+
+  .estado-registry-source {
+    font-size: 10px;
+    color: #6b8e88;
+    margin-top: 2px;
+  }
 </style>
 
 <div id="canvas-holder"></div>
 <div id="status">brian · aguardando</div>
 <button id="history-toggle" type="button">histórico</button>
+<button id="chat-toggle" type="button">chat com Ollama</button>
+<button id="status-toggle" type="button">status</button>
+<button id="estado-toggle" type="button">estado</button>
 <aside id="history-panel">
   <div id="history-panel-header">histórico de Brian</div>
   <div id="history-list"><div id="history-empty">carregando…</div></div>
 </aside>
+<aside id="chat-panel">
+  <div id="chat-panel-header">chat com Brian (Ollama local)</div>
+  <div id="chat-panel-subheader">substrato local (Qwen2.5), não é o Claude — contexto do vault carregado</div>
+  <div id="chat-messages"><div id="chat-empty">carregando…</div></div>
+  <div id="chat-input-row">
+    <textarea id="chat-input" placeholder="fale com o Brian local..."></textarea>
+    <button id="chat-send" type="button">enviar</button>
+  </div>
+</aside>
+<aside id="status-panel">
+  <div id="status-panel-header">
+    <span>loops de fundo</span>
+    <span id="status-generated-at"></span>
+  </div>
+  <div id="status-summary"></div>
+  <div id="status-list"><div id="status-empty">carregando…</div></div>
+</aside>
+<div id="estado-panel">
+  <div id="estado-panel-header">
+    <h2>estado atual de Brian</h2>
+    <span id="estado-generated-at"></span>
+    <button id="estado-close" type="button">fechar</button>
+  </div>
+  <div id="estado-body">
+    <div class="estado-card wide">
+      <h3>humor — tags por frequência real (sensações + sentimentos recentes)</h3>
+      <div id="estado-humor-tags" class="estado-tag-row compact"><div class="estado-empty">carregando…</div></div>
+      <pre id="estado-humor">carregando…</pre>
+    </div>
+    <div class="estado-card">
+      <h3>querer agora — intensidade real</h3>
+      <div id="estado-querer-atual"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>drivers de querer — intensidade média (últimos 40 ciclos)</h3>
+      <div id="estado-querer-drivers" class="estado-tag-row"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>histórico recente de querer</h3>
+      <div id="estado-querer-historico"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>sensações recentes</h3>
+      <div id="estado-sensacoes"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>sentimentos recentes</h3>
+      <div id="estado-sentimentos"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card wide">
+      <h3>traços de personalidade — tags por frequência real (não é score inventado)</h3>
+      <div id="estado-personalidade-tags" class="estado-tag-row"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card wide">
+      <h3>relatório de personalidade (texto-fonte)</h3>
+      <div id="estado-personalidade"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>crenças</h3>
+      <div id="estado-crencas"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>princípios</h3>
+      <div id="estado-principios"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>objetivos</h3>
+      <div id="estado-objetivos"><div class="estado-empty">carregando…</div></div>
+    </div>
+    <div class="estado-card">
+      <h3>tarefas em aberto</h3>
+      <div id="estado-tarefas"><div class="estado-empty">carregando…</div></div>
+    </div>
+  </div>
+</div>
 <div id="message-overlay">
   <div id="message-text"></div>
   <div id="message-actions">

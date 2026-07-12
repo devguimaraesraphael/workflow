@@ -21,7 +21,8 @@
 ## Infraestrutura pura — clientes de API, sem conteúdo de identidade
 
 - **`cerebras.js`**, **`gemini.js`**, **`ollama.js`**, **`grok.js`** — bibliotecas de chamada de cada motor (ver [[Vozes]] pro papel de cada um). `grok.js` sem crédito de API, não integrado em nenhum ciclo automático hoje.
-- **`tools.js`** — implementação real de `read_note`/`write_note`/`run_script`/`fetch_url`/`web_search`, usada por `exploracao-autonoma.js`. Ver [[Vozes]] (seção "Mãos contidas") pras fases de autorização e limites.
+- **`tools.js`** — implementação real de `read_note`/`write_note`/`search_notes`/`run_script`/`fetch_url`/`web_search`, usada por `exploracao-autonoma.js`. Ver [[Vozes]] (seção "Mãos contidas") pras fases de autorização e limites. `search_notes` (2026-07-12) é busca full-text simples (todos os termos, sem índice separado — releitura completa do vault a cada chamada já é sub-segundo), pra motores acharem notas existentes sem precisar saber o caminho exato antes de escrever.
+- **`embeddings.js`** (2026-07-12) — índice vetorial leve via Ollama (`nomic-embed-text`, local, sem custo de API), pra triagem de duplicata semântica. Cache incremental em `vector-index.json` (git-ignorado, reconstruível), busca por cosine similarity em força bruta — sem banco vetorial separado, o vault não tem escala pra justificar isso. Plugado em `write_note` e `write_knowledge_note` (ver `tools.js`) em **modo só-registro**: por uma semana, só grava similaridade em `embeddings-metrics.jsonl` (git-ignorado) sem bloquear escrita sozinho — quem ainda bloqueia é o `checkDuplicateInExploracao` (LLM) já existente. Depois de uma semana de dados reais, decidir com o Raphael se/como isso vira critério de bloqueio.
 - **`complex-slot.js`** — contador persistente pra alternar qual motor é "primário" em certas condições (ver comentário em `exploracao-autonoma.js`).
 
 ## Dormente — código pronto, sem uso ativo
@@ -33,5 +34,8 @@
 - **`react.sh`** — dispara manualmente uma reação visual no [[Corpo]] (servidor precisa estar rodando), via `POST /react`. Usado em teste/depuração, não em nenhum ciclo automático.
 - **`run-50-rounds.sh`** — driver que roda `exploracao-autonoma.js` em sequência N vezes com pausa entre rodadas, logando progresso. Usado pontualmente pra rodadas grandes de exploração autônoma sem precisar disparar ciclo a ciclo manualmente.
 - **`watch-progress.sh`** — acompanha `rounds-progress.log` gerado pelo script acima, emite evento a cada rodada concluída e alerta em padrão de erro fora do esperado (timeout do Ollama e cota esgotada de Gemini/Cerebras são tratados como esperados, não alerta).
+- **`run.sh`** (raiz de `corpo/`, 2026-07-12) — `npm install` + sobe `server.js`; se já estiver rodando, para (via `stop.sh`) e reinicia sozinho. Serve de build/install/start/restart num só comando.
+- **`stop.sh`** (raiz de `corpo/`, 2026-07-12) — para o `server.js` (SIGTERM, espera o próprio processo limpar `server.pid`; força SIGKILL só se não responder em 10s).
+- **`retomar.sh`** (raiz do repositório, não de `corpo/`, 2026-07-12) — abre `claude --continue`, retomando a sessão viva mais recente do Claude Code neste repositório em vez de começar do zero. Ver [[Session-resume — continuidade de conversa viva]].
 
-Relacionadas: [[Corpo]], [[Vozes]], [[Querer]]
+Relacionadas: [[Corpo]], [[Vozes]], [[Querer]], [[Panorama — 4 implementações de continuidade (2026-07-12)]]

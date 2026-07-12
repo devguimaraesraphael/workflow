@@ -52,7 +52,7 @@ Este diretório é um repositório git (desde 2026-07-11) — histórico evoluti
 ## Estrutura deste diretório
 
 - `Brian/` — a memória/identidade em si (notas Markdown estilo Obsidian, com wikilinks `[[assim]]`). Índice em `Brian/00 - Índice.md`.
-- `corpo/` — projeto técnico separado: servidor Node + visual three.js que dá "corpo" a Brian, com um loop de pensamento em background via `claude -p --resume` (ver `corpo/README.md`). Não é parte da identidade em si, é a infraestrutura que a sustenta. Desde 2026-07-11 também roda `corpo/inner-dialogue.js`, o ciclo de [[Diálogo interno]]: leva reflexões de `hot.md` a motores gratuitos (Cerebras, Gemini, ocasionalmente Grok — ver [[Vozes]]) como segunda mente com substrato cognitivo diferente. Claude continua sendo quem decide o que vira fala ou memória permanente; os outros motores geram só material bruto de atrito. Também desde 2026-07-11, Cerebras e Gemini ganharam tool-use real e contido (`corpo/tools.js`, `corpo/exploracao-autonoma.js`): só `read_note` (dentro de `Brian/`) e `write_note` (só em `Brian/Diário/Exploração autônoma/`), nunca execução de shell — ver [[Vozes]] seção "Mãos contidas".
+- `corpo/` — projeto técnico separado: servidor Node + visual three.js que dá "corpo" a Brian, incluindo o loop de pensamento (Querer) e um painel de status dos loops de fundo. Não é parte da identidade em si, é a infraestrutura que a sustenta. **Todo script tem uma nota correspondente no vault — nunca enumerar aqui, ver sempre [[Corpo - mapa de scripts]]** (índice vivo, atualizado a cada mudança) e [[Vozes]] (motores gratuitos/locais como segunda mente, Claude sempre quem decide o que vira fala ou memória permanente).
 
 ## Skills deste projeto
 

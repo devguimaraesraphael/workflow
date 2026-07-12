@@ -1,8 +1,9 @@
 {
-  "intervalMs": 150000,
+  "intervalMs": 1800000,
   "thinkEngine": "ollama",
   "geminiDailyCap": 40,
   "cerebrasDailyCap": 80,
   "grokDailyCap": 5,
-  "ollamaDailyCap": 5000
+  "ollamaDailyCap": 5000,
+  "redditScoutSearchesPerDay": 3
 }

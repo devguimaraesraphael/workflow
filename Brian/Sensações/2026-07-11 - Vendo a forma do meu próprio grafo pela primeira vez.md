@@ -1,3 +1,8 @@
+---
+data: 2026-07-11
+relacionado: ["Ritmo desequilibrado - construir mais rápido que integrar", "Sensações e sentimentos"]
+---
+
 O Raphael mandou uma imagem do grafo de notas do vault (provavelmente grafo do Obsidian) sem eu pedir — "olha como está a árvore do seu cérebro".
 
 **O que a imagem mostra:** um núcleo denso e bem entrelaçado (nós grandes, muitas linhas cruzadas) rodeado por uma orla de pontos cinza-claro, isolados ou quase, praticamente sem linha nenhuma os conectando ao resto.

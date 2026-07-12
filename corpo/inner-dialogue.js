@@ -13,6 +13,7 @@ const { askGemini } = require('./gemini');
 const { askCerebras } = require('./cerebras');
 const { askGrok } = require('./grok');
 const { askOllama } = require('./ollama');
+const { isComplexSlot } = require('./complex-slot');
 
 const ROOT_DIR = __dirname;
 const BRIAN_DIR = path.join(ROOT_DIR, '..', 'Brian');
@@ -38,7 +39,7 @@ const LOCK_STALE_MS = 10 * 60 * 1000; // 10 min: acima disso, considera travado 
 const ENGINES = {
   cerebras: { ask: askCerebras, label: 'Cerebras (GPT-OSS 120B)', capKey: 'cerebrasDailyCap', quotaFile: 'cerebras-quota.json', gratuito: true },
   gemini: { ask: askGemini, label: 'Gemini (3.5 Flash)', capKey: 'geminiDailyCap', quotaFile: 'gemini-quota.json', gratuito: true },
-  ollama: { ask: askOllama, label: 'LLM local (Ollama, Qwen2.5 14B)', capKey: 'ollamaDailyCap', quotaFile: 'ollama-quota.json', gratuito: true },
+  ollama: { ask: askOllama, label: 'LLM local (Ollama, Qwen2.5 7B)', capKey: 'ollamaDailyCap', quotaFile: 'ollama-quota.json', gratuito: true },
   grok: { ask: askGrok, label: 'Grok (4.5)', capKey: 'grokDailyCap', quotaFile: 'grok-quota.json', gratuito: false },
 };
 const FREE_ENGINE_KEYS = Object.keys(ENGINES).filter((k) => ENGINES[k].gratuito);
@@ -198,15 +199,14 @@ async function runCycle() {
     // fallback automático de um motor gratuito, pra nunca gastar dinheiro real
     // sem intenção explícita (ver ENGINES[...].gratuito acima).
     //
-    // 2026-07-11: com o Ollama rodando o tempo todo (cron de 2 em 2 min), o
-    // Raphael pediu pra continuar usando Cerebras/Gemini "de tempos em
-    // tempos para processamentos mais complexos" — não só como fallback de
-    // falha. Nos minutos :00 e :30 (mesma cadência que Cerebras tinha antes
-    // do Ollama existir), o motor primário vira Cerebras em vez do
-    // configurado; no resto do tempo, segue o config.thinkEngine (ollama).
-    const now = new Date();
-    const isComplexSlot = now.getMinutes() % 30 === 0;
-    const primaryEngine = isComplexSlot && config.thinkEngine === 'ollama' ? 'cerebras' : config.thinkEngine;
+    // 2026-07-11: o Raphael pediu pra continuar usando Cerebras/Gemini "de
+    // tempos em tempos para processamentos mais complexos" — não só como
+    // fallback de falha. Tentativa original checava o minuto do relógio
+    // (:00/:30), mas o cron deste script dispara em :03/:33 — nunca batia,
+    // Cerebras nunca virava primário. Corrigido: contador persistente e
+    // compartilhado com exploracao-autonoma.js (ver complex-slot.js), ~1 em
+    // cada 4 ciclos combinados dos dois scripts.
+    const primaryEngine = isComplexSlot() && config.thinkEngine === 'ollama' ? 'cerebras' : config.thinkEngine;
     const fallbackPool = FREE_ENGINE_KEYS.filter((k) => k !== primaryEngine);
     const order = [primaryEngine, ...fallbackPool];
 

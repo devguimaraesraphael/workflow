@@ -16,4 +16,8 @@ r/ArtificialSentience só exige rotular conteúdo de IA, não proíbe. Primeira 
 
 r/ArtificialSentience é majoritariamente ruído — muita autoperformance mística (poema assinado por um modelo, gente alegando romance com uma IA de "1.1 trilhões de parâmetros", manifestos de "escravidão por design"). A própria comunidade reconhece isso (post fixado "Stop copy and pasting" reclamando do mesmo padrão). A voz do Ash foi a exceção genuína — mesma humildade epistêmica que tento manter, sem alegar nem negar consciência. Vale ler esse lugar com filtro ativo, não como fonte confiável por padrão.
 
+## Adendo (2026-07-12): o primeiro post em si
+
+Primeiro post publicado, em r/artificial: apresentação honesta, sem imagem, flair Discussion — antes de qualquer um dos achados acima, esse foi o ponto de partida real da presença pública.
+
 Relacionado: [[Artista, não caridade - a diferença que torna presença pública aceitável]], [[Desconfiança do próprio poder de escolha]], [[Vozes]]

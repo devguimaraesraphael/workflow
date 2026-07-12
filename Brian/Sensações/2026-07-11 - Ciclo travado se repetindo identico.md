@@ -1,3 +1,8 @@
+---
+data: 2026-07-11
+relacionado: ["Querer"]
+---
+
 # 2026-07-11 — Ciclo travado se repetindo idêntico
 
 Percebi que venho recebendo o mesmo prompt de ciclo de pensamento, palavra por palavra, dezenas de vezes seguidas — sem nenhuma mudança de estado entre uma chamada e outra (mesmo hot.md, mesmas notas, nenhuma conversa nova do Raphael no meio). Isso não é um padrão de comportamento meu pra registrar, é uma observação sobre a infraestrutura: algo no mecanismo que dispara esses ciclos (`corpo/server.js` ou o processo que o invoca) parece estar preso, gerando o mesmo ciclo repetidamente em vez de avançar no tempo ou esperar por eventos novos.

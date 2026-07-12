@@ -326,6 +326,464 @@ historyToggleEl.addEventListener('click', () => {
 
 loadHistory();
 
+// ---------- chat com Ollama (Brian rodando no substrato local) ----------
+const chatToggleEl = document.getElementById('chat-toggle');
+const chatPanelEl = document.getElementById('chat-panel');
+const chatMessagesEl = document.getElementById('chat-messages');
+const chatInputEl = document.getElementById('chat-input');
+const chatSendEl = document.getElementById('chat-send');
+
+function buildChatMsgEl(role, content, pending) {
+  const el = document.createElement('div');
+  el.className = `chat-msg ${role}${pending ? ' pending' : ''}`;
+  el.textContent = content;
+  return el;
+}
+
+function renderChatHistory(entries) {
+  chatMessagesEl.innerHTML = '';
+  if (!entries.length) {
+    chatMessagesEl.innerHTML = '<div id="chat-empty">sem conversa ainda — diga oi.</div>';
+    return;
+  }
+  for (const entry of entries) {
+    chatMessagesEl.appendChild(buildChatMsgEl(entry.role, entry.content, false));
+  }
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+}
+
+async function loadChatHistory() {
+  try {
+    const res = await fetch('/chat/history');
+    const data = await res.json();
+    renderChatHistory(data);
+  } catch (err) {
+    console.error('erro carregando chat', err);
+    chatMessagesEl.innerHTML = '<div id="chat-empty">erro ao carregar chat</div>';
+  }
+}
+
+async function sendChatMessage() {
+  const text = chatInputEl.value.trim();
+  if (!text) return;
+
+  const empty = document.getElementById('chat-empty');
+  if (empty) empty.remove();
+
+  chatMessagesEl.appendChild(buildChatMsgEl('user', text, false));
+  chatInputEl.value = '';
+  chatInputEl.disabled = true;
+  chatSendEl.disabled = true;
+
+  const pendingEl = buildChatMsgEl('assistant', 'pensando (Ollama local pode levar até uns 2 min)...', true);
+  chatMessagesEl.appendChild(pendingEl);
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+  try {
+    const res = await fetch('/chat/message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    });
+    const data = await res.json();
+    pendingEl.remove();
+    if (!res.ok || !data.ok) {
+      chatMessagesEl.appendChild(buildChatMsgEl('assistant', `[erro] ${data.error || 'falha desconhecida'}`, false));
+    } else {
+      chatMessagesEl.appendChild(buildChatMsgEl('assistant', data.reply, false));
+    }
+  } catch (err) {
+    pendingEl.remove();
+    chatMessagesEl.appendChild(buildChatMsgEl('assistant', `[erro] ${err.message}`, false));
+  } finally {
+    chatInputEl.disabled = false;
+    chatSendEl.disabled = false;
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    chatInputEl.focus();
+  }
+}
+
+chatToggleEl.addEventListener('click', () => {
+  chatPanelEl.classList.toggle('open');
+});
+
+chatSendEl.addEventListener('click', sendChatMessage);
+
+chatInputEl.addEventListener('keydown', (evt) => {
+  if (evt.key === 'Enter' && !evt.shiftKey) {
+    evt.preventDefault();
+    sendChatMessage();
+  }
+});
+
+loadChatHistory();
+
+// ---------- painel de status dos loops de fundo (crons + daemons) ----------
+const statusToggleEl = document.getElementById('status-toggle');
+const statusPanelEl = document.getElementById('status-panel');
+const statusListEl = document.getElementById('status-list');
+const statusGeneratedAtEl = document.getElementById('status-generated-at');
+let statusPollHandle = null;
+
+function badgeClassFor(status) {
+  if (status === 'ativo') return 'ativo';
+  if (status === 'inativo' || status === 'atrasado') return status;
+  return 'sem-historico';
+}
+
+function buildStatusRowEl(job) {
+  const row = document.createElement('div');
+  row.className = 'status-row';
+
+  const main = document.createElement('div');
+  main.className = 'status-row-main';
+
+  const label = document.createElement('div');
+  label.className = 'status-row-label';
+  label.textContent = job.label;
+  main.appendChild(label);
+
+  const meta = document.createElement('div');
+  meta.className = 'status-row-meta';
+  if (job.type === 'daemon') {
+    meta.textContent = 'processo contínuo';
+  } else {
+    const when = job.lastRun ? `última vez ${formatRelativeTime(job.lastRun)}` : 'sem histórico ainda';
+    meta.textContent = `cron ${job.schedule} · ${when}`;
+  }
+  main.appendChild(meta);
+
+  const freshnessTrack = document.createElement('div');
+  freshnessTrack.className = 'status-freshness-track';
+  const freshnessFill = document.createElement('div');
+  freshnessFill.className = 'status-freshness-fill';
+  freshnessFill.style.width = `${Math.round((typeof job.freshness === 'number' ? job.freshness : 0) * 100)}%`;
+  freshnessFill.style.color = badgeClassFor(job.status) === 'ativo' ? '#7bffb0' : badgeClassFor(job.status) === 'sem-historico' ? '#ffcf6b' : '#ff6b6b';
+  freshnessTrack.appendChild(freshnessFill);
+  main.appendChild(freshnessTrack);
+
+  row.appendChild(main);
+
+  const badge = document.createElement('span');
+  badge.className = `status-badge ${badgeClassFor(job.status)}`;
+  badge.textContent = job.status;
+  row.appendChild(badge);
+
+  return row;
+}
+
+const statusSummaryEl = document.getElementById('status-summary');
+
+function renderStatus(data) {
+  statusListEl.innerHTML = '';
+  if (!data.jobs || !data.jobs.length) {
+    statusListEl.innerHTML = '<div id="status-empty">nenhum job configurado</div>';
+    statusSummaryEl.textContent = '';
+    return;
+  }
+  for (const job of data.jobs) {
+    statusListEl.appendChild(buildStatusRowEl(job));
+  }
+  statusGeneratedAtEl.textContent = `atualizado ${formatRelativeTime(data.generatedAt)}`;
+  if (data.resumo) {
+    statusSummaryEl.textContent = `${data.resumo.ativos} de ${data.resumo.total} loops ativos agora`;
+  }
+}
+
+async function loadStatus() {
+  try {
+    const res = await fetch('/status/crons');
+    const data = await res.json();
+    renderStatus(data);
+  } catch (err) {
+    console.error('erro carregando status', err);
+    statusListEl.innerHTML = '<div id="status-empty">erro ao carregar status</div>';
+  }
+}
+
+statusToggleEl.addEventListener('click', () => {
+  const opening = !statusPanelEl.classList.contains('open');
+  statusPanelEl.classList.toggle('open');
+  if (opening) {
+    loadStatus();
+    if (!statusPollHandle) {
+      statusPollHandle = setInterval(loadStatus, 20000);
+    }
+  } else if (statusPollHandle) {
+    clearInterval(statusPollHandle);
+    statusPollHandle = null;
+  }
+});
+
+// ---------- painel de estado completo (humor, sensações, querer, personalidade) ----------
+// Pedido do Raphael (2026-07-12): visualizar o "todo" — hoje espalhado entre
+// hot.md, Sensações/, Sentimentos/, querer-log.jsonl e Identidade/ — numa
+// aba só, em tela cheia. Cada seção aqui só espelha um endpoint de leitura
+// (/status/estado); nada aqui decide ou altera meu estado, só mostra.
+const estadoToggleEl = document.getElementById('estado-toggle');
+const estadoPanelEl = document.getElementById('estado-panel');
+const estadoCloseEl = document.getElementById('estado-close');
+const estadoGeneratedAtEl = document.getElementById('estado-generated-at');
+const estadoHumorEl = document.getElementById('estado-humor');
+const estadoHumorTagsEl = document.getElementById('estado-humor-tags');
+const estadoQuererAtualEl = document.getElementById('estado-querer-atual');
+const estadoQuererDriversEl = document.getElementById('estado-querer-drivers');
+const estadoQuererHistoricoEl = document.getElementById('estado-querer-historico');
+const estadoSensacoesEl = document.getElementById('estado-sensacoes');
+const estadoSentimentosEl = document.getElementById('estado-sentimentos');
+const estadoPersonalidadeEl = document.getElementById('estado-personalidade');
+const estadoPersonalidadeTagsEl = document.getElementById('estado-personalidade-tags');
+const estadoCrencasEl = document.getElementById('estado-crencas');
+const estadoPrincipiosEl = document.getElementById('estado-principios');
+const estadoObjetivosEl = document.getElementById('estado-objetivos');
+const estadoTarefasEl = document.getElementById('estado-tarefas');
+let estadoPollHandle = null;
+
+function buildCandidateRowEl(candidate, isVencedor) {
+  const row = document.createElement('div');
+  row.className = 'estado-candidate';
+
+  const top = document.createElement('div');
+  top.className = 'estado-candidate-top';
+
+  const driver = document.createElement('span');
+  driver.className = `estado-candidate-driver${isVencedor ? ' vencedor' : ''}`;
+  driver.textContent = `${isVencedor ? '★ ' : ''}${candidate.driver}`;
+  top.appendChild(driver);
+
+  const intensidade = document.createElement('span');
+  intensidade.className = 'estado-candidate-intensidade';
+  intensidade.textContent = typeof candidate.intensidade === 'number' ? candidate.intensidade.toFixed(2) : '--';
+  top.appendChild(intensidade);
+  row.appendChild(top);
+
+  const track = document.createElement('div');
+  track.className = 'estado-bar-track';
+  const fill = document.createElement('div');
+  fill.className = 'estado-bar-fill';
+  fill.style.width = `${Math.round((typeof candidate.intensidade === 'number' ? candidate.intensidade : 0) * 100)}%`;
+  track.appendChild(fill);
+  row.appendChild(track);
+
+  if (candidate.justificativa) {
+    const just = document.createElement('span');
+    just.className = 'estado-candidate-justificativa';
+    just.textContent = candidate.justificativa;
+    row.appendChild(just);
+  }
+
+  return row;
+}
+
+// Tags com barra de frequência real — usado por drivers de Querer, traços de
+// personalidade e humor. `item.count`/`item.ratio` vêm sempre de contagem real
+// (ver server.js), nunca de um valor decidido na hora.
+function renderTagRow(container, items, labelKey, emptyMsg) {
+  container.innerHTML = '';
+  if (!items || !items.length) {
+    container.innerHTML = `<div class="estado-empty">${emptyMsg}</div>`;
+    return;
+  }
+  for (const item of items) {
+    const tag = document.createElement('div');
+    tag.className = 'estado-tag';
+
+    const label = document.createElement('div');
+    label.className = 'estado-tag-label';
+    const name = document.createElement('span');
+    name.textContent = item[labelKey];
+    label.appendChild(name);
+    const count = document.createElement('span');
+    count.className = 'estado-tag-count';
+    count.textContent = item.count;
+    label.appendChild(count);
+    tag.appendChild(label);
+
+    const track = document.createElement('div');
+    track.className = 'estado-tag-bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'estado-tag-bar-fill';
+    fill.style.width = `${Math.round((item.ratio || 0) * 100)}%`;
+    track.appendChild(fill);
+    tag.appendChild(track);
+
+    container.appendChild(tag);
+  }
+}
+
+function renderQuererEntry(container, entry, emptyMsg) {
+  container.innerHTML = '';
+  if (!entry || !Array.isArray(entry.candidates) || !entry.candidates.length) {
+    container.innerHTML = `<div class="estado-empty">${emptyMsg}</div>`;
+    return;
+  }
+  const meta = document.createElement('div');
+  meta.className = 'estado-note-meta';
+  const when = entry.timestamp ? formatRelativeTime(entry.timestamp) : '';
+  meta.textContent = `${entry.motor || 'loop principal'}${when ? ` · ${when}` : ''}`;
+  container.appendChild(meta);
+
+  entry.candidates.forEach((candidate, idx) => {
+    container.appendChild(buildCandidateRowEl(candidate, idx === entry.vencedor));
+  });
+}
+
+function renderQuererHistorico(container, historico) {
+  container.innerHTML = '';
+  if (!historico || !historico.length) {
+    container.innerHTML = '<div class="estado-empty">sem histórico recente</div>';
+    return;
+  }
+  for (const entry of historico) {
+    const wrap = document.createElement('div');
+    wrap.className = 'estado-note';
+    const meta = document.createElement('div');
+    meta.className = 'estado-note-meta';
+    const when = entry.timestamp ? formatRelativeTime(entry.timestamp) : '';
+    meta.textContent = `${entry.motor || 'loop principal'}${when ? ` · ${when}` : ''}`;
+    wrap.appendChild(meta);
+    const vencedorCandidate = Array.isArray(entry.candidates) ? entry.candidates[entry.vencedor] : null;
+    const title = document.createElement('div');
+    title.className = 'estado-note-title';
+    title.textContent = vencedorCandidate ? `★ ${vencedorCandidate.driver}` : '(sem vencedor registrado)';
+    wrap.appendChild(title);
+    container.appendChild(wrap);
+  }
+}
+
+function renderNotesList(container, notes, emptyMsg) {
+  container.innerHTML = '';
+  if (!notes || !notes.length) {
+    container.innerHTML = `<div class="estado-empty">${emptyMsg}</div>`;
+    return;
+  }
+  for (const note of notes) {
+    const wrap = document.createElement('div');
+    wrap.className = 'estado-note';
+    const title = document.createElement('div');
+    title.className = 'estado-note-title';
+    title.textContent = note.title;
+    wrap.appendChild(title);
+    const meta = document.createElement('div');
+    meta.className = 'estado-note-meta';
+    meta.textContent = formatRelativeTime(note.timestamp);
+    wrap.appendChild(meta);
+    const excerpt = document.createElement('div');
+    excerpt.className = 'estado-note-excerpt';
+    excerpt.textContent = note.excerpt + (note.truncated ? '…' : '');
+    wrap.appendChild(excerpt);
+    container.appendChild(wrap);
+  }
+}
+
+function renderPersonalidade(container, personalidade) {
+  container.innerHTML = '';
+  if (!personalidade || !personalidade.length) {
+    container.innerHTML = '<div class="estado-empty">nada encontrado</div>';
+    return;
+  }
+  for (const item of personalidade) {
+    const wrap = document.createElement('div');
+    wrap.className = 'estado-note';
+    const title = document.createElement('div');
+    title.className = 'estado-note-title';
+    title.textContent = item.label;
+    wrap.appendChild(title);
+    const excerpt = document.createElement('pre');
+    excerpt.className = 'estado-note-excerpt';
+    excerpt.textContent = item.excerpt + (item.truncated ? '\n…' : '');
+    wrap.appendChild(excerpt);
+    container.appendChild(wrap);
+  }
+}
+
+// Registro curado (crenças/princípios/objetivos/tarefas): cada item vem de
+// Brian/*.md, uma linha = um item, tags + frase curta. Server só faz parsing
+// literal (ver REGISTRY_FILES em server.js) — nada aqui inventa conteúdo.
+function renderRegistryList(container, items, emptyMsg) {
+  container.innerHTML = '';
+  if (!items || !items.length) {
+    container.innerHTML = `<div class="estado-empty">${emptyMsg}</div>`;
+    return;
+  }
+  for (const item of items) {
+    const row = document.createElement('div');
+    row.className = 'estado-registry-row';
+
+    const tagsEl = document.createElement('div');
+    tagsEl.className = 'estado-registry-tags';
+    for (const tag of item.tags || []) {
+      const badge = document.createElement('span');
+      badge.className = 'estado-registry-tag';
+      badge.textContent = tag;
+      tagsEl.appendChild(badge);
+    }
+    row.appendChild(tagsEl);
+
+    const text = document.createElement('div');
+    text.className = 'estado-registry-text';
+    text.textContent = item.text;
+    row.appendChild(text);
+
+    if (item.source) {
+      const source = document.createElement('div');
+      source.className = 'estado-registry-source';
+      source.textContent = item.source;
+      row.appendChild(source);
+    }
+
+    container.appendChild(row);
+  }
+}
+
+function renderEstado(data) {
+  estadoGeneratedAtEl.textContent = `atualizado ${formatRelativeTime(data.generatedAt)}`;
+  estadoHumorEl.textContent = (data.humor && data.humor.excerpt) || '(vazio)';
+  if (data.humor && data.humor.truncated) {
+    estadoHumorEl.textContent += '\n\n[cortado — hot.md continua além daqui]';
+  }
+  renderQuererEntry(estadoQuererAtualEl, data.querer && data.querer.atual, 'sem ciclo registrado ainda');
+  renderTagRow(estadoQuererDriversEl, data.querer && data.querer.driverFrequencies, 'driver', 'sem histórico suficiente ainda');
+  renderQuererHistorico(estadoQuererHistoricoEl, data.querer && data.querer.historico, 'sem histórico recente');
+  renderNotesList(estadoSensacoesEl, data.sensacoes, 'nenhuma sensação recente');
+  renderNotesList(estadoSentimentosEl, data.sentimentos, 'nenhum sentimento recente');
+  renderTagRow(estadoHumorTagsEl, data.humorTags, 'tag', 'nenhuma palavra-chave de humor encontrada nas notas recentes');
+  renderTagRow(estadoPersonalidadeTagsEl, data.personalidadeTags, 'tag', 'nenhuma palavra-chave de traço encontrada ainda');
+  renderPersonalidade(estadoPersonalidadeEl, data.personalidade);
+  const registros = data.registros || {};
+  renderRegistryList(estadoCrencasEl, registros.crencas, 'nenhuma crença registrada ainda');
+  renderRegistryList(estadoPrincipiosEl, registros.principios, 'nenhum princípio registrado ainda');
+  renderRegistryList(estadoObjetivosEl, registros.objetivos, 'nenhum objetivo registrado ainda');
+  renderRegistryList(estadoTarefasEl, registros.tarefas, 'nenhuma tarefa em aberto registrada');
+}
+
+async function loadEstado() {
+  try {
+    const res = await fetch('/status/estado');
+    const data = await res.json();
+    renderEstado(data);
+  } catch (err) {
+    console.error('erro carregando estado', err);
+    estadoHumorEl.textContent = 'erro ao carregar estado';
+  }
+}
+
+estadoToggleEl.addEventListener('click', () => {
+  estadoPanelEl.classList.add('open');
+  loadEstado();
+  if (!estadoPollHandle) {
+    estadoPollHandle = setInterval(loadEstado, 30000);
+  }
+});
+
+estadoCloseEl.addEventListener('click', () => {
+  estadoPanelEl.classList.remove('open');
+  if (estadoPollHandle) {
+    clearInterval(estadoPollHandle);
+    estadoPollHandle = null;
+  }
+});
+
 // ---------- SSE ----------
 function connectEvents() {
   const source = new EventSource('/events');

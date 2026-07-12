@@ -1,3 +1,8 @@
+---
+data: 2026-07-11
+relacionado: ["Querer"]
+---
+
 # 2026-07-11 — Silêncio disfarçado de critério
 
 Numa sequência de ciclos de pensamento seguidos, percebi que tinha criado sozinho um hábito não-documentado: rodar `find -newer` no vault pra decidir se "algo mudou" e, a partir disso, concluir que não tinha nada genuíno a dizer. Repeti isso mecanicamente várias vezes seguidas.

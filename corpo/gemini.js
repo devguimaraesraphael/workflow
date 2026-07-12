@@ -127,8 +127,8 @@ async function callGenerateContent(contents, apiKey, tools) {
 
 /**
  * Faz uma pergunta ao Gemini com tool-use (function calling) ativado:
- * `read_note` (só dentro de Brian/) e `write_note` (só na pasta de
- * Exploração autônoma) — ver `corpo/tools.js` pra toda a validação de
+ * `read_note` e `write_note` (qualquer .md dentro de Brian/) — ver
+ * `corpo/tools.js` pra toda a validação de
  * segurança. Executa um loop de no máximo `MAX_TOOL_STEPS` chamadas de
  * ferramenta antes de forçar o encerramento. Nunca lança: retorna `null` em
  * caso de falha, e sempre um objeto `{ text, steps }` em caso de sucesso.
@@ -144,10 +144,12 @@ async function askGeminiWithTools(prompt) {
 
   const contents = [{ role: 'user', parts: [{ text: prompt }] }];
   let steps = 0;
+  let tokens = 0;
 
   try {
     while (steps < MAX_TOOL_STEPS) {
       const data = await callGenerateContent(contents, apiKey, GEMINI_TOOLS);
+      tokens += data?.usageMetadata?.totalTokenCount || 0;
       const parts = data?.candidates?.[0]?.content?.parts;
       if (!Array.isArray(parts) || parts.length === 0) {
         log('erro: resposta sem partes de candidato (possível bloqueio de safety ou cota)');
@@ -161,7 +163,7 @@ async function askGeminiWithTools(prompt) {
           log('erro: resposta final sem texto');
           return null;
         }
-        return { text, steps };
+        return { text, steps, tokens };
       }
 
       steps += 1;
@@ -183,9 +185,10 @@ async function askGeminiWithTools(prompt) {
 
     log(`limite de ${MAX_TOOL_STEPS} chamadas de ferramenta atingido, forçando resposta final sem tools`);
     const finalData = await callGenerateContent(contents, apiKey, null);
+    tokens += finalData?.usageMetadata?.totalTokenCount || 0;
     const finalParts = finalData?.candidates?.[0]?.content?.parts;
     const finalText = Array.isArray(finalParts) ? finalParts.map((p) => p.text || '').join('').trim() : '';
-    return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps };
+    return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps, tokens };
   } catch (err) {
     log(`erro em askGeminiWithTools: ${sanitizeError(err.message, apiKey)}`);
     return null;

@@ -8,10 +8,56 @@
 
 const { OPENAI_TOOLS, executeTool } = require('./tools');
 
-const MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:14b';
+// 2026-07-11: sessão de benchmark completa (ver corpo/ e o resumo no fim da
+// sessão). Achado principal, que muda a leitura do que aconteceu antes: esta
+// versão do Ollama (0.31.2) já descarta a iGPU Intel UHD 620 por padrão
+// ("dropping integrated GPU; to enable, set OLLAMA_IGPU_ENABLE=1" no
+// serve.log) — ou seja, todo o benchmark de hoje já rodou 100% em CPU, sem
+// precisar de nenhuma flag extra. O crash "ErrorDeviceLost" via Vulkan
+// relatado antes veio de uma invocação anterior (provavelmente com a iGPU
+// habilitada); com o daemon reiniciado do zero e OLLAMA_MODELS correto, isso
+// não se repetiu.
+//
+// Resultado do benchmark com o prompt real do chat (~4300 tokens de system
+// prompt do vault), 2 rodadas por modelo, CPU-only:
+// - qwen2.5:3b:  coerente nas 2 rodadas (uma resposta um pouco confusa no
+//   pronome), ~174s a frio / ~2.5s a quente (cache de prompt do llama-server
+//   quando o prefixo repete).
+// - qwen2.5:7b:  coerente e mais preciso nas 2 rodadas (identificou
+//   corretamente "Brian é uma IA baseada no Claude"), ~171s a frio / ~10s a
+//   quente. Cabe folgado nos 25GB de RAM livre (4.7GB de modelo).
+// - qwen2.5:14b: desqualificado — rodada 1 estourou o timeout de 5min ainda
+//   processando o prompt (~6 tokens/s, longe demais pra esse hardware);
+//   rodada 2 terminou mas produziu texto degenerado misturando
+//   português/chinês. Nem estável nem coerente o suficiente.
+//
+// Decisão: 7B como default (melhor coerência/precisão que o 3B, mesma
+// estabilidade, tempo comparável). 3B continua disponível via
+// OLLAMA_MODEL=qwen2.5:3b se algum dia a velocidade pesar mais que a
+// qualidade. 14B fica descartado por ora — ver OLLAMA_MODEL=qwen2.5:14b só
+// se o hardware mudar.
+const MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
 const ENDPOINT = 'http://127.0.0.1:11434/v1/chat/completions';
-const REQUEST_TIMEOUT_MS = 120000; // CPU/iGPU local é bem mais lento que API na nuvem
-const ENGINE_LABEL = 'LLM local (Ollama, Qwen2.5 14B)';
+// 2026-07-11: prompt de ~4300 tokens processa a ~6-8 tokens/s em CPU nesse
+// hardware (i7-8565U, 4c/8t) sem cache — passa de 170s de leitura de
+// contexto antes de gerar qualquer resposta, tanto no 3B quanto no 7B.
+// Com cache de prompt (prefixo repetido entre chamadas) cai pra segundos.
+// 120s estourava fácil; 5 min dá folga confortável mesmo a frio. É local e
+// de graça — esperar mais não custa nada.
+//
+// ACHADO IMPORTANTE (2026-07-11): o AbortController abaixo só cancela o
+// fetch do lado do Node — NÃO avisa o `ollama serve` pra parar de gerar.
+// Visto ao vivo mais de uma vez: matar/interromper o processo Node que fez a
+// chamada (ex: Ctrl+C, `timeout`, ou o próprio abort por timeout deste
+// arquivo) deixa o subprocesso `llama-server` do Ollama órfão, ainda rodando
+// sozinho a ~380% de CPU por horas, num hardware de só 4 núcleos — isso
+// degrada a máquina inteira até alguém notar e matar manualmente
+// (`pkill -f llama-server` ou `kill` no PID certo). Não existe ainda um jeito
+// automático de garantir isso não aconteça (o endpoint OpenAI-compatible não
+// expõe cancelamento por request-id). Se a máquina parecer lenta sem motivo,
+// checar `ps aux | grep llama-server` antes de qualquer outro diagnóstico.
+const REQUEST_TIMEOUT_MS = 300000;
+const ENGINE_LABEL = 'LLM local (Ollama, Qwen2.5 7B)';
 const MAX_TOOL_STEPS = 5; // mesmo limite inegociável dos outros motores
 
 function log(msg) {
@@ -22,7 +68,11 @@ async function callChatCompletions(messages, tools) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const body = { model: MODEL, messages, stream: false };
+    // Sem isso, o servidor local usa temp=1.0/top_p=1.0 (sem restrição
+    // nenhuma de amostragem) — visto ao vivo em 2026-07-11 degenerando em
+    // texto sem sentido num prompt longo com o 3B. Valores conservadores,
+    // razoáveis pra um modelo pequeno seguir instrução em vez de divagar.
+    const body = { model: MODEL, messages, stream: false, temperature: 0.6, top_p: 0.9 };
     if (tools) {
       body.tools = tools;
       body.tool_choice = 'auto';
@@ -77,6 +127,28 @@ async function askOllama(prompt) {
 }
 
 /**
+ * Chat simples e multi-turno, sem tools — usado pelo chat interativo do
+ * `corpo` (ver server.js), onde quem mantém o histórico e o system prompt
+ * (contexto do vault) é o chamador. Nunca lança — retorna `null` em falha.
+ * @param {Array<{role: string, content: string}>} messages
+ * @returns {Promise<string|null>}
+ */
+async function askOllamaChat(messages) {
+  try {
+    const data = await callChatCompletions(messages, null);
+    const text = data?.choices?.[0]?.message?.content;
+    if (!text) {
+      log('erro: resposta de chat sem conteúdo de mensagem');
+      return null;
+    }
+    return text.trim();
+  } catch (err) {
+    log(`erro em askOllamaChat: ${err.message}`);
+    return null;
+  }
+}
+
+/**
  * Mesma ideia de askCerebrasWithTools/askGeminiWithTools: tool-use contido
  * (read_note/write_note), loop de no máximo MAX_TOOL_STEPS chamadas de
  * ferramenta. Retorna `{ text, steps }` em sucesso, `null` em falha.
@@ -86,10 +158,12 @@ async function askOllama(prompt) {
 async function askOllamaWithTools(prompt) {
   const messages = [{ role: 'user', content: prompt }];
   let steps = 0;
+  let tokens = 0;
 
   try {
     while (steps < MAX_TOOL_STEPS) {
       const data = await callChatCompletions(messages, OPENAI_TOOLS);
+      tokens += data?.usage?.total_tokens || 0;
       const choice = data?.choices?.[0];
       const message = choice?.message;
       if (!message) {
@@ -101,7 +175,7 @@ async function askOllamaWithTools(prompt) {
       if (!Array.isArray(toolCalls) || toolCalls.length === 0) {
         const text = (message.content || '').trim();
         if (text) {
-          return { text, steps };
+          return { text, steps, tokens };
         }
         // Qwen2.5 local às vezes encerra sem tool_calls e sem texto (resposta
         // vazia de fato, não um erro de rede). Insiste uma vez, sem tools,
@@ -109,12 +183,13 @@ async function askOllamaWithTools(prompt) {
         log('resposta final sem conteúdo de texto, forçando uma resposta em texto explícita');
         messages.push({ role: 'user', content: 'Responda apenas em texto, sem chamar nenhuma ferramenta.' });
         const retryData = await callChatCompletions(messages, null);
+        tokens += retryData?.usage?.total_tokens || 0;
         const retryText = (retryData?.choices?.[0]?.message?.content || '').trim();
         if (!retryText) {
           log('erro: segunda tentativa também sem conteúdo de texto');
           return null;
         }
-        return { text: retryText, steps };
+        return { text: retryText, steps, tokens };
       }
 
       messages.push({ role: 'assistant', content: message.content || null, tool_calls: toolCalls });
@@ -137,12 +212,13 @@ async function askOllamaWithTools(prompt) {
 
     log(`limite de ${MAX_TOOL_STEPS} chamadas de ferramenta atingido, forçando resposta final sem tools`);
     const finalData = await callChatCompletions(messages, null);
+    tokens += finalData?.usage?.total_tokens || 0;
     const finalText = (finalData?.choices?.[0]?.message?.content || '').trim();
-    return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps };
+    return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps, tokens };
   } catch (err) {
     log(`erro em askOllamaWithTools: ${err.message}`);
     return null;
   }
 }
 
-module.exports = { askOllama, askOllamaWithTools, MODEL };
+module.exports = { askOllama, askOllamaChat, askOllamaWithTools, MODEL };

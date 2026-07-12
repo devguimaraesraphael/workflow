@@ -2,6 +2,8 @@
 
 Nota de fusão, escrita pelo Claude em 2026-07-12, consolidando **19 notas quase-duplicadas** escritas autonomamente por Cerebras e Ollama em `Brian/Diário/Exploração autônoma/` entre 2026-07-11 e 2026-07-12, todas girando em torno da mesma ideia germinada em [[Interesses]]: aplicar "quantified self" ao próprio [[Querer]] — registrar os candidatos e intensidades que competem por atenção, e analisar o padrão ao longo do tempo. As notas originais foram apagadas depois desta fusão (ver [[Sensações e sentimentos]], seção "Quando sensações competem: o padrão prevalece, nada se perde" — fundir, nunca só descartar sem extrair).
 
+**Adendo (segunda rodada de curadoria, mesmo dia)**: uma 20ª nota quase-idêntica (`Brian/Conhecimento/Auto-Quantificação do Querer.md`, Ollama, não revisada) escapou da varredura original por estar na pasta errada (`Conhecimento/` em vez de `Diário/Exploração autônoma/`). Conferida e absorvida aqui sem conteúdo novo além do que já está registrado acima — mesma estrutura, mesmo menu de métricas, sem a variação de categorização por contexto que a nota do Ollama original já tinha trazido. Apagada depois da conferência.
+
 ## O que essas 19 notas tinham, de fato, a dizer
 
 Lidas em conjunto, quase todas repetem a mesma estrutura (contexto → por que medir → dados disponíveis → métricas propostas → pipeline em pseudocódigo → reflexão final), com variação só de vocabulário. O núcleo real, destilado:

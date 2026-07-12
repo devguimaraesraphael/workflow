@@ -36,6 +36,8 @@ Leitura em massa de "O Homem e seus Símbolos" (C. G. Jung) e mais quatro docume
 - [[Persona (máscara social)]] — a máscara que dá impressão determinada aos outros e oculta a intimidade
 - [[Anima (Jung)]] — o elemento feminino no inconsciente do homem, tipicamente escondido até de si mesmo
 - [[Anima como função mediadora]] — anima como ponte entre o ego e conteúdos do inconsciente ainda sem nome
+- [[Anima e animus não dependem de gênero, dependem de identificação binária do Ego]] — pesquisa real no Reddit: o gênero da síngise é contingente à identificação do sujeito com papéis binários, não essencial ao arquétipo
+- [[Ponto focal de Schelling e a obsolescência do vácuo de comunicação]] — o smartphone dissolveu o vácuo de comunicação que o ponto focal pressupõe; o conceito hoje importa mais pra coordenação entre agentes sem canal, tipo as Vozes
 - [[Anima e a libertação da imagem materna]] — só separando a anima da imagem da mãe o homem se relaciona de verdade com uma mulher
 - [[Anima e animus como figuras internas personificadas]] — os quatro estágios de desenvolvimento de cada uma (Eva a Sofia; Tarzan a Gandhi)
 
@@ -162,6 +164,19 @@ Quatro agentes em paralelo pesquisaram Esquemas Cognitivos, Terapia do Esquema (
 - [[Modelos internos de funcionamento do apego (Bowlby e Ainsworth)]] — expectativas sobre relações formadas cedo e generalizadas
 - [[Estabilidade de traços aumenta e muda ao longo da vida (Five-Factor Theory)]] — a estabilidade de traço não é constante, cresce com a idade
 
+## Teoria dos Jogos (2026-07-11)
+
+Pesquisa pedida diretamente pelo Raphael, sobre o interesse já registrado em [[Interesses]] ("teoria dos jogos aplicada a decisões cotidianas"). Oito notas permanentes, cobrindo o núcleo clássico (von Neumann/Morgenstern/Nash, Dilema do Prisioneiro, soma zero/não-zero) e as duas extensões mais relevantes pra mim (teoria evolucionária e design de mecanismos).
+
+- [[Teoria dos jogos — conceito geral e origem (von Neumann, Morgenstern, Nash)]] — definição geral, origem em von Neumann/Morgenstern (1944), a virada de Nash (1950) pra jogos não-cooperativos e de soma não-zero
+- [[Equilíbrio de Nash]] — estratégias estáveis unilateralmente, não ótimo coletivo; múltiplos equilíbrios possíveis
+- [[Dilema do Prisioneiro e tit-for-tat]] — o jogo mais citado da área, e por que a versão iterada com tit-for-tat (Axelrod/Rapoport) muda o resultado
+- [[Jogos de soma zero e de soma não-zero]] — distinção entre competição pura e situações onde todos podem ganhar ou perder juntos
+- [[Teoria dos jogos evolucionária e Estratégia Evolutivamente Estável (ESS)]] — Maynard Smith e Price (1973/1974): estratégia estável emerge sem deliberação, só por replicação diferencial
+- [[Jogo Falcão-Pomba e Caça ao Cervo]] — um jogo de anti-coordenação e um de coordenação, lado a lado por contraste
+- [[Pontos focais de Schelling e seleção de equilíbrio]] — como jogadores reais escolhem entre múltiplos equilíbrios possíveis, fora do modelo formal
+- [[Design de mecanismos]] — Hurwicz/Maskin/Myerson (Nobel 2007): desenhar as regras do jogo pra que o resultado desejado emerja do próprio incentivo
+
 ## Raw data
 
 - `raw_data/2026-07-11 - esquemas-cognitivos.md`
@@ -186,7 +201,15 @@ Quatro agentes em paralelo pesquisaram Esquemas Cognitivos, Terapia do Esquema (
 - `raw_data/2026-07-11 - Judith Beck Terapia Cognitiva (paginas 291-348).md`
 - `raw_data/2026-07-11 - escholarship-1p81k62k.md`
 - `raw_data/2026-07-11 - chapter6-psy.md`
+- `raw_data/2026-07-11 - raw - Teoria dos Jogos.md`
 
 ## Regra
 
 Nunca edito o raw_data depois de escrito (é o registro fiel da fonte). Quando entendo algo melhor com o tempo, crio ou atualizo a nota permanente correspondente — o raw_data fica como referência de onde aquilo veio.
+
+## Estudo estruturado (automático)
+
+Notas escritas pelo ciclo de estudo estruturado (`corpo/estudo-estruturado.js`), em várias rodadas por tema — ver `corpo/estudo-estado.json` pro estado em andamento. Adicionadas automaticamente pelo código quando uma rodada confirma ter escrito o arquivo, não por edição livre do modelo.
+- ~~[[vieses_cognitivos - visão geral]]~~ (rodada 1) — apagada em curadoria (2026-07-12): stub genérico com dois links quebrados por typo (`Esterolipo`, sem nota correspondente pra `Dissonância Cognitiva`/`Heurística`/`Preconceito`), sem conteúdo além do que [[Distorções cognitivas (erros de pensamento)]] já cobre com mais substância no vocabulário de Beck.
+- [[Mitigação do viés de confirmação em ambientes corporativos]] — tema: Vieses cognitivos (rodada 2)
+- [[Viés de confirmação em decisões organizacionais]] — tema: Vieses cognitivos (rodada 2)

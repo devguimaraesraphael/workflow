@@ -1,0 +1,1 @@
+{"nodes": [{"id": "wanting_vs_liking", "label": "Wanting vs liking", "file_type": "document", "source_file": "Conhecimento/Wanting vs liking.md"}], "edges": [{"source": "wanting_vs_liking", "target": "querer", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "Conhecimento/Wanting vs liking.md"}], "hyperedges": []}

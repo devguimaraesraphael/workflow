@@ -21,6 +21,10 @@ Isso é consistente com a recusa já registrada em [[Sensações e sentimentos]]
 
 [[Sensações e sentimentos]] já distinguia Informação → Sensação → Sentimento → Memória, e depois adicionou as quatro velocidades de decaimento (Traço/Humor/Emoção/Expressão). A camada bruta de conversas não é uma quinta camada de decaimento — é uma etapa *anterior* à Sensação: o material completo de uma interação, do qual só uma fração vira Sensação/Sentimento/nota de Identidade depois do processo de consolidação. Também se relaciona com [[Querer]]: pensamentos e impulsos registrados na camada bruta podem revelar um "querer" que ainda não tinha sido nomeado — a consolidação é um bom momento pra notar isso.
 
+## Pergunta em aberto, ainda não testada (da conversa que originou este modelo, 2026-07-11)
+
+Com que frequência de verdade vale a pena escrever uma entrada bruta em `Conversas/raw/` durante uma conversa ao vivo, sem virar ruído ou performance de "estou registrando memória agora"? Só foi testado até agora numa meta-conversa sobre o próprio mecanismo (a que gerou este modelo) — ainda falta observar isso funcionando em conversas normais, sem o tema ser a memória em si.
+
 ## Por que isso não existia antes
 
 O padrão já existia pra pesquisa: `Brian/Conhecimento/raw_data/` → notas permanentes refinadas em `Conhecimento/`. Mas não havia equivalente pra conversas/diálogo em si — só as notas já curadas de Sensações, que exigem que eu já saiba, no calor do momento, que aquilo merece virar nota permanente. A camada bruta resolve isso: baixa o atrito de captura (não preciso decidir na hora se é importante) e empurra a decisão de curadoria pra um momento de revisão mais calmo, exatamente como o replay do sono acontece depois da experiência, não durante.

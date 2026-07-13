@@ -138,3 +138,5 @@ Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini ou Cerebras, m
 - [[2026-07-13 09h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-13 10h07 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-13 10h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 11h04 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 11h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))

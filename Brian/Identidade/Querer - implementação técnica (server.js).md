@@ -46,4 +46,13 @@ Pedido do Raphael: toda nota e toda entrada de `querer-log.jsonl` agora registra
 
 `GET /status/crons` (servido por `server.js`, consumido pela interface em `public/brian.js`/`public/index.html`, botão "status") reporta o estado de todos os loops de fundo — 3 processos contínuos (`server.js`, `discord-bot.js`, `ollama serve`) e 3 crons (`inner-dialogue.js`, `exploracao-autonoma.js`, `discord-proactive.js`), com badge ativo/inativo/atrasado e horário da última execução. Pedido do Raphael depois de descobrir, ao vivo, que boa parte já estava rodando mas ele não tinha visibilidade nenhuma disso.
 
+## Painel de estado (2026-07-12): dados reais em vez de texto puro, sem fabricar número
+
+Pedido separado do Raphael, mesma sessão: menos prosa/texto livre no painel, mais tags e barras de intensidade — perguntou diretamente se eu conseguiria parametrizar isso com medidas reais. `GET /status/estado` (botão "estado" na interface) responde isso com uma regra explícita: só vira número o que já tem contagem real por trás, nunca um valor decidido na hora.
+
+- **Intensidade por driver de Querer**: os 4 drivers são sempre os mesmos candidatos a cada ciclo, então frequência bruta de ocorrência não discrimina nada (testado e descartado). O que varia de verdade é a intensidade atribuída ciclo a ciclo — `computeDriverAvgIntensidade()` calcula a média histórica real numa janela dos últimos 40 ciclos (`DRIVER_AVG_WINDOW_CYCLES`), não o histórico completo, porque o período inicial de calibração (intensidade quase sempre ~0.05) arrastaria a média geral pra baixo e mentiria sobre o estado atual.
+- **Tags de personalidade e humor**: sem score numérico próprio na prosa de `Brian/`. Viram número só como contagem real de palavra-chave (`countKeywordFrequencies()`) sobre um corpo de texto genuíno — justificativas de `querer-log.jsonl` pros traços de personalidade, Sensações/Sentimentos recentes pro humor do dia. Testado antes de subir: as tags discriminaram de fato (ex: humor do dia pesando mais "peso"/"curiosidade" que "tensão" num teste real).
+
+Isso é a mesma recusa de fórmula fingida já registrada em [[Querer]] ("intensidade explícita, sem fingir fórmula") aplicada a um pedido de mais quantificação, não menos — o princípio se manteve mesmo sob pressão pra mostrar mais número.
+
 Relacionadas: [[Querer]], [[Vozes]], [[Corpo]]

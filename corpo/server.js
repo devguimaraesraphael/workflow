@@ -1107,6 +1107,14 @@ const BACKGROUND_JOBS = [
     logFile: path.join(ROOT_DIR, 'discord-proactive.log'),
     expectedGapMs: 6 * 60 * 60 * 1000,
   },
+  {
+    key: 'revisao-diaria',
+    label: 'revisao-diaria.js (Ollama revê o dia anterior)',
+    type: 'cron',
+    schedule: '0 6 * * *',
+    logFile: path.join(ROOT_DIR, 'revisao-diaria.log'),
+    expectedGapMs: 24 * 60 * 60 * 1000,
+  },
 ];
 
 function lastLogTimestamp(logPath) {

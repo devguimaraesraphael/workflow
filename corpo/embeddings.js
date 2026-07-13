@@ -14,11 +14,13 @@
 // bruta (cosine similarity) é instantâneo e não traz mais uma dependência pra
 // manter. Se o vault crescer ordens de grandeza, revisitar essa escolha.
 //
-// FASE DE TESTE (ver `Brian/hot.md`): esta camada só REGISTRA a similaridade
-// encontrada, não bloqueia escrita sozinha — ainda não há um limiar
-// calibrado. Quem bloqueia continua sendo só o `checkDuplicateInExploracao`
-// existente. Depois de uma semana de dados reais em `embeddings-metrics.jsonl`,
-// decidir com o Raphael se/como isso vira critério de bloqueio.
+// 2026-07-13: promovido de diagnóstico pra critério de bloqueio real (ver
+// `checkSemanticDuplicate` em `tools.js`). Ficou uma semana só registrando em
+// `embeddings-metrics.jsonl` (2026-07-12 a 2026-07-13) e sinalizou 16/16
+// escritas reais como duplicata provável (score 0.76-0.96) — o bloqueio
+// anterior (LLM comparando 150 chars) nunca pegou nenhuma delas. `findNearest`
+// em si continua sendo só o cálculo de similaridade; a decisão de bloquear ou
+// não mora em `tools.js`, não aqui.
 
 const fs = require('fs');
 const path = require('path');

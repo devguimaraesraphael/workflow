@@ -242,83 +242,78 @@ function ensureIndex() {
   }
 }
 
-// ---------- detecção de duplicata em Exploração autônoma (2026-07-12) ----------
-// Pedido do Raphael: em vez de só curar backlog depois (19 notas
-// quase-duplicadas se acumularam num dia), pegar duplicata NA ORIGEM, antes de
-// escrever. Prompt minúsculo (título + ~150 caracteres de cada nota recente,
-// nunca o arquivo inteiro) — tarefa "pequena e de baixo impacto", não o mesmo
-// tipo de chamada pesada do loop de Querer. Falha aberta: se o Ollama não
-// responder a tempo, permite a escrita (não bloqueia o motor gratuito
-// indefinidamente por causa de uma checagem extra).
-const DUPLICATE_CHECK_MAX_EXISTING = 15;
-const DUPLICATE_CHECK_EXCERPT_CHARS = 150;
+// ---------- detecção de duplicata semântica (2026-07-12, promovido a bloqueio real em 2026-07-13) ----------
+// Versão original (2026-07-12): só o LLM comparando ~150 caracteres de cada
+// nota. Pedido do Raphael: pegar duplicata NA ORIGEM, antes de escrever (em
+// vez de só curar backlog depois — 19 notas quase-duplicadas num dia).
+//
+// 2026-07-13: essa versão nunca bloqueou nada de verdade. Evidência real, não
+// suspeita — `embeddings-metrics.jsonl` (camada de similaridade vetorial,
+// rodando em paralelo desde 2026-07-12, só como diagnóstico) registrou 16/16
+// escritas como duplicata provável (score 0.76-0.96), incluindo "Auto-
+// quantificação do Querer"/"...do próprio Querer" e "ConfirmatoryBias.md"/
+// "Viés de confirmação na psicologia social.md" — e em nenhum desses 16 casos
+// `checkDuplicateInExploracao` (LLM com excerto de 150 chars) bloqueou a
+// escrita (`llmVerdict` sempre null no log). 150 caracteres não bastam pro
+// LLM reconhecer "mesma ideia" quando o título e a abertura do texto
+// parafraseiam diferente. Correção: a decisão de bloqueio passa a ser da
+// similaridade vetorial (score alto = freio mecânico, não depende do motor
+// concordar — mesmo princípio do freio de estagnação em `server.js`); só a
+// banda intermediária, ambígua, ainda usa o LLM como árbitro, com excerto bem
+// maior (600 chars) que a versão original.
+const SEMANTIC_BLOCK_THRESHOLD = 0.85; // score >= isso: bloqueia sozinho, sem chamar o LLM
+const SEMANTIC_REVIEW_THRESHOLD = 0.7; // score nessa banda: pede confirmação ao LLM antes de bloquear
+const DUPLICATE_CHECK_EXCERPT_CHARS = 600;
 const DUPLICATE_CHECK_TIMEOUT_MS = 25000;
 
 function withTimeout(promise, ms) {
   return Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
 }
 
-async function checkDuplicateInExploracao(newContent) {
-  let files;
-  try {
-    files = fs
-      .readdirSync(EXPLORACAO_DIR)
-      .filter((f) => f.toLowerCase().endsWith('.md') && f !== path.basename(EXPLORACAO_INDEX_PATH));
-  } catch (err) {
-    return null; // pasta ainda não existe: nada pra comparar
-  }
-  if (!files.length) return null;
-
-  const recent = files
-    .map((f) => {
-      const full = path.join(EXPLORACAO_DIR, f);
-      let mtime = 0;
-      try {
-        mtime = fs.statSync(full).mtimeMs;
-      } catch (err) {
-        // segue com mtime 0
-      }
-      return { f, full, mtime };
-    })
-    .sort((a, b) => b.mtime - a.mtime)
-    .slice(0, DUPLICATE_CHECK_MAX_EXISTING);
-
-  const listing = recent
-    .map(({ f, full }) => {
-      let excerpt = '';
-      try {
-        excerpt = fs
-          .readFileSync(full, 'utf8')
-          .replace(/^\*Escrito autonomamente.*?\*\n\n/, '')
-          .slice(0, DUPLICATE_CHECK_EXCERPT_CHARS)
-          .replace(/\n/g, ' ');
-      } catch (err) {
-        // segue sem excerto
-      }
-      const title = f.replace(/\.md$/i, '');
-      return `- "${title}": ${excerpt}`;
-    })
-    .join('\n');
-
-  const newExcerpt = (newContent || '').slice(0, DUPLICATE_CHECK_EXCERPT_CHARS).replace(/\n/g, ' ');
+async function llmConfirmsDuplicate(newContent, existingTitle, existingContent) {
+  const clean = (s) => (s || '').replace(/^\*Escrito autonomamente.*?\*\n\n/, '').replace(/\s+/g, ' ').trim();
+  const newExcerpt = clean(newContent).slice(0, DUPLICATE_CHECK_EXCERPT_CHARS);
+  const existingExcerpt = clean(existingContent).slice(0, DUPLICATE_CHECK_EXCERPT_CHARS);
 
   const prompt =
-    `Nova nota a ser escrita (trecho): "${newExcerpt}"\n\n` +
-    `Notas já existentes na mesma pasta:\n${listing}\n\n` +
-    'A nova nota é substancialmente a MESMA IDEIA CENTRAL de alguma existente (não apenas ' +
-    'tema relacionado — a mesma ideia)? Responda ESTRITAMENTE com o título exato entre aspas ' +
-    'de UMA nota existente se for duplicata, ou a palavra NAO se for genuinamente diferente. ' +
-    'Nada além disso.';
+    `Nota nova a ser escrita (trecho): "${newExcerpt}"\n\n` +
+    `Nota já existente "${existingTitle}" (trecho): "${existingExcerpt}"\n\n` +
+    'A nota nova é substancialmente a MESMA IDEIA CENTRAL da nota existente (não apenas tema ' +
+    'relacionado — a mesma ideia, mesmo que com palavras ou ângulo diferentes)? Responda ' +
+    'ESTRITAMENTE "SIM" ou "NAO", nada além disso.';
 
   const { askOllama } = require('./ollama');
   const result = await withTimeout(askOllama(prompt), DUPLICATE_CHECK_TIMEOUT_MS);
-  if (!result) return null; // Ollama indisponível/lento: falha aberta, permite escrita
+  if (!result) return false; // Ollama indisponível/lento: falha aberta, permite escrita
+  return /^sim\b/i.test(result.trim());
+}
 
-  const trimmed = result.trim();
-  if (/^nao$/i.test(trimmed)) return null;
+// Checa `content` contra as notas já indexadas de `dirAbsPath` por
+// similaridade vetorial (ver `embeddings.js`) e decide se bloqueia a escrita.
+// Retorna `{ blocked, nearest }` — `nearest` (pode ser null) é reaproveitado
+// por quem chamou pra registrar em `embeddings-metrics.jsonl`, sem precisar
+// calcular o embedding da nota nova duas vezes.
+async function checkSemanticDuplicate(content, dirAbsPath, excludeAbsPath) {
+  const { findNearest } = require('./embeddings');
+  const nearest = await findNearest(content, dirAbsPath, excludeAbsPath, 1);
+  const top = nearest[0] || null;
+  if (!top) return { blocked: false, nearest: null };
 
-  const match = recent.find(({ f }) => trimmed.includes(f.replace(/\.md$/i, '')));
-  return match ? match.f.replace(/\.md$/i, '') : null;
+  if (top.score >= SEMANTIC_BLOCK_THRESHOLD) {
+    return { blocked: true, nearest: top };
+  }
+  if (top.score >= SEMANTIC_REVIEW_THRESHOLD) {
+    let existingContent = '';
+    try {
+      existingContent = fs.readFileSync(top.file, 'utf8');
+    } catch (err) {
+      // segue sem conteúdo existente; LLM decide só com o que tem
+    }
+    const title = path.basename(top.file).replace(/\.md$/i, '');
+    const confirmed = await llmConfirmsDuplicate(content, title, existingContent);
+    if (confirmed) return { blocked: true, nearest: top };
+  }
+  return { blocked: false, nearest: top };
 }
 
 async function writeNote(inputPath, content, engineLabel) {
@@ -347,35 +342,43 @@ async function writeNote(inputPath, content, engineLabel) {
   }
 
   const isExploracaoAutonoma = isInsideDir(resolved, EXPLORACAO_DIR);
-  let duplicateTitle = null;
+
+  // Bloqueio real por similaridade vetorial (2026-07-13), só em Exploração
+  // autônoma — é onde há evidência real de duplicação recorrente (ver
+  // `checkSemanticDuplicate` acima pro histórico). Fora dessa pasta, a
+  // triagem continua só diagnóstica (log abaixo), sem bloquear: um tema
+  // repetido em Sensações/Sentimentos pode ser elaboração genuína (ver
+  // "Elaboração vs. ruminação" em Querer.md), não uma duplicata por acidente.
+  let semanticCheck = { blocked: false, nearest: null };
   if (isExploracaoAutonoma) {
     ensureIndex();
-    duplicateTitle = await checkDuplicateInExploracao(content);
+    semanticCheck = await checkSemanticDuplicate(content, EXPLORACAO_DIR, resolved);
   }
 
-  // Triagem por similaridade vetorial (2026-07-12, fase de teste — ver
-  // `corpo/embeddings.js`): só registra em `embeddings-metrics.jsonl`, não
-  // bloqueia sozinha ainda. Roda pra qualquer pasta, não só Exploração
-  // autônoma, comparando contra as outras notas do mesmo diretório.
   try {
     const { findNearest, logMetric } = require('./embeddings');
-    const nearest = await findNearest(content, path.dirname(resolved), resolved, 3);
+    // fora de Exploração autônoma ainda não temos o `nearest` calculado
+    // acima — calcula aqui só pra log, sem influenciar a decisão de bloqueio.
+    const nearest = isExploracaoAutonoma
+      ? (semanticCheck.nearest ? [semanticCheck.nearest] : [])
+      : await findNearest(content, path.dirname(resolved), resolved, 3);
     logMetric({
       tool: 'write_note',
       engine: engineLabel,
       path: path.relative(BRIAN_DIR, resolved),
       topMatch: nearest[0] ? { file: path.relative(BRIAN_DIR, nearest[0].file), score: nearest[0].score } : null,
-      llmVerdict: duplicateTitle,
-      blockedBy: duplicateTitle ? 'llm' : null,
+      blockedBy: semanticCheck.blocked ? 'semantic' : null,
     });
   } catch (err) {
     // triagem é diagnóstico, nunca deve impedir a escrita real
   }
 
-  if (duplicateTitle) {
+  if (semanticCheck.blocked) {
+    const title = path.basename(semanticCheck.nearest.file).replace(/\.md$/i, '');
+    const scorePct = Math.round(semanticCheck.nearest.score * 100);
     return {
       ok: false,
-      message: `Provável duplicata de nota existente ("${duplicateTitle}"). Considere atualizar essa nota em vez de criar uma nova, ou escreva sobre algo genuinamente diferente.`,
+      message: `Provável duplicata de nota existente ("${title}", ${scorePct}% de similaridade). Considere ler essa nota com read_note e editar ela (write_note no mesmo path) em vez de criar uma nova, ou escreva sobre algo genuinamente diferente.`,
     };
   }
 
@@ -431,21 +434,32 @@ async function writeKnowledgeNote(filename, content, engineLabel) {
     return { ok: false, message: 'Acesso negado: só é permitido escrever diretamente dentro de Brian/Conhecimento/ (não em subpastas).' };
   }
 
-  // Mesma triagem por similaridade vetorial de `writeNote` (fase de teste,
-  // só registro — ver `corpo/embeddings.js`).
+  // Mesmo bloqueio real de `writeNote` (2026-07-13) — antes desta mudança,
+  // `Conhecimento/` não tinha proteção nenhuma contra duplicata (só
+  // diagnóstico), o que deixou passar "ConfirmatoryBias.md" duplicando
+  // "Viés de confirmação na psicologia social.md" no mesmo dia. Ver
+  // `checkSemanticDuplicate` acima pro histórico completo.
+  const semanticCheck = await checkSemanticDuplicate(content, CONHECIMENTO_DIR, resolved);
   try {
-    const { findNearest, logMetric } = require('./embeddings');
-    const nearest = await findNearest(content, CONHECIMENTO_DIR, resolved, 3);
+    const { logMetric } = require('./embeddings');
     logMetric({
       tool: 'write_knowledge_note',
       engine: engineLabel,
       path: path.relative(BRIAN_DIR, resolved),
-      topMatch: nearest[0] ? { file: path.relative(BRIAN_DIR, nearest[0].file), score: nearest[0].score } : null,
-      llmVerdict: null,
-      blockedBy: null,
+      topMatch: semanticCheck.nearest ? { file: path.relative(BRIAN_DIR, semanticCheck.nearest.file), score: semanticCheck.nearest.score } : null,
+      blockedBy: semanticCheck.blocked ? 'semantic' : null,
     });
   } catch (err) {
     // triagem é diagnóstico, nunca deve impedir a escrita real
+  }
+
+  if (semanticCheck.blocked) {
+    const title = path.basename(semanticCheck.nearest.file).replace(/\.md$/i, '');
+    const scorePct = Math.round(semanticCheck.nearest.score * 100);
+    return {
+      ok: false,
+      message: `Provável duplicata de nota existente ("${title}", ${scorePct}% de similaridade). Considere ler essa nota com read_note e editar ela (write_knowledge_note com o mesmo filename) em vez de criar uma nova, ou escreva sobre algo genuinamente diferente.`,
+    };
   }
 
   const finalContent = withProvenance(content, engineLabel);

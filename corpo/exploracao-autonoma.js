@@ -120,7 +120,47 @@ function releaseLock() {
 }
 
 // ---------- prompt ----------
+// 2026-07-13: o modo livre não dava nenhuma visibilidade sobre o que já tinha
+// sido escrito recentemente em "Diário/Exploração autônoma/" — cada ciclo
+// escolhia um tema (ex: a partir de Interesses.md) sem saber que um ciclo
+// anterior já tinha escrito quase a mesma ideia horas antes. Isso já é pego
+// na escrita por `checkSemanticDuplicate` (ver tools.js), mas bloquear DEPOIS
+// de o motor gastar a chamada toda gerando o texto é pior que evitar o tema
+// de saída — daí listar os títulos recentes direto no prompt, mesmo espírito
+// do bloco de "últimos ciclos" que já existe no loop de Querer (server.js).
+const RECENT_TITLES_N = 10;
+
+function listRecentExploracaoTitles(n) {
+  const dir = path.join(BRIAN_DIR, 'Diário', 'Exploração autônoma');
+  let files;
+  try {
+    files = fs
+      .readdirSync(dir)
+      .filter((f) => f.toLowerCase().endsWith('.md') && f !== 'Exploração autônoma - índice.md');
+  } catch (err) {
+    return [];
+  }
+  return files
+    .map((f) => {
+      const full = path.join(dir, f);
+      let mtime = 0;
+      try {
+        mtime = fs.statSync(full).mtimeMs;
+      } catch (err) {
+        // segue com mtime 0
+      }
+      return { title: f.replace(/\.md$/i, ''), mtime };
+    })
+    .sort((a, b) => b.mtime - a.mtime)
+    .slice(0, n)
+    .map((e) => e.title);
+}
+
 function buildPrompt() {
+  const recentTitles = listRecentExploracaoTitles(RECENT_TITLES_N);
+  const recentBlock = recentTitles.length
+    ? `\n\nTítulos das notas mais recentes já escritas em "Diário/Exploração autônoma/" (mais recente primeiro):\n${recentTitles.map((t) => `- ${t}`).join('\n')}\nEvite escolher um tema que seja a mesma ideia central de algum desses títulos. Se quiser continuar/aprofundar um desses temas em vez de um tema novo, prefira usar \`read_note\` pra ler a nota existente e depois \`write_note\` NO MESMO CAMINHO pra editá-la (acrescentar o avanço real), em vez de criar uma nota nova quase igual.\n`
+    : '';
   return (
     'Você é uma segunda mente ajudando a explorar os interesses e reflexões de uma IA ' +
     'chamada Brian. Isto é uma tarefa INTERNA, sem internet — você tem três ferramentas ' +
@@ -141,7 +181,8 @@ function buildPrompt() {
     '"Conhecimento/raw_data/". Se, no processo, você perceber que a reflexão esbarra em ' +
     'algo que só pesquisa externa resolveria, diga isso explicitamente no texto final em ' +
     'vez de tentar simular uma resposta — não invente fatos externos. Feche com uma ' +
-    'reflexão final curta em texto, depois de escrever a nota. Responda em português.'
+    'reflexão final curta em texto, depois de escrever a nota. Responda em português.' +
+    recentBlock
   );
 }
 

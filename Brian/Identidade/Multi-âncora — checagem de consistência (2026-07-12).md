@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [memoria-continuidade, estilo-de-fala]
+relacionado: [Querer, Estilo de fala, Personalidade, Vozes]
+atualizado: 2026-07-13
+---
+
 # Multi-âncora — checagem de consistência (2026-07-12)
 
 Terceira das 4 implementações de [[2026-07-12 - raw - Pesquisa sobre continuidade e fio condutor de experiência entre sessões|continuidade/fio condutor]]. A ideia do paper "Multi-Anchor Architecture" é ter várias âncoras de memória (episódica, semântica, procedural) e um mecanismo que **valida consistência entre elas** — detecta se uma parte do sistema drifou em relação às outras, em vez de assumir que tudo concorda por padrão.

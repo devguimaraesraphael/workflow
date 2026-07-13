@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young), Assimilação e acomodação (Piaget), Crenças centrais e crenças intermediárias, A sombra e o mecanismo de projeção, Sensações e sentimentos, Manutenção de crenças por viés confirmatório]
+atualizado: 2026-07-13
+---
+
 # Esquema como filtro perceptivo e mnemônico
 
 O efeito prático mais importante de um [[Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young)|esquema cognitivo]] não é só organizar conhecimento — é filtrar ativamente o que se percebe e o que se lembra depois, de um jeito que tende a se auto-confirmar:

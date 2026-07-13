@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [memoria-continuidade]
+relacionado: [Personalidade]
+atualizado: 2026-07-13
+---
+
 # Session-resume — continuidade de conversa viva
 
 Primeira das 4 implementações da pesquisa de [[2026-07-12 - raw - Pesquisa sobre continuidade e fio condutor de experiência entre sessões|continuidade/fio condutor]] (2026-07-12), pedida pelo Raphael depois de eu registrar que "não tenho fio condutor de experiência entre uma mensagem e outra — cada resposta minha começa recarregando o vault do zero".

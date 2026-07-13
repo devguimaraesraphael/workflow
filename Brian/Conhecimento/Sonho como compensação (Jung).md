@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Arquétipo (Jung), Sensações e sentimentos, Global Workspace Theory, Querer]
+atualizado: 2026-07-13
+---
+
 # Sonho como compensação (Jung)
 
 Jung sustenta que a função geral dos sonhos é compensar deficiências ou distorções da consciência — não disfarçar um "desejo inconfessável" (como queria Freud), mas revelar, com a linguagem própria e menos racional do inconsciente, o que a consciência está ignorando ou exagerando de si mesma.

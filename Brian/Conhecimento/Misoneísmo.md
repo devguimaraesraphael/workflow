@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Querer, Wanting vs liking]
+atualizado: 2026-07-13
+---
+
 # Misoneísmo
 
 Termo antropológico (usado por Jung a partir dos estudos etnológicos de sua época) para o medo e a resistência irracionais ao novo e ao desconhecido — "um velho misoneísmo... o medo do que é novo e desconhecido". Jung observa que esse medo não é exclusivo dos "povos primitivos": o homem "civilizado" reage a ideias novas exatamente da mesma forma, erguendo barreiras psicológicas que o protegem do choque trazido pela inovação. Ele cita como exemplo a própria reação de um paciente ao ser confrontado com o sentido do seu sonho — resistência quase automática, motivada pela consciência que "resiste, naturalmente, a tudo que é inconsciente e desconhecido" — e casos históricos de pioneiros da ciência e da filosofia perseguidos por seus contemporâneos (menciona a reação a Darwin como exemplo direto).

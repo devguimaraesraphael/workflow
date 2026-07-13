@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, sensacoes-sentimentos]
+relacionado: [Sensações e sentimentos, Validade e utilidade de um pensamento automático, Cognição quente]
+atualizado: 2026-07-13
+---
+
 # Critérios para escolher qual pensamento automático trabalhar
 
 Judith Beck (p.116-118) observa que "os pacientes têm milhares de pensamentos em um dia, alguns disfuncionais, alguns não" — o terapeuta não processa todos, seleciona um ou poucos por sessão. Os critérios de seleção que ela dá: (1) esse pensamento ajuda a atingir a meta que o terapeuta tem *para esta sessão específica*, ou é só ruído tangencial? (2) o próprio paciente colocou esse problema no roteiro, isto é, escolheu tratar disso? (3) o pensamento é significativamente distorcido ou disfuncional, é *típico* (recorrente, central), e trabalhá-lo ajudaria em outras situações além dessa?

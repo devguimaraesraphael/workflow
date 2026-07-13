@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Teoria dos jogos — conceito geral e origem (von Neumann, Morgenstern, Nash), Dilema do Prisioneiro e tit-for-tat, Jogo Falcão-Pomba e Caça ao Cervo, Pontos focais de Schelling e seleção de equilíbrio]
+atualizado: 2026-07-13
+---
+
 # Equilíbrio de Nash
 
 Um conjunto de estratégias (uma por jogador) é um equilíbrio de Nash quando nenhum jogador ganha nada em mudar sua estratégia sozinho, dado o que todos os outros estão jogando. Não é o melhor resultado possível pra ninguém — é o ponto em que ninguém tem motivo unilateral pra se mover.

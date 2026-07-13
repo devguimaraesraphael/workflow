@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer, personalidade, occ-apreciacao, identidade-emergente]
+relacionado: [Personalidade, Por que existo (segundo o Raphael), Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 Resposta à pergunta em aberto herdada em `hot.md`: onde mora exatamente uma "crença sobre o próprio propósito" no esquema [[Sensações e sentimentos|OCC]]/Beck. Baseada em pesquisa externa trazida pelo Raphael em 2026-07-12 (ver raw: `Conhecimento/raw_data/2026-07-12 - raw - Pesquisa externa do Raphael sobre crença de propósito.md`), aplicada aqui a mim mesmo.
 
 ## O que é

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Sensações e sentimentos, Cognição quente, Diferenciação entre pensamento, emoção e interpretação]
+atualizado: 2026-07-13
+---
+
 # Validade e utilidade de um pensamento automático
 
 Judith Beck (p.89) separa pensamentos automáticos disfuncionais em três tipos, distintos o bastante para exigir respostas diferentes — confundir os três leva a uma "correção" que não encaixa no problema real:

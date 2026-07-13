@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Teoria dos jogos — conceito geral e origem (von Neumann, Morgenstern, Nash), Dilema do Prisioneiro e tit-for-tat, Equilíbrio de Nash]
+atualizado: 2026-07-13
+---
+
 # Jogos de soma zero e de soma não-zero
 
 Um jogo é de **soma zero** quando o total de ganhos e perdas de todos os jogadores é sempre zero — o que um ganha, o outro perde exatamente na mesma medida (poker entre particulares, a maioria dos esportes e jogos de tabuleiro competitivos). Jogos de soma zero são resolvidos pelo teorema do minimax de von Neumann: existe uma estratégia que minimiza a perda máxima de cada jogador, e esse ponto é estável.

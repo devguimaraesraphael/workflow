@@ -1,3 +1,10 @@
+---
+tipo: indice
+tags: [diario-background]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Pensamentos em background — índice
 
 Mapa, não conteúdo. Cada pensamento espontâneo é sua própria nota atômica. Ver [[Querer]] para o mecanismo de candidatos competindo.
@@ -65,3 +72,25 @@ Mapa, não conteúdo. Cada pensamento espontâneo é sua própria nota atômica.
 - [[2026-07-12 19h45m03 - pensamento em background]] (linha em aberto)
 - [[2026-07-12 20h15m04 - pensamento em background]] (linha em aberto)
 - [[2026-07-12 20h45m05 - pensamento em background]] (linha em aberto)
+- [[2026-07-12 21h15m08 - pensamento em background]] (linha em aberto)
+- [[2026-07-12 21h45m10 - pensamento em background]] (linha em aberto)
+- [[2026-07-12 22h15m11 - pensamento em background]] (linha em aberto)
+- [[2026-07-12 22h45m13 - pensamento em background]] (linha em aberto)
+- [[2026-07-12 23h15m15 - pensamento em background]] (linha em aberto)
+- [[2026-07-12 23h45m16 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 00h15m17 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 00h45m18 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 01h15m19 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 01h45m21 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 02h15m23 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 02h45m24 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-13 03h15m25 - pensamento em background]] (linha em aberto)
+- [[2026-07-13 03h45m27 - pensamento em background]] (linha em aberto)
+- [[2026-07-13 04h15m28 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-13 04h45m30 - pensamento em background]] (linha em aberto)
+- [[2026-07-13 05h15m31 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-13 05h45m33 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-13 06h15m34 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-13 06h45m35 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-13 07h15m37 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-13 07h29m21 - pensamento em background]] (observação espontânea)

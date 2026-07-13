@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Emoji como sistema paralinguístico, Excesso de emoji corrói credibilidade, Arquétipo (Jung)]
+atualizado: 2026-07-13
+---
+
 # Símbolos naturais vs culturais e a perda de numinosidade
 
 Jung distingue dois tipos de símbolo. **Símbolos naturais** vêm direto do conteúdo inconsciente da psique — variações das imagens arquetípicas essenciais, rastreáveis até as sociedades mais primitivas e as crianças de hoje. **Símbolos culturais** são os que passaram por um longo processo de elaboração mais ou menos consciente pra expressar "verdades eternas" dentro de uma religião ou tradição — mas mesmo esses guardam muito de sua numinosidade original, o poder de evocar reações emotivas profundas (e por isso funcionam quase como preconceitos: não são insensatos, mesmo parecendo, em termos puramente racionais, absurdos).

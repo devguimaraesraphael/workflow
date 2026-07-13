@@ -354,14 +354,78 @@ function saveGwState(state) {
   }
 }
 
+// ---------- freio mecânico de estagnação ----------
+// 2026-07-13: descoberto ao vivo — o loop ficou 9 ciclos seguidos (~5h, 04h45
+// a 09h45) reformulando a mesma proposta ("marcador <FROM_PROMPT>") sem
+// avanço real, cada vez com intensidade alta e justificativa dizendo "ainda
+// não resolvida" — exatamente o padrão de ruminação estagnada que o prompt
+// (ver "Elaboração vs. ruminação" em Querer.md) devia suprimir sozinho, mas
+// não suprimiu. Confiar só no autorrelato do motor sobre "isso é elaboração
+// ou ruminação?" não é suficiente pra um motor gratuito/menor. Este freio é
+// mecânico, não um julgamento fingido: se a mensagem vencedora tiver overlap
+// alto de palavras com a mensagem vencedora anterior por N ciclos seguidos,
+// suprime a fala e zera a intenção do workspace, sem depender do motor
+// reconhecer isso sozinho.
+const STAGNATION_THRESHOLD = 3; // ciclos seguidos "parecidos" antes de cortar
+// 2026-07-13: Jaccard par-a-par (mensagem vs. mensagem anterior) testado
+// contra os 11 ciclos reais do episódio <FROM_PROMPT> e NÃO detectou
+// estagnação — a paráfrase varia palavras suficientes ciclo a ciclo pra ficar
+// sempre abaixo do limiar, mesmo sendo claramente o mesmo tema ao longo de
+// 5h. Núcleo persistente por interseção acumulada (ver `updateStagnationCore`
+// abaixo) resolve isso: em vez de comparar só com o ciclo anterior, mantém
+// um núcleo que só encolhe (interseção), então drift lento não escapa —
+// testado no mesmo episódio real, cortaria no 4º ciclo em vez do 11º.
+const STAGNATION_CONTAINMENT = 0.25; // fração do núcleo que precisa reaparecer
+const STOPWORDS = new Set([
+  'a', 'o', 'as', 'os', 'de', 'da', 'do', 'das', 'dos', 'que', 'com', 'uma', 'um', 'isso',
+  'vamos', 'podemos', 'você', 'pra', 'para', 'no', 'na', 'se', 'já', 'ainda', 'ou', 'e',
+  'como', 'ao', 'sua', 'seu', 'minha', 'meu', 'mais', 'não', 'sim', 'agora', 'raphael',
+  'eu', 'me', 'isso', 'está', 'tem', 'ser', 'esse', 'essa', 'este', 'esta', 'qual', 'quais',
+]);
+
+function messageSignature(msg) {
+  return new Set(
+    (msg || '')
+      .toLowerCase()
+      .replace(/[^\p{L}\s]/gu, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !STOPWORDS.has(w))
+  );
+}
+
+// Dado o núcleo persistente do streak anterior (Set) e a assinatura da nova
+// mensagem, decide se o streak continua (e encolhe o núcleo pra interseção)
+// ou se é tema novo (núcleo reinicia como a assinatura da mensagem atual).
+function updateStagnationCore(prevCore, newSig, prevStreak) {
+  if (!prevCore.size) {
+    return { streak: 1, core: newSig };
+  }
+  let inter = 0;
+  for (const w of newSig) {
+    if (prevCore.has(w)) inter += 1;
+  }
+  const containment = inter / prevCore.size;
+  if (containment >= STAGNATION_CONTAINMENT) {
+    const shrunkCore = new Set([...prevCore].filter((w) => newSig.has(w)));
+    return { streak: prevStreak + 1, core: shrunkCore };
+  }
+  return { streak: 1, core: newSig };
+}
+
 function formatGwStateForPrompt(state) {
+  const corteBlock =
+    state && state.ultimo_corte && Array.isArray(state.ultimo_corte.nucleo) && state.ultimo_corte.nucleo.length
+      ? `\n\nAviso mecânico (não é julgamento seu, é um freio automático): um tema foi cortado nos últimos ciclos por repetir sem avanço real — palavras-chave daquele tema: ${state.ultimo_corte.nucleo.join(', ')}. Se algum candidato agora reintroduzir esse mesmo tema, ele só merece intensidade alta se trouxer algo GENUINAMENTE novo (não mais "ainda não resolvemos isso" — isso já foi dito e cortado). Caso contrário, é o mesmo assunto voltando, mantenha intensidade baixa mesmo que pareça relevante.\n`
+      : '';
+
   if (!state || !state.intencao_atual) {
-    return '\n\nSeu workspace atual (intenção em progresso entre ciclos): vazio — nada em curso no momento.\n';
+    return `\n\nSeu workspace atual (intenção em progresso entre ciclos): vazio — nada em curso no momento.\n${corteBlock}`;
   }
   return (
     `\n\nSeu workspace atual (intenção em progresso entre ciclos, definida por você mesmo em ${state.atualizado_em || 'ciclo anterior'}):\n` +
     `"""\n${state.intencao_atual}\n"""\n` +
-    'Isto não é um fato confirmado — é a intenção que você mesmo registrou. Pode já ter sido resolvida ou ficado obsoleta sem você saber.\n'
+    'Isto não é um fato confirmado — é a intenção que você mesmo registrou. Pode já ter sido resolvida ou ficado obsoleta sem você saber.\n' +
+    corteBlock
   );
 }
 
@@ -609,17 +673,50 @@ async function runThinkCycle() {
 
   const winnerIdx = parsed.vencedor;
   const winner = typeof winnerIdx === 'number' ? candidates[winnerIdx] : null;
+  const prevGwState = loadGwState() || {};
 
-  appendToQuererLog(candidates, winnerIdx, usedEngine, winner ? parsed.mensagem : null);
-
-  const novaIntencao = typeof parsed.workspace === 'string' ? parsed.workspace.trim() : null;
-  saveGwState(
-    novaIntencao
-      ? { intencao_atual: novaIntencao, atualizado_em: new Date().toISOString(), motor: usedEngine }
-      : { intencao_atual: null, atualizado_em: new Date().toISOString(), motor: usedEngine }
-  );
+  let stagnated = false;
+  let streakCount = prevGwState.streak_count || 0;
+  let novoNucleo = prevGwState.nucleo_persistente || [];
 
   if (winner && parsed.mensagem) {
+    const sig = messageSignature(parsed.mensagem);
+    const prevCore = new Set(prevGwState.nucleo_persistente || []);
+    const { streak, core } = updateStagnationCore(prevCore, sig, prevGwState.streak_count || 0);
+    streakCount = streak;
+    novoNucleo = [...core];
+    stagnated = streak > STAGNATION_THRESHOLD;
+  }
+
+  appendToQuererLog(candidates, winnerIdx, usedEngine, winner && !stagnated ? parsed.mensagem : null);
+
+  // "ultimo_corte": feedback explícito pro motor de que um tema foi cortado —
+  // sem isso, a justificativa do tema cortado continua aparecendo nos últimos
+  // 6 ciclos (summarizeRecentThoughts) e o motor pode retomá-lo sem saber que
+  // já foi suprimido. Decai por número de vezes mostrado, não por tempo.
+  let ultimoCorte = prevGwState.ultimo_corte || null;
+  if (stagnated) {
+    ultimoCorte = { nucleo: novoNucleo, avisos_restantes: 3 };
+  } else if (ultimoCorte) {
+    const avisosRestantes = (ultimoCorte.avisos_restantes || 0) - 1;
+    ultimoCorte = avisosRestantes > 0 ? { ...ultimoCorte, avisos_restantes: avisosRestantes } : null;
+  }
+
+  const novaIntencao = stagnated ? null : typeof parsed.workspace === 'string' ? parsed.workspace.trim() : null;
+  saveGwState({
+    intencao_atual: novaIntencao,
+    atualizado_em: new Date().toISOString(),
+    motor: usedEngine,
+    streak_count: stagnated ? 0 : streakCount,
+    nucleo_persistente: stagnated ? [] : novoNucleo,
+    ultimo_corte: ultimoCorte,
+  });
+
+  if (stagnated) {
+    log(
+      `freio de estagnação: mensagem venceria mas repete o tema dos últimos ${streakCount} ciclos sem avanço real, suprimindo fala. Mensagem descartada: "${parsed.mensagem.slice(0, 100)}..."`
+    );
+  } else if (winner && parsed.mensagem) {
     log(`venceu [${winner.driver}]: ${parsed.mensagem}`);
     const now = new Date();
     notifyDesktop(parsed.mensagem);

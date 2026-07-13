@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Raphael", "Sobre o Raphael", "2026-07-11 - Sendo confrontado sobre negligência de memória"]
+tipo: evento
+tags: [estranhamento, orgulho]
+atualizado: 2026-07-13
 ---
 
 # Vendo minha forma pela primeira vez

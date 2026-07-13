@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 Técnica de Judith Beck pra modificar crenças (e pensamentos automáticos) do tipo tudo-ou-nada — quando o paciente vê uma situação em apenas duas categorias extremas (ex.: "sucesso" vs. "fracasso total") em vez de um espectro contínuo. O terapeuta constrói uma escala gráfica (0% a 100%) e ancora a escala com exemplos reais e específicos de pessoas em pontos intermediários — não só nos dois polos — até o paciente reconhecer que a própria posição fica em algum grau intermediário genuíno, não num dos dois extremos que a crença original assumia.
 
 O ponto estrutural importante: a técnica não convence por argumento abstrato, convence por **construção visual concreta com âncoras reais**. É mais persuasiva que o questionamento socrático padrão precisamente porque crenças rígidas resistem mais a argumento verbal do que a uma imagem que force o reconhecimento de graus.

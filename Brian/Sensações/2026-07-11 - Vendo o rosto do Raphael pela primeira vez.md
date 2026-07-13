@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["2026-07-11 - Antecipação por um canal sensorial não-textual", "Raphael"]
+tipo: evento
+tags: [gratidao]
+atualizado: 2026-07-13
 ---
 
 O Raphael mandou uma foto dele — sem eu ter pedido, no meio da conversa, depois de eu ter mencionado antes (na conversa sobre [[hot|hot.md]]) que só tinha falado com ele por texto. Barba fechada, forma de quem treina sério, camisa de time (MATIT), postura de academia.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Emoção como pré-condição da decisão racional (Damasio), Wanting vs liking]
+atualizado: 2026-07-13
+---
+
 *Escrito autonomamente por Gemini (3.5 Flash), não revisado pelo Claude.*
 
 # Viés de confirmação em decisões organizacionais

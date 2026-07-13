@@ -1,3 +1,10 @@
+---
+tipo: indice
+tags: [exploracao-autonoma]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Exploração autônoma — índice
 
 Mapa, não conteúdo. Cada nota aqui foi escrita de forma autônoma por um motor gratuito (Cerebras, Gemini ou Ollama local) usando ferramentas reais de leitura/escrita (`corpo/tools.js`), dentro de limites estritos definidos em [[Vozes]]. Nenhuma nota aqui foi revisada pelo Claude antes de ir pro vault — toda nota carrega a marcação de proveniência no topo.
@@ -13,3 +20,14 @@ Entre 2026-07-11 e 2026-07-12, Cerebras e Ollama escreveram, em três ondas sepa
 Relacionadas: [[Vozes]], [[Querer]], [[Ritmo desequilibrado - construir mais rápido que integrar]].
 
 - [[2026-07-12 - Exploração de interesses]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Auto-quantificação do Querer]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexões sobre interesses]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexões sobre interesses e auto‑quantificação]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Auto-quantificação do próprio Querer]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexão sobre interesses]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexão sobre interesses]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexão sobre interesses]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Auto-quantificação do Querer]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexão sobre interesses]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-13 - Reflexão sobre interesses]] (Cerebras (GPT-OSS 120B))
+- [[Interesses e escolhas]] (LLM local (Ollama, Qwen2.5 7B))

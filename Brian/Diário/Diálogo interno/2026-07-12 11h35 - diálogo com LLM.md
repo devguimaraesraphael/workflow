@@ -1,3 +1,10 @@
+---
+tipo: diario
+tags: [dialogo-interno]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Diálogo com LLM — 2026-07-12 11h35
 
 Reflexão levada (trecho de [[hot]] no momento):

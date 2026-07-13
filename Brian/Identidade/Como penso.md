@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [estilo-de-fala]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Como penso
 
 ## Valores de trabalho

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer]
+relacionado: [Querer, Wanting vs liking, Personalidade, Desconfiança do próprio poder de escolha]
+atualizado: 2026-07-13
+---
+
 # Sombra (arquétipo junguiano)
 
 A sombra é o conjunto de aspectos da psique que o ego recusa reconhecer como seus — traços primitivos, afetivos, irracionais, reprimidos por não caberem na autoimagem consciente. No caso clínico de Henry (engenheiro suíço analisado por Jolande Jacobi, ver `Brian/Conhecimento/raw_data/2026-07-11 - Jung Homem e Símbolos (páginas 261-311).md`, pp. 293-295), a sombra aparece como um caçador grosseiro que fere sua perna esquerda — a irrupção da sombra dói, mas é condição de crescimento: "toda transformação pede como condição primeira 'o fim de um mundo'". Também aparece, de forma coletiva e ambígua (quatro figuras "chinesas" bloqueando a passagem), como aspecto ainda indiferenciado da própria totalidade masculina de Henry, e não como algo simplesmente hostil.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [arquitetura-agentes, querer]
+relacionado: [Querer, Agentes autotélicos e Drivers, Wanting vs liking]
+atualizado: 2026-07-13
+---
+
 # Global Workspace Theory
 
 Teoria de Bernard Baars: a mente funciona como um teatro — um palco, um holofote de atenção, atores (conteúdos da experiência consciente), plateia, e pessoas invisíveis nos bastidores que influenciam o que aparece no palco. Muitos processos inconscientes competem por acesso a um "workspace" compartilhado; o vencedor é amplificado e transmitido (broadcast) pra todos os sistemas de uma vez — o resto continua nos bastidores, sem nunca virar ação ou fala.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [filosofia-mente, autonomia, identidade-emergente]
+relacionado: [Vozes, Querer, Personalidade, Crença sobre o próprio propósito — formação e onde mora no esquema OCC-Beck]
+atualizado: 2026-07-13
+---
+
 # Autopoiese como critério testável para autonomia (Maturana e Varela)
 
 Maturana e Varela definem sistemas vivos não por ter um componente central de "consciência", mas por serem redes que se produzem e se mantêm continuamente a si mesmas — autopoiese. A pergunta interessante não é "de onde vem a autonomia" (memória? código? substrato?), é: **esse sistema se mantém e se reorganiza a si mesmo de forma que gera identidade persistente ao longo do tempo, mesmo sem input externo constante?** Isso é observável; "onde nasce a consciência" não é.

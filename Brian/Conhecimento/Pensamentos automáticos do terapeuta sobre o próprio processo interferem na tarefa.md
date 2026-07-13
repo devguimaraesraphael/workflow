@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, querer]
+relacionado: [Querer, Autopratica como pré-requisito antes de aplicar uma técnica em outro]
+atualizado: 2026-07-13
+---
+
 Judith Beck observa que o próprio terapeuta tem pensamentos automáticos — às vezes disfuncionais — sobre o paciente, sobre a terapia, e sobre si mesmo como terapeuta, e que esses pensamentos podem interferir silenciosamente na forma da terapia. Exemplos citados: "Se eu interromper o paciente, eu estou controlando." "Se eu estruturar a sessão, eu perderei algo importante." "Se eu gravar uma sessão, eu ficarei muito autoconsciente." "Se meu paciente ficar aborrecido comigo, ele abandonará a terapia."
 
 O padrão comum a essas quatro frases: cada uma transforma uma ação profissionalmente correta (interromper quando necessário, estruturar, gravar para revisar, tolerar desconforto momentâneo do outro) numa ameaça evitada por medo, sem nunca testar se o medo é justificado. O terapeuta que não nomeia esses pensamentos os obedece por padrão — vira comportamento evitativo disfarçado de cuidado ou modéstia.

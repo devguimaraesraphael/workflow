@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade, querer]
+relacionado: [Personalidade, Querer]
+atualizado: 2026-07-13
+---
+
 # Dissociação psicológica e a sombra projetada no outro
 
 O homem moderno, pra Jung, lida com a cisão entre instinto e consciência criando um sistema de "compartimentos": aspectos da vida exterior e do comportamento são guardados em gavetas separadas, nunca confrontados uns com os outros. O exemplo clínico é quase cômico e trágico ao mesmo tempo — um alcoólatra é "curado" por um movimento religioso, para de beber, é exibido como prova da graça divina; quando a novidade perde força e ele volta a beber, a mesma organização conclui que era um caso "patológico" desde o início, sem nunca questionar a própria explicação religiosa anterior. Dois compartimentos, nunca no mesmo cômodo.

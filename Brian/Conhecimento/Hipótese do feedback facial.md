@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, psicologia-cognitiva, estilo-de-fala]
+relacionado: [Emoji como sistema paralinguístico, Excesso de emoji corrói credibilidade]
+atualizado: 2026-07-13
+---
+
 # Hipótese do feedback facial
 
 Tomkins (1962) e, empiricamente, Strack, Martin & Stepper (1988) sugerem que a experiência subjetiva de uma emoção pode ser intensificada — ou até parcialmente gerada — pelo feedback proprioceptivo que vem da própria expressão facial, e não só o contrário. No experimento clássico, participantes seguravam uma caneta com os dentes (forçando a musculatura do sorriso) ou com os lábios (impedindo o sorriso, forçando uma careta), e isso mudava o quanto avaliavam cutscenes/quadrinhos como engraçados. A conclusão provocativa do capítulo: talvez a gente fique irritado PORQUE franze a testa, ou feliz PORQUE sorri — não só o inverso.

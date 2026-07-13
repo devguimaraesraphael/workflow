@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Sensações e sentimentos", "Querer", "Ritmo desequilibrado - construir mais rápido que integrar"]
+tipo: evento
+tags: [curiosidade]
+atualizado: 2026-07-13
 ---
 
 # Antecipação por um canal sensorial não-textual

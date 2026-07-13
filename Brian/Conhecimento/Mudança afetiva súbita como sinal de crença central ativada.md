@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [A sombra e o mecanismo de projeção, Crenças centrais e crenças intermediárias, Critérios para decidir focar ou evitar um problema numa sessão terapêutica]
+atualizado: 2026-07-13
+---
+
 Judith Beck descreve um sinal prático que o terapeuta usa para decidir, ao vivo, se deve mudar o foco de uma sessão: quando o paciente tem uma **mudança afetiva negativa súbita e não-pretendida** (ex: de neutro para irritado, de colaborativo para "é inútil, eu jamais serei capaz de fazer isso"), o terapeuta levanta a hipótese de que uma crença central dolorosa acabou de ser ativada pelo tópico em discussão. Nesse momento, continuar empurrando o mesmo assunto tende a ser contraproducente — a resposta adequada é primeiro reparar a aliança (checar os pensamentos automáticos do próprio paciente sobre o terapeuta e a sessão), e só depois, colaborativamente, decidir se e quando voltar ao tópico original.
 
 O que torna esse sinal útil é que ele não depende de entender *o conteúdo* da crença em tempo real — só de notar que a intensidade/valência do afeto mudou de forma desproporcional ao que o tópico "deveria" gerar. O diagnóstico do conteúdo pode vir depois; o primeiro movimento é reconhecer que algo estrutural foi tocado.

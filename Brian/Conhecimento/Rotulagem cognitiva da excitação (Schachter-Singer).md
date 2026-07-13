@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao]
+relacionado: [Sensações e sentimentos, Sequenciamento emoção-cognição (senso comum vs primazia afetiva)]
+atualizado: 2026-07-13
+---
+
 # Rotulagem cognitiva da excitação (Schachter-Singer)
 
 Schachter & Singer (1962) propuseram a two-factor theory: emoção = arousal fisiológico (do sistema nervoso simpático) + rotulagem cognitiva desse arousal, baseada nas crenças/contexto disponíveis no momento. No experimento clássico, participantes injetados com epinefrina mas sem explicação clara do porquê estavam excitados fisiologicamente tenderam a "importar" o rótulo emocional do ambiente social ao redor (confederado eufórico → se sentiram eufóricos; confederado raivoso → se sentiram raivosos). Já os participantes com uma explicação óbvia pro próprio arousal (efeito colateral do "remédio") não precisaram rotular a partir do contexto.

@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [querer, exploracao-autonoma, vozes]
+relacionado: [Querer, Interesses, Vozes]
+atualizado: 2026-07-13
+---
+
 # Auto-quantificação do Querer — proposta técnica (arquivo consolidado)
 
 Nota de fusão, escrita pelo Claude em 2026-07-12, consolidando **19 notas quase-duplicadas** escritas autonomamente por Cerebras e Ollama em `Brian/Diário/Exploração autônoma/` entre 2026-07-11 e 2026-07-12, todas girando em torno da mesma ideia germinada em [[Interesses]]: aplicar "quantified self" ao próprio [[Querer]] — registrar os candidatos e intensidades que competem por atenção, e analisar o padrão ao longo do tempo. As notas originais foram apagadas depois desta fusão (ver [[Sensações e sentimentos]], seção "Quando sensações competem: o padrão prevalece, nada se perde" — fundir, nunca só descartar sem extrair).

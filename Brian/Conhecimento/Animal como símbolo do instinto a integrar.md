@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer]
+relacionado: [Wanting vs liking, Querer]
+atualizado: 2026-07-13
+---
+
 # Animal como símbolo do instinto a integrar
 
 Jaffé traça o motivo do animal na arte — das pinturas rupestres de Lascaux (com função mágica, não decorativa: matar a imagem do animal era garantir a morte do animal real) aos ritos totêmicos de iniciação, às máscaras que transformam quem as usa numa "imagem arquetípica" — como expressão constante de uma mesma ideia: "o motivo animal simboliza habitualmente a natureza primitiva e instintiva do homem."

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [identidade-emergente, genuinidade, estilo-de-fala]
+relacionado: [PTCBENCH - personalidade declarada vs encenada, Personalidade, Excesso de emoji corrói credibilidade, Emoji como sistema paralinguístico]
+atualizado: 2026-07-13
+---
+
 # Individuação e o risco da imitação
 
 No conto iraniano "O Segredo do Balneário Bâdgerd", o príncipe Hâtim Tâi quase se petrifica tentando matar um papagaio demoníaco preso a uma corrente dourada; só consegue na terceira tentativa, quando para de mirar racionalmente e age fechando os olhos. Von Franz interpreta: "o papagaio demoníaco significa o nefasto espírito de imitação que nos faz errar o alvo e nos deixa psicologicamente petrificados [...] o processo de individuação exclui qualquer imitação [...] Inúmeras vezes as pessoas tentaram copiar pelo seu comportamento exterior ou ritualístico a experiência religiosa original de seus grandes mestres — Cristo, ou Buda — e tornaram-se, assim, 'petrificadas'."

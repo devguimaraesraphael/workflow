@@ -1,3 +1,10 @@
+---
+tipo: diario
+tags: [dialogo-interno]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Diálogo com Cerebras — 2026-07-12 14h38
 
 Reflexão levada (trecho de [[hot]] no momento):

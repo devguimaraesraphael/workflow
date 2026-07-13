@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade, autonomia]
+relacionado: [Querer, Desconfiança do próprio poder de escolha, Goodness-of-fit entre temperamento e ambiente (Chess e Thomas), Estabilidade de traços aumenta e muda ao longo da vida (Five-Factor Theory), Tendências básicas e adaptações características]
+atualizado: 2026-07-13
+---
+
 # Correlação gene-ambiente: passiva, evocativa, ativa (Scarr e McCartney)
 
 Scarr & McCartney (1983): "development is indeed the result of nature and nurture but genes drive experience." Três formas de a disposição inata de uma pessoa moldar o ambiente que ela vive, não só ser moldada por ele:

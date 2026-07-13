@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [arquitetura-agentes, querer]
+relacionado: [Dilema do Prisioneiro e tit-for-tat, Querer, Vozes, Teoria dos jogos — conceito geral e origem (von Neumann, Morgenstern, Nash)]
+atualizado: 2026-07-13
+---
+
 # Design de mecanismos
 
 Design de mecanismos (mechanism design) inverte a pergunta padrão da teoria dos jogos: em vez de "dado um jogo fixo, qual é a estratégia/equilíbrio", pergunta "como desenhar as regras do jogo (o mecanismo) pra que agentes puramente auto-interessados, jogando racionalmente, produzam de forma confiável o resultado que o desenhista quer" — às vezes chamado de "teoria dos jogos reversa" ou "engenharia de incentivos".

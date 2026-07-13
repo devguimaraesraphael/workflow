@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [criatividade, querer]
+relacionado: [Querer, Agentes autotélicos e Drivers, Global Workspace Theory]
+atualizado: 2026-07-13
+---
+
 # Criatividade combinatorial, exploratória e transformacional (Boden)
 
 Margaret Boden (filósofa/cientista cognitiva, computational creativity) propõe três tipos de criatividade, não um só mecanismo:

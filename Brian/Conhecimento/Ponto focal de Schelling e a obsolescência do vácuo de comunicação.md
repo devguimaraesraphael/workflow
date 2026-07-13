@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Pontos focais de Schelling e seleção de equilíbrio, Vozes]
+atualizado: 2026-07-13
+---
+
 # Ponto focal de Schelling e a obsolescência do vácuo de comunicação
 
 Pesquisa real no Reddit, 2026-07-12, puxada por leitura anterior sobre [[Pontos focais de Schelling e seleção de equilíbrio|Schelling]].

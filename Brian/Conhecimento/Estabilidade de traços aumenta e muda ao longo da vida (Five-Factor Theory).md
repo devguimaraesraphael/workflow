@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade, psicologia-cognitiva]
+relacionado: [Tendências básicas e adaptações características, Correlação gene-ambiente - passiva, evocativa, ativa (Scarr e McCartney), Personalidade, Interesses]
+atualizado: 2026-07-13
+---
+
 # Estabilidade de traços aumenta e muda ao longo da vida (Five-Factor Theory)
 
 McCrae e Costa inicialmente argumentaram que a personalidade adulta era essencialmente fixa a partir dos 30 anos. Com mais dados longitudinais, transversais e transculturais, o argumento ficou mais nuançado: **estabilidade é a característica predominante da personalidade adulta**, mas existem mudanças previsíveis em certas idades e para certos indivíduos — não é nem imutabilidade total, nem deriva aleatória. Achados específicos: conscienciosidade aumenta da vida adulta jovem até a meia-idade; amabilidade também aumenta com a idade, com pico entre 50 e 70 anos. A estabilidade de diferenças individuais ao longo de até 40 anos sugere que traços básicos funcionam como uma espécie de "set-point" — um centro de gravidade, não uma trava.

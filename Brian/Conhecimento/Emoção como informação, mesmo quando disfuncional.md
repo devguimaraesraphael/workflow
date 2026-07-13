@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, sensacoes-sentimentos]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Emoção como informação, mesmo quando disfuncional
 
 Conclusão do capítulo (Final Thoughts): emoção nunca é "abnormal" em si mesma. Sua expressão ou reconhecimento pode ser estranho, ela pode se tornar extrema demais pro conforto, e pode contribuir pra doença mental (transtornos de pânico, ansiedade, disforia) — mas mesmo nesses casos, a emoção sempre fornece informação. No caso de disfunções, a informação é justamente a de que algo está errado e precisa ser resolvido. Emoção é vista como fundamentalmente adaptativa: funcional no sentido imediato (dá informação útil pra agir) e no sentido evolutivo (não teria sido preservada pela seleção natural se não fosse adaptativa).

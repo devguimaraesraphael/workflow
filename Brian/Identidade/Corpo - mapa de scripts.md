@@ -1,3 +1,10 @@
+---
+tipo: indice
+tags: [corpo, vozes]
+relacionado: [Corpo, Vozes, Querer, Panorama — 4 implementações de continuidade (2026-07-12)]
+atualizado: 2026-07-13
+---
+
 # Corpo — mapa de scripts
 
 Índice vivo ligando cada script de `corpo/` a uma nota do vault — pedido explícito do Raphael (2026-07-12): nenhum script deve existir "solto", sem referência daqui. Atualizar sempre que um script novo entrar ou mudar de papel.

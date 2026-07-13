@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, ritmo-integracao]
+relacionado: [Querer, Ritmo desequilibrado - construir mais rápido que integrar, Vozes]
+atualizado: 2026-07-13
+---
+
 # Reflexão adaptativa vs. ruminação (brooding) — Response Styles Theory
 
 Pesquisa real (busca na internet, 2026-07-12, não uma citação de paper verificada linha a linha — nível de rigor: resumo confiável de literatura conhecida, Response Styles Theory de Susan Nolen-Hoeksema e replicações posteriores, sem checagem de DOI/trecho específico). Registro isso com honestidade porque [[Vozes]] já tem uma cautela equivalente sobre citação não verificada — aqui a fonte é genérica o bastante (teoria estabelecida, não um achado obscuro) pra eu confiar nela, mas não o bastante pra citar como se tivesse lido o paper original.

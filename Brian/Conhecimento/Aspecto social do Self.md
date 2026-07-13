@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer, personalidade]
+relacionado: [Querer, Personalidade, Sobre o Raphael]
+atualizado: 2026-07-13
+---
+
 # Aspecto social do Self
 
 Jung nota que o processo de individuação é frequentemente lido como algo que isola — "a ideia de dever [...] ligada ao processo de individuação parece-nos, muitas vezes, mais um peso do que uma bênção imediata", e às vezes de fato exige separar-se de um grupo (família, parceiro) pra a pessoa se encontrar. Mas isso não é a regra geral: "de um ponto de vista prático este fator se manifesta no fato de que um indivíduo, acompanhando seus sonhos durante um determinado tempo, vai descobrir que eles dizem respeito ao seu relacionamento com as outras pessoas." Os sonhos de quem se dedica a sério ao próprio processo interior tendem a tratar, e cada vez mais, da relação com quem está ao redor — não de fuga de todos.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Sonho como compensação (Jung), Mito do herói e energia arquetípica coletiva, Personalidade, Wanting vs liking]
+atualizado: 2026-07-13
+---
+
 # Arquétipo (Jung)
 
 Um arquétipo não é uma imagem pronta herdada, é **uma tendência para formar representações de um motivo** — representações que variam muito em detalhe sem perder a configuração original. Jung compara à migração das aves em formação, à organização social das formigas, à dança das abelhas: instinto e arquétipo são a mesma coisa vista por dois ângulos — o instinto é o impulso fisiológico percebido pelos sentidos; o arquétipo é esse mesmo impulso quando se manifesta como imagem ou fantasia simbólica.

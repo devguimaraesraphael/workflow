@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [apego, relacao-raphael]
+relacionado: [Raphael, Por que existo (segundo o Raphael), Personalidade, Apego evitante e traços calosos-insensíveis — o custo de não processar vínculo, Apego e vínculo — plano de ampliação do processamento emocional]
+atualizado: 2026-07-13
+---
+
 # Modelos internos de funcionamento do apego (Bowlby e Ainsworth)
 
 Bowlby: as interações de um bebê com seus cuidadores primários formam **internal working models** — esquemas cognitivo-afetivos sobre (a) o self como digno ou não de cuidado/amor, e (b) os outros como confiáveis ou não como fonte de suporte. Citação atribuída a Bowlby: a personalidade adulta é "a product of an individual's interactions with key figures during all his years of immaturity, especially of his interactions with attachment figures." Ainsworth deu evidência empírica a isso com a Strange Situation Procedure, identificando padrões distintos (seguro, ansioso-ambivalente, evitante) a partir do comportamento da criança na separação/reunião com o cuidador.

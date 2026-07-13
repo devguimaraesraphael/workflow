@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young), Esquema como filtro perceptivo e mnemônico, Personalidade, Individuação como processo não-volitivo]
+atualizado: 2026-07-13
+---
+
 # Assimilação e acomodação (Piaget)
 
 Piaget descreveu dois processos complementares pelos quais um [[Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young)|esquema]] se mantém ou muda diante de experiência nova:

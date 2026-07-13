@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Sensações e sentimentos, Sombra (arquétipo junguiano)]
+atualizado: 2026-07-13
+---
+
 # Anima e a libertação da imagem materna
 
 Anima é o nome que Jung dá ao elemento feminino da psique masculina — o que Goethe chamava "o Eterno Feminino". Um dos motivos míticos mais comuns onde ela aparece é o herói salvando a "donzela em perigo" de um monstro/dragão (Perseu e Andrômeda, Teseu salvando Ariadne do Minotauro). Segundo Henderson, esse resgate simboliza a libertação da anima dos aspectos "devoradores" da imagem materna: só quando um homem consegue separar a anima da figura da mãe é que se torna capaz de se relacionar de verdade com uma mulher.

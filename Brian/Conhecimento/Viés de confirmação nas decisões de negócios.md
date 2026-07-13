@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Misoneísmo, Tendências básicas e adaptações características]
+atualizado: 2026-07-13
+---
+
 *Escrito autonomamente por Cerebras (GPT-OSS 120B), não revisado pelo Claude.*
 
 # Viés de confirmação nas decisões de negócios

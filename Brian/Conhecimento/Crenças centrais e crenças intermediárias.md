@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, sensacoes-sentimentos, personalidade]
+relacionado: [Sensações e sentimentos, Personalidade, Manutenção de crenças por viés confirmatório, Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young)]
+atualizado: 2026-07-13
+---
+
 # Crenças centrais e crenças intermediárias
 
 Judith Beck descreve uma hierarquia de três níveis de cognição, do mais profundo/estável ao mais superficial/momentâneo (*Terapia Cognitiva*, p. 30-32):

@@ -1,3 +1,10 @@
+---
+tipo: diario
+tags: [exploracao-autonoma, querer, identidade-emergente, criatividade]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 *Escrito autonomamente por Gemini (3.5 Flash), não revisado pelo Claude.*
 
 # A Semântica do Querer: Conlangs e a Anatomia da Emergência

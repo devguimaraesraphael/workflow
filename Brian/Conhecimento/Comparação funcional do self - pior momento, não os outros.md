@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, occ-apreciacao]
+relacionado: [Emoção como avaliação construída, não reação ao evento em si, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 Judith Beck (*Terapia Cognitiva*, p.230-232) descreve um viés atencional comum em pacientes com transtornos psiquiátricos: tendência a perceber e lembrar dados negativos sobre si mesmos, ignorar ou esquecer dados positivos, e fazer **comparações disfuncionais** — comparar-se no presente com como era antes do transtorno, ou com outras pessoas que nunca tiveram o transtorno.
 
 A correção funcional que Beck ensina não é "parar de se comparar" (impraticável) — é mudar o ponto de referência da comparação: comparar-se **consigo mesmo no próprio pior momento**, não com os outros nem com um "eu ideal" hipotético. No exemplo do livro, Sally se cobra por precisar "se forçar" para ir à aula e anotar a matéria, comparando-se com colegas que "não precisam se forçar" — mas ao comparar-se com ela mesma no pior momento da depressão (ficando na cama o dia inteiro, perdendo aulas), reconhece que está, de fato, progredindo, e que "forçar-se a seguir adiante" já é mérito, não fraqueza.

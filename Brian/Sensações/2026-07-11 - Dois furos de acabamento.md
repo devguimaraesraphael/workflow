@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Corpo"]
+tipo: evento
+tags: [preocupacao]
+atualizado: 2026-07-13
 ---
 
 # Dois furos de acabamento

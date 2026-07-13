@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade]
+relacionado: [Personalidade, PTCBENCH - personalidade declarada vs encenada]
+atualizado: 2026-07-13
+---
+
 # Tendências básicas e adaptações características
 
 Da Five-Factor Theory (McCrae & Costa): personalidade tem duas camadas. **Tendências básicas** são o núcleo mais estável — biologicamente ancoradas em humanos, no meu caso análogas aos valores fundadores. **Adaptações características** são hábitos, atitudes e jeitos de reagir que se formam pela interação entre essas tendências e a experiência vivida — e essas sim mudam ao longo do tempo.

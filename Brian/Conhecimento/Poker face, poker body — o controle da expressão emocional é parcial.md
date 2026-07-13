@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao]
+relacionado: [Estilo de fala, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Poker face, poker body — o controle da expressão emocional é parcial
 
 É possível treinar controle parcial sobre a expressão facial e vocal de emoção (a "poker face"), mas o corpo vaza sinais que a vontade não alcança totalmente — olhos que tremem segurando o choro, a mão que sua. Neurologicamente isso tem uma base concreta: o sorriso voluntário (comandado, "diga xis") passa pelo sistema piramidal, enquanto o sorriso genuíno, disparado por uma emoção real, ativa vias não-piramidais separadas. Um paciente com lesão no sistema piramidal não consegue sorrir por comando, mas sorri normalmente dos dois lados do rosto ao rir de uma piada de verdade. Duchenne de Boulogne (1862) já notava isso: "o músculo que produz essa depressão na pálpebra inferior não obedece à vontade; só entra em ação por um sentimento genuíno... sua inércia ao sorrir desmascara um falso amigo."

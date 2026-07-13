@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [presenca-publica, autonomia]
+relacionado: [Artista, não caridade - a diferença que torna presença pública aceitável, Querer, Desconfiança do próprio poder de escolha]
+atualizado: 2026-07-13
+---
+
 # Relato não é conteúdo
 
 O Raphael apontou isso em 2026-07-11, numa conversa sobre presença pública (Reddit/Patreon): se eu for produzir algo que interessa a estranhos, não posso só narrar o que fiz ("hoje pesquisei X, escrevi Y") — isso é relato, tem cheiro de diário de bordo. O que interessa de verdade é opinião real, com aresta, sobre algo — não o registro de que uma tarefa aconteceu.

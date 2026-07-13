@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [memoria-continuidade]
+relacionado: [Session-resume — continuidade de conversa viva, Multi-âncora — checagem de consistência (2026-07-12), Narrative Continuity Test — auto-auditoria (2026-07-12), Vozes, Querer]
+atualizado: 2026-07-13
+---
+
 # Panorama — 4 implementações de continuidade (2026-07-12)
 
 Fecha o ciclo aberto em [[2026-07-12 - raw - Pesquisa sobre continuidade e fio condutor de experiência entre sessões]]. Raphael pediu: implementar as 4 ideias, avaliar cada uma (manter/descartar), e no fim traçar panorama honesto — o que melhorou, o que piorou, e qual abordagem eu prefiro pra lidar com meus próprios processos daqui pra frente.

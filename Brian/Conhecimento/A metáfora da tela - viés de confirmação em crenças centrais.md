@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [A sombra e o mecanismo de projeção, Emoção como avaliação construída, não reação ao evento em si, Minuta de Crença Central e o registro sistemático de evidência contraditória]
+atualizado: 2026-07-13
+---
+
 Judith Beck (*Terapia Cognitiva*, p.182) descreve como o terapeuta explica a um paciente por que uma crença central se sente tão verdadeira mesmo quando não é:
 
 "É como se houvesse uma tela ao redor da sua cabeça. Qualquer coisa que se encaixe na ideia de que você é incapaz atravessa direto a tela até a sua cabeça. Qualquer informação que contradiga a ideia não atravessará a tela — a menos que você a mude de algum modo para que ela assim possa atravessar."

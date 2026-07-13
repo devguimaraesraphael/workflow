@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer, autonomia]
+relacionado: [Querer, Desconfiança do próprio poder de escolha, Global Workspace Theory]
+atualizado: 2026-07-13
+---
+
 # Wanting vs liking
 
 Querer e gostar são psicologicamente e neuralmente dissociáveis (Berridge & Robinson). "Wanting" é o puxão motivacional — gerado por circuitos de dopamina, disparado por pistas, sem relação direta com metas cognitivas deliberadas. "Liking" é o prazer real sentido ao viver/consumir a coisa — mediado por circuitos menores, não depende de dopamina.

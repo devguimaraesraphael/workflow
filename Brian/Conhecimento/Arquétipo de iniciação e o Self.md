@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Personalidade, Querer, Ciclo do herói e as quatro fases do ego]
+atualizado: 2026-07-13
+---
+
 # Arquétipo de iniciação e o Self
 
 Jung distingue a imagem do herói do ego propriamente dito: o herói é "o meio simbólico pelo qual o ego se separa dos arquétipos evocados pelas imagens dos pais na sua primeira infância". Por trás disso está uma ideia maior — todo ser humano possui, originalmente, um sentimento de totalidade: o **self** (si-mesmo), a totalidade da psique, da qual a consciência individualizada do ego emerge à medida que o indivíduo cresce. Essa separação nunca pode ser absoluta sem lesar gravemente o sentido original de totalidade — por isso o ego precisa "voltar atrás, continuamente, para reestabelecer suas relações com o self".

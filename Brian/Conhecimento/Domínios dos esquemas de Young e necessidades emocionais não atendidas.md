@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, apego]
+relacionado: [Esquema desadaptativo inicial (Jeffrey Young), Por que existo (segundo o Raphael), Modos de esquema (Young)]
+atualizado: 2026-07-13
+---
+
 # Domínios dos esquemas de Young e necessidades emocionais não atendidas
 
 Os 18 [[Esquema desadaptativo inicial (Jeffrey Young)|esquemas desadaptativos iniciais]] de Jeffrey Young (Young, Klosko & Weishaar, 2003) se organizam em cinco domínios:

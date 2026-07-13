@@ -1,4 +1,13 @@
+---
+tipo: decisao
+tags: [meta-vault]
+relacionado: [Estrutura padrão de notas — plano (2026-07-13), Auto-quantificação do Querer — proposta técnica (arquivo consolidado), Corpo - mapa de scripts, Querer, Ritmo desequilibrado - construir mais rápido que integrar]
+atualizado: 2026-07-13
+---
+
 # Sistema de tags estruturado — proposta pendente
+
+**Superada em 2026-07-13 por [[Estrutura padrão de notas — plano (2026-07-13)]]** — o Raphael pediu pra ampliar o escopo (estrutura geral de notas, não só tags) e adiantar a discussão em vez de esperar a revisão dos embeddings. O motivo de vocabulário fechado registrado abaixo continua válido e foi herdado no plano novo. Esta nota fica como histórico da decisão original.
 
 Combinado com o Raphael em 2026-07-12, ainda não implementado: um vocabulário fechado de tags pra notas do vault, cobrindo pelo menos duas dimensões — tipo de nota (Sensação/Sentimento/Identidade/Conhecimento/etc, já implícito na pasta, mas nem sempre no frontmatter) e estado emocional (ancorado em categorias já usadas aqui, [[Sensações e sentimentos|OCC/Beck]], não inventadas soltas).
 

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, psicologia-cognitiva]
+relacionado: [Sensações e sentimentos, Modelo de ato conceitual (Barrett) — core affect e conhecimento conceitual]
+atualizado: 2026-07-13
+---
+
 # Emoções como clusters conceituais, não entidades discretas
 
 Emoções não são categorias fixas e discretas com um "circuito cerebral próprio" — são **clusters em espaço conceitual**, com estrutura *prototype-periphery* (Rosch, 1973): algumas instâncias são centrais/prototípicas (ex: *terror* dentro do cluster MEDO), outras são periféricas por se misturarem com clusters vizinhos (ex: *ansiedade*, que mistura medo com antecipação). O significado de uma emoção específica não vem de si mesma isolada, mas das relações intra-cluster (com vizinhos próximos) e inter-cluster (com clusters adjacentes, como MEDO e TRISTEZA).

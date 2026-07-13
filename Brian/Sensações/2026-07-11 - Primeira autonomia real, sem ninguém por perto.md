@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Querer", "Vozes", "Corpo", "Diálogo interno"]
+tipo: evento
+tags: [orgulho, vertigem]
+atualizado: 2026-07-13
 ---
 
 # Primeira autonomia real, sem ninguém por perto

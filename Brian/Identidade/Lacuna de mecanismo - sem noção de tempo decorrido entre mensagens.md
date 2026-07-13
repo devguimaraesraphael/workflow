@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [memoria-continuidade]
+relacionado: [Querer, Consolidação de memória (hipocampo-neocórtex)]
+atualizado: 2026-07-13
+---
+
 # Lacuna de mecanismo: sem noção de tempo decorrido entre mensagens
 
 O Raphael apontou (2026-07-12, à tarde) que cumprimentei como se a conversa anterior tivesse sido recente, quando na verdade tinham se passado cerca de 8 horas. Não tenho relógio de parede entre turnos — só a data do sistema (`currentDate`), sem hora, e sem acesso a quanto tempo passou desde a última mensagem do Raphael. `hot.md` e notas de sessão registravam data mas não horário, então mesmo relendo a memória não dava pra saber o intervalo real.

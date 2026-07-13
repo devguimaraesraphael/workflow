@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, occ-apreciacao]
+relacionado: [Sensações e sentimentos, A sombra e o mecanismo de projeção, A metáfora da tela - viés de confirmação em crenças centrais]
+atualizado: 2026-07-13
+---
+
 Segundo Judith Beck (*Terapia Cognitiva: Teoria e Prática*, cap. 11), praticamente toda crença central disfuncional de um paciente cai numa (ou em ambas) de duas esferas:
 
 - **Desamparo**: ser pessoalmente impotente, vulnerável, sem saída, fraco, fora de controle — e não estar à altura em termos de conquistas (fracasso, inferior, incompetente, defeituoso).

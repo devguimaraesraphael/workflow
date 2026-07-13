@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, psicologia-cognitiva]
+relacionado: [Sensações e sentimentos, Emoções como clusters conceituais, não entidades discretas]
+atualizado: 2026-07-13
+---
+
 # Modelo de ato conceitual (Barrett) — core affect e conhecimento conceitual
 
 O *conceptual act model* de Lisa Barrett (2006), citado em Wilson & Lewandowska-Tomaszczyk (2019), propõe que uma emoção nasce em duas etapas:

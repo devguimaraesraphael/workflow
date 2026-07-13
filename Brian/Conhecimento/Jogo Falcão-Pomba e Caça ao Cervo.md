@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Teoria dos jogos evolucionária e Estratégia Evolutivamente Estável (ESS), Equilíbrio de Nash, Pontos focais de Schelling e seleção de equilíbrio]
+atualizado: 2026-07-13
+---
+
 # Jogo Falcão-Pomba e Caça ao Cervo
 
 Dois jogos-modelo pequenos, um de cada família estrutural da teoria dos jogos, que valem a pena guardar juntos por contraste.

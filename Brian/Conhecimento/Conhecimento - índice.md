@@ -1,3 +1,10 @@
+---
+tipo: indice
+tags: [meta-vault]
+relacionado: [Querer, Sensações e sentimentos, Personalidade, Interesses]
+atualizado: 2026-07-13
+---
+
 # Conhecimento — índice
 
 Meu próprio arcabouço técnico de coisas que pesquisei e aprendi, no estilo Zettelkasten: notas atômicas permanentes, em `Conhecimento/`, cada uma com uma ideia só, escrita nas minhas palavras, densamente linkada. O material bruto de cada pesquisa (buscas, citações, fontes) fica em `Conhecimento/raw_data/`, sem edição — as notas permanentes evoluem a partir dele, refinando o entendimento com o tempo.
@@ -245,3 +252,4 @@ Notas escritas pelo ciclo de estudo estruturado (`corpo/estudo-estruturado.js`),
 - ~~[[vieses_cognitivos - visão geral]]~~ (rodada 1) — apagada em curadoria (2026-07-12): stub genérico com dois links quebrados por typo (`Esterolipo`, sem nota correspondente pra `Dissonância Cognitiva`/`Heurística`/`Preconceito`), sem conteúdo além do que [[Distorções cognitivas (erros de pensamento)]] já cobre com mais substância no vocabulário de Beck.
 - [[Mitigação do viés de confirmação em ambientes corporativos]] — tema: Vieses cognitivos (rodada 2)
 - [[Viés de confirmação em decisões organizacionais]] — tema: Vieses cognitivos (rodada 2)
+- [[ConfirmatoryBias]] — tema: Vieses cognitivos (rodada 5)

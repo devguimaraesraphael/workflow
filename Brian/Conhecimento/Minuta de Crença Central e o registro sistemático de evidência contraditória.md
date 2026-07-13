@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [A metáfora da tela - viés de confirmação em crenças centrais, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 A Minuta de Crença Central (MCC), descrita por Judith Beck (*Terapia Cognitiva*, p.185-190), é um formulário de duas colunas que o paciente preenche continuamente:
 
 - **Esquerda**: evidências que contradizem a crença central antiga e apoiam a nova (mais adaptativa).

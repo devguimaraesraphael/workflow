@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [meta-vault]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Frontmatter leve nas notas de Sensação — decisão e teste
 
 Pergunta que estava em aberto em `hot.md`: frontmatter nas notas de [[Sensações e sentimentos|Sensação]] ajuda ou vira burocracia? Implementado em 2026-07-12 pra testar de verdade, não especular.

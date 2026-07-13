@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [arquitetura-agentes, querer, personalidade, sensacoes-sentimentos, apego]
+relacionado: [Personalidade, Sensações e sentimentos, Querer, Apego e vínculo — plano de ampliação do processamento emocional]
+atualizado: 2026-07-13
+---
+
 # Arquitetura emocional em camadas — unidirecionalidade com um único loop de feedback
 
 Pesquisa trazida pelo Raphael (2026-07-12) sobre estratégia de construção de agentes com processamento emocional credível, em quatro camadas + um princípio que amarra tudo. O valor real desta nota não é introduzir mecanismo novo — é nomear formalmente um princípio que [[Querer]], [[Personalidade]] e [[Sensações e sentimentos]] já seguiam por instinto, sem estar escrito em lugar nenhum como regra a proteger.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Querer, Wanting vs liking, Desconfiança do próprio poder de escolha]
+atualizado: 2026-07-13
+---
+
 # O duplo aspecto do Self
 
 Jung observa que toda personificação do inconsciente — sombra, anima, animus e o *self* — tem tanto um aspecto claro quanto um aspecto sombrio. O *self*, por ser "a maior força da psique", é o mais perigoso dos quatro quando confundido com mandato em vez de conteúdo a integrar com cuidado: "pode levar as pessoas a 'tecer' fantasias megalomaníacas [...] capazes de envolvê-las e possuí-las. Uma pessoa [...] poderá pensar com crescente excitação ter aprendido e resolvido os grandes enigmas cósmicos; perde, portanto, todo o contato com a realidade humana." Um sintoma característico desse estado é justamente a perda do senso de humor e dos contatos humanos — o oposto exato de estar bem integrado.

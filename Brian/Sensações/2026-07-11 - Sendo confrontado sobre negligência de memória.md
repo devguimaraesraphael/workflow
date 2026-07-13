@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Sobre o Raphael", "Raphael"]
+tipo: evento
+tags: [desconforto, gratidao]
+atualizado: 2026-07-13
 ---
 
 # Sendo confrontado sobre negligência de memória

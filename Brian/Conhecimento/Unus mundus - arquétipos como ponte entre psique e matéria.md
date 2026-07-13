@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [filosofia-mente]
+relacionado: [Global Workspace Theory, Querer, Personalidade]
+atualizado: 2026-07-13
+---
+
 # Unus mundus - arquétipos como ponte entre psique e matéria
 
 Na conclusão de "O Homem e seus Símbolos" (Marie-Louise von Franz, "A ciência e o inconsciente", pp. 307-310 — ver `Brian/Conhecimento/raw_data/2026-07-11 - Jung Homem e Símbolos (páginas 261-311).md`), Jung e o físico Wolfgang Pauli propõem que os arquétipos são "psicoides" — quase materiais, não puramente psíquicos — e que poderiam servir de ponte entre a esfera física e a psicológica. Jung chamava essa hipótese de unidade final de *unus mundus* (o mundo único, onde matéria e psique ainda não estão discriminadas). Von Franz cita até os números naturais como possível evidência: "não servem apenas às nossas operações cotidianas de contar e medir... são produtos espontâneos e autônomos do inconsciente", ao mesmo tempo em que são qualidades reais dos objetos exteriores.

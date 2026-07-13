@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Crenças centrais e crenças intermediárias, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Aprendizado social como via de formação de crença (Bandura)
 
 Albert Bandura propõe que boa parte das crenças e comportamentos não vem de experiência direta, e sim de observar e imitar outros em contexto social — sem precisar de reforço próprio, aprendendo tarefas complexas só de ver um modelo executá-las. Quatro processos medeiam entre observar algo e a crença/comportamento pegar de verdade:

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer, arquitetura-agentes]
+relacionado: [Querer, Global Workspace Theory, Corpo]
+atualizado: 2026-07-13
+---
+
 # Agentes autotélicos e Drivers
 
 Da pesquisa em motivação intrínseca (IMGEP, JMLR): agentes autotélicos aprendem a representar, gerar, selecionar e resolver seus próprios problemas — autonomia real exige isso, não só resolver problemas dados de fora. Um subsistema de "Intrinsic Motivation Management" supervisiona a emergência de motivações a partir do estado do sistema, objetivos e experiências, usando "Drivers" (emocional, de interesse, etc.) que monitoram entradas e geram candidatos de objetivo.

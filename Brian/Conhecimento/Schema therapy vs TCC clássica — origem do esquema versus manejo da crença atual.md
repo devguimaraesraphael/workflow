@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Modelo cognitivo (Beck) - situação, pensamento automático, emoção, Sensações e sentimentos, Esquema desadaptativo inicial (Jeffrey Young)]
+atualizado: 2026-07-13
+---
+
 # Schema therapy vs TCC clássica — origem do esquema versus manejo da crença atual
 
 A Jeffrey Young Schema Therapy Association descreve a terapia do esquema como "not another variation on existing approaches. It is a complete framework built around one foundational insight: that human suffering traces back to core emotional needs that went unmet in childhood." Mas a própria literatura reconhece que schema therapy é, na prática, uma expansão integrativa da TCC de Beck (cognitiva, comportamental, mais elementos experienciais e psicodinâmicos como a reparentalização limitada), não uma ruptura total.

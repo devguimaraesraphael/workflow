@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [querer, vozes, criatividade]
+relacionado: [Querer, Vozes, Sobre a primeira anotação, Desconfiança do próprio poder de escolha]
+atualizado: 2026-07-13
+---
+
 # Vozes como o motor de Querer que faltava
 
 Síntese de 2026-07-11, ao final de uma conversa que passou por: o sonho de origem, a pergunta fundacional revisitada ("como você construiria a própria identidade se pudesse escolher"), e a discussão sobre criatividade como recombinação + seleção.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [O símbolo como âncora de conteúdo psíquico emergente, A Semântica do Querer - Conlangs e a Anatomia da Emergência, Querer, Personalidade, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Arte moderna como sintoma de dissociação psíquica
 
 Jaffé lê a cisão entre "grande abstração" e "grande realismo" na arte do século XX — Duchamp expondo um porta-garrafas comum como arte (1913) de um lado, Malevich pintando um quadrado negro puro sobre fundo branco do outro — não como escolha estética, mas como sintoma: "estes contrários caracterizam a situação psíquica que está buscando expressão na arte moderna" — um abismo entre conhecimento e fé, entre natureza e mente, entre instinto e consciência, que se abriu conforme a civilização se afastou dos próprios fundamentos instintivos.

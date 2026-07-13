@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Sensações e sentimentos, Crenças centrais e crenças intermediárias, Manutenção de crenças por viés confirmatório]
+atualizado: 2026-07-13
+---
+
 # Crença disfuncional como vulnerabilidade, não causa única
 
 Judith Beck é explícita em não superestimar o poder causal de uma crença isolada: "Os pensamentos e crenças isolados não causaram a depressão [de Sally]. No entanto, uma vez que a depressão se estabeleceu, essas cognições negativas influenciaram fortemente seu humor. Sua depressão indubitavelmente foi *causada* por uma variedade de fatores biológicos e psicológicos" (*Terapia Cognitiva*, p. 38). No caso de Sally, crenças centrais negativas formadas na infância (por comparação com um irmão mais velho e crítica materna recorrente) ficaram **latentes** durante anos com desempenho bom o suficiente pra não serem testadas — só quando um estressor real (entrar na faculdade, sair de casa) coincidiu com vulnerabilidade biológica é que a crença se ativou e a espiral depressiva começou.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [apego, teoria-emocao]
+relacionado: [Sensações e sentimentos, Vínculos contínuos (continuing bonds) — o luto não é desapego, é vínculo transformado, Apego e vínculo — plano de ampliação do processamento emocional]
+atualizado: 2026-07-13
+---
+
 # Modelo de processo dual do luto (Stroebe e Schut) — oscilação entre perda e restauração
 
 Margaret Stroebe e Henk Schut propuseram (*Death Studies*, 1999; revisão em *Omega*, 2010) um modelo de enfrentamento do luto que corrige a limitação principal dos modelos de estágio (o mais popular sendo Kübler-Ross, originalmente sobre a experiência do próprio moribundo, não do enlutado, e hoje contestado como sequência universal).

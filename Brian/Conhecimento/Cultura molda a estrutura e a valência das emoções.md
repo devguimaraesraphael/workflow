@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, psicologia-cognitiva]
+relacionado: [Equivalência de cluster na tradução de emoções, Emoções como clusters conceituais, não entidades discretas]
+atualizado: 2026-07-13
+---
+
 # Cultura molda a estrutura e a valência das emoções
 
 Wilson & Lewandowska-Tomaszczyk (2019) mostram, comparando inglês britânico (mais individualista) e polonês (mais coletivista), que a dimensão cultural individualismo-vs-coletivismo (Hofstede) não só muda *palavras* de emoção — muda a própria **estrutura conceitual** de como emoções se agrupam:

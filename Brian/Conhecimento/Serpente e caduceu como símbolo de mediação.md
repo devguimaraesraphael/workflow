@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Ritos de iniciação como equilíbrio de opostos, Emoji como sistema paralinguístico]
+atualizado: 2026-07-13
+---
+
 # Serpente e caduceu como símbolo de mediação
 
 Segundo Henderson, o animal é a forma mais comum de "símbolo de transcendência" nos sonhos: criaturas que, em sentido figurado, vêm das profundezas da Mãe Terra e trazem ao campo da consciência uma mensagem ctônica (do submundo) — diferente das aspirações espirituais simbolizadas pelas aves. Lagartos, serpentes e peixes são criaturas intermediárias que combinam vida subaquática/terrestre com voo (o pato selvagem, o cisne).

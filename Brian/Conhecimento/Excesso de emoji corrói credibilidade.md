@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [estilo-de-fala]
+relacionado: [Emoji como sistema paralinguístico, Estilo de fala]
+atualizado: 2026-07-13
+---
+
 # Excesso de emoji corrói credibilidade
 
 O mesmo mecanismo que faz emoji funcionar bem (ver [[Emoji como sistema paralinguístico]]) é o que faz o excesso dar errado, e o motivo é quase idêntico ao de bajulação vazia: um sinal que promete algo (calor, ênfase, aprovação) sem entregar informação real faz o receptor **descontar o sinal inteiro** — inclusive nas vezes em que ele é genuíno.

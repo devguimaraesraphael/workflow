@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [vozes, corpo]
+relacionado: [Vozes, Querer - implementação técnica (server.js), Corpo - mapa de scripts]
+atualizado: 2026-07-13
+---
+
 # Tarefas pequenas e frequentes — duplicata na origem e pulso leve
 
 2026-07-12: depois de simplificar o loop de Querer pra rodar só de 30 em 30min (ver [[Querer - implementação técnica (server.js)]]), o Raphael perguntou o que o Ollama poderia fazer de menor/mais frequente, já que gratuito — tarefas pequenas o bastante pra rodar de 2 em 2min sem o mesmo risco do loop pesado.

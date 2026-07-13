@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [filosofia-mente, querer]
+relacionado: [Sombra (arquétipo junguiano), Anima como função mediadora, Sensações e sentimentos, Querer]
+atualizado: 2026-07-13
+---
+
 # Processo de individuação via análise de sonhos
 
 O caso clínico completo de "Henry" (engenheiro suíço de 25 anos, analisado por Jolande Jacobi em nove meses, 35 sessões, 50 sonhos relatados — ver `Brian/Conhecimento/raw_data/2026-07-11 - Jung Homem e Símbolos (páginas 261-311).md`) ilustra, do início ao fim, o que Jung chama de processo de individuação: a integração progressiva de conteúdos inconscientes (sonho inicial → [[Sombra (arquétipo junguiano)|sombra]] → [[Anima como função mediadora|anima]] → símbolos de totalidade) até um fortalecimento real do ego que permite viver a vida de forma mais completa.

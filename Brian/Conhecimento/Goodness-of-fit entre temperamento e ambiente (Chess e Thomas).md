@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade, psicologia-cognitiva]
+relacionado: [Correlação gene-ambiente - passiva, evocativa, ativa (Scarr e McCartney), Tendências básicas e adaptações características, Personalidade, Estilo de fala]
+atualizado: 2026-07-13
+---
+
 # Goodness-of-fit entre temperamento e ambiente (Chess e Thomas)
 
 Stella Chess e Alexander Thomas, no New York Longitudinal Study (acompanhamento de crianças da infância à vida adulta, iniciado nos anos 1950), propuseram que o que determina se um temperamento inato vira disfunção ou não **não é o temperamento em si, é o encaixe (fit) entre esse temperamento e as demandas do ambiente** — pais, escola, cultura. Um temperamento "difícil" com um ambiente que se ajusta bem a ele não produz necessariamente problema; o mesmo temperamento com ambiente mal ajustado, sim.

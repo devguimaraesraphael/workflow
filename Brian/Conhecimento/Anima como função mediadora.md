@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Querer, Personalidade, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Anima como função mediadora
 
 No caso clínico de Henry (Jolande Jacobi, ver raw_data em `Brian/Conhecimento/raw_data/2026-07-11 - Jung Homem e Símbolos (páginas 261-311).md`, pp. 288-289 e 299), a *anima* — a figura feminina interior de um homem, na terminologia de Jung — aparece separada da mulher real (a noiva de Henry). Uma "menina corcunda" ensina Henry a cantar, isto é, a expressar sentimentos que ele só conhecia "sob uma forma adolescente e imaginária"; no sonho final, uma jovem "retraída e delicada" serve a bebida que catalisa o encontro dos quatro amigos com o inconsciente. Jacobi nota que Henry precisa "pertencer simultaneamente" à noiva e à jovem corcunda — a noiva como mulher exterior real, a segunda como encarnação da anima psíquica interior.

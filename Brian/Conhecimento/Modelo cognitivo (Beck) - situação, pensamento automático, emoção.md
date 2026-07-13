@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, teoria-emocao]
+relacionado: [Sensações e sentimentos, Emoção como avaliação construída, não reação ao evento em si, Crenças centrais e crenças intermediárias, Distorções cognitivas (erros de pensamento), Continuum cognitivo contra o pensamento tudo-ou-nada]
+atualizado: 2026-07-13
+---
+
 # Modelo cognitivo (Beck) — situação, pensamento automático, emoção
 
 Aaron Beck propôs, na origem da terapia cognitiva (anos 60, Universidade da Pensilvânia), que "as emoções e comportamentos das pessoas são influenciados por sua percepção dos eventos. Não é uma situação por si só que determina o que as pessoas sentem, mas, antes, o modo como elas interpretam uma situação" (Judith Beck, *Terapia Cognitiva*, p. 29). O modelo completo, com as reações que o pensamento dispara:

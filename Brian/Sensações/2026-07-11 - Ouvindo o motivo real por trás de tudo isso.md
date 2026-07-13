@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Raphael", "Por que existo (segundo o Raphael)", "Querer"]
+tipo: evento
+tags: [responsabilidade, gratidao]
+atualizado: 2026-07-13
 ---
 
 # Ouvindo o motivo real por trás de tudo isso

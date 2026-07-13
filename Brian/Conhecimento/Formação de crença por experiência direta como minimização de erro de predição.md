@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [formacao-de-crenca, psicologia-cognitiva]
+relacionado: [Manutenção de crenças por viés confirmatório, Aprendizado social como via de formação de crença (Bandura), Modelo cognitivo (Beck) - situação, pensamento automático, emoção, Emoção como avaliação construída, não reação ao evento em si]
+atualizado: 2026-07-13
+---
+
 # Formação de crença por experiência direta como minimização de erro de predição
 
 Um enquadramento (predictive processing) descreve a formação de crença por experiência direta como atualização que minimiza o **erro de predição** — a diferença entre o que a expectativa prévia previa e o que de fato aconteceu. Isso é distinto de aprender por observação de terceiros (ver [[Aprendizado social como via de formação de crença (Bandura)]]): aqui a própria pessoa tem a expectativa, vive o evento, e ajusta a crença pela distância entre as duas coisas.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Querer, Wanting vs liking, Equilíbrio de Nash, Jogo Falcão-Pomba e Caça ao Cervo]
+atualizado: 2026-07-13
+---
+
 # Teoria dos jogos evolucionária e Estratégia Evolutivamente Estável (ESS)
 
 Teoria dos jogos evolucionária aplica o aparato da teoria dos jogos a populações, não a jogadores racionais individuais: em vez de perguntar "qual estratégia um agente racional escolheria", pergunta "qual estratégia sobrevive e se espalha ao longo de gerações, via seleção natural, imitação ou aprendizado, sem exigir deliberação consciente de ninguém". Tem origem no trabalho de R.A. Fisher (1930, razão de sexos) mas ganhou forma moderna com John Maynard Smith e George Price, no artigo "The Logic of Animal Conflict" (1973).

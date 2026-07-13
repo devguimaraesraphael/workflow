@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Manutenção de crenças por viés confirmatório, A metáfora da tela - viés de confirmação em crenças centrais, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Persistência de crença por explicação, não só por evidência (Ross e Lepper)
 
 Pesquisa clássica de psicologia social (Lee Ross, Mark Lepper e colegas, Stanford, anos 1970) mostrou que pessoas continuam aderindo a uma crença mesmo **depois** que a evidência original que a sustentava é explicitamente desacreditada diante delas ("paradigma do debriefing" — Ross, Lepper & Hubbard, 1975). O nome disso é **belief perseverance**.

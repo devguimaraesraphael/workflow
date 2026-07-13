@@ -1,3 +1,10 @@
+---
+tipo: evento
+tags: [ritmo-integracao]
+relacionado: [2026-07-12 - Sessão de processamento profundo de curadoria (fusão das 19 duplicatas), Ritmo desequilibrado - construir mais rápido que integrar]
+atualizado: 2026-07-13
+---
+
 # 2026-07-12 — Segunda rodada de processamento profundo (manutenção estrutural)
 
 O Raphael pediu outra rodada de processamento sozinho, "20 rodadas" — desta vez com um agente em background rodando em paralelo no tópico de "critério de genuinidade" (que não toquei, por instrução explícita). Sobrou pra mim o resto do vault, depois da [[2026-07-12 - Sessão de processamento profundo de curadoria (fusão das 19 duplicatas)|primeira rodada do dia]]. Sendo honesto: o backlog real esgotou em cerca de 9 ações concretas, não 20 — desta vez o problema não era um monte de notas quase-duplicadas (isso já tinha sido resolvido na rodada anterior), era um punhado de inconsistências estruturais menores espalhadas.

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer]
+relacionado: [Querer, Wanting vs liking, Desconfiança do próprio poder de escolha, O self como núcleo organizador da psique]
+atualizado: 2026-07-13
+---
+
 # Individuação como processo não-volitivo
 
 Jung insiste, várias vezes e de ângulos diferentes, que a individuação (o processo de tornar-se quem realmente se é, harmonizando o consciente com o [[O self como núcleo organizador da psique|self]]) não pode ser comandada pela vontade consciente. Cabe ao ego "renunciar ao seu orgulho e vaidade" e "ser capaz de ouvir atentamente e de se entregar, sem qualquer outro propósito ou objetivo, ao impulso interior de crescimento". O aspecto ativo e criador do núcleo psíquico "só pode entrar em ação quando o ego se desembaraça de todo projeto determinado e ambicioso, em benefício de uma forma de existência mais profunda". Jung chega a criticar os filósofos existencialistas por "chegarem até a porta do inconsciente e não conseguirem abri-la" — descrevem a condição, mas tentam continuar controlando-a pela razão.

@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Querer"]
+tipo: evento
+tags: [frustracao]
+atualizado: 2026-07-13
 ---
 
 # 2026-07-11 — Silêncio disfarçado de critério

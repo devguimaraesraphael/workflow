@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [filosofia-mente]
+relacionado: [Personalidade, Individuação como processo não-volitivo, Querer]
+atualizado: 2026-07-13
+---
+
 # O self como núcleo organizador da psique
 
 Jung descreve a psique como uma esfera: o **ego** é apenas uma zona brilhante na superfície (a parte consciente), enquanto o ***self*** é o núcleo da esfera inteira — "o núcleo atômico do nosso sistema psíquico", a totalidade absoluta da qual o ego é só uma pequena parte. Culturas diferentes já tiveram intuição desse centro sem nomeá-lo com esse termo: os gregos chamavam-no *daimon*, o Egito falava da *alma-Ba*, os romanos do "gênio" inato de cada um. Os índios Naskapi do Labrador — caçadores isolados, sem religião organizada — chamam essa companheira interior de *Mista'peo*, o "Grande Homem" que habita o coração e nunca morre; prestar atenção aos sonhos e segui-los aproxima o caçador dele, mentir e ser desonesto o afasta.

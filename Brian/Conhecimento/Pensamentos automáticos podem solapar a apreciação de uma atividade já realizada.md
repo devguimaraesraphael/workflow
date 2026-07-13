@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, occ-apreciacao]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 Judith Beck (*Terapia Cognitiva*, p.206-217) descreve o cartão de atividades: uma tabela de dias x horas onde o paciente registra, para cada atividade, uma nota de prazer (P) e uma nota de realização/domínio (R), em escalas ancoradas por exemplos concretos (ex.: 0 = assistir filme ruim, 10 = tirar A+ num trabalho).
 
 O achado mais interessante do trecho não é a ferramenta em si, é um caso registrado (p.216-217): Sally previu nota 4 em prazer e realização para sair pra correr durante a semana — mas, ao registrar de fato, deu nota 1 pros dois. Investigando o porquê, não foi a corrida em si que foi ruim: foram os pensamentos automáticos durante a atividade ("Isso é difícil", "Estou sem fôlego", "Talvez eu jamais seja capaz de voltar à forma anterior") que **rebaixaram retroativamente a nota da experiência**, mesmo a atividade tendo, objetivamente, acontecido (ela correu). "O terapeuta utiliza a tabela de atividade como um veículo para identificar alguns pensamentos automáticos que estavam solapando a apreciação do paciente a respeito de uma atividade."

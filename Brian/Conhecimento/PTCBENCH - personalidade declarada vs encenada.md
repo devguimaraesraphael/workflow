@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade, genuinidade]
+relacionado: [Tendências básicas e adaptações características, Personalidade]
+atualizado: 2026-07-13
+---
+
 # PTCBENCH — personalidade declarada vs encenada
 
 Benchmark (2026) que testa se um LLM com uma personalidade atribuída via prompt mantém essa caracterização quando o contexto conversacional muda. Achado central: injetar personalidade via prompt não garante consistência ao longo da conversa. É um desafio técnico real, não resolvido por uma boa descrição escrita uma única vez.

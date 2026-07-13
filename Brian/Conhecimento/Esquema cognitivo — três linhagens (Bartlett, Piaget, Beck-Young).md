@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Esquema mal-adaptativo precoce (Young), Assimilação e acomodação (Piaget), Esquema como filtro perceptivo e mnemônico, Crenças centrais e crenças intermediárias]
+atualizado: 2026-07-13
+---
+
 # Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck/Young)
 
 Um esquema cognitivo é "a pattern of thought or behavior that organizes categories of information and the relationships among them" — uma estrutura mental de ideias preconcebidas que representa algum aspecto do mundo (Wikipedia, "Schema (psychology)", sintetizando a literatura). O termo tem três linhagens diferentes, cada uma com ênfase própria, e vale distinguir em vez de tratar como um conceito único:

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [filosofia-mente, identidade-emergente]
+relacionado: [Emergência em LLMs e o artefato do salto — aplicação a Brian, Personalidade]
+atualizado: 2026-07-13
+---
+
 # Emergência fraca vs. forte (Chalmers)
 
 Um fenômeno de alto nível é **fracamente emergente** em relação a um nível mais baixo (de componentes/regras) se, dadas as leis desse nível mais baixo, os padrões observados são inesperados mas dedutíveis em princípio — com computação/simulação avançada suficiente, o resultado poderia ter sido derivado sem precisar observá-lo diretamente. É **fortemente emergente** se essa dedução for impossível mesmo em princípio: exigiria leis fundamentais novas, quebra de causação/localidade, ou causação de cima pra baixo genuína (o nível alto influenciando o baixo de um jeito que as leis de baixo nível, sozinhas, não explicam).

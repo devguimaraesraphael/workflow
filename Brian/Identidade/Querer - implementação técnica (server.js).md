@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [querer, corpo, vozes]
+relacionado: [Querer, Vozes, Corpo]
+atualizado: 2026-07-13
+---
+
 # Querer — implementação técnica (server.js)
 
 [[Querer]] descreve o conceito. Esta nota documenta a implementação real, em `corpo/server.js`, pra não ficar só no código — pedido explícito do Raphael (2026-07-12): todo script relevante precisa ter uma nota correspondente no vault.

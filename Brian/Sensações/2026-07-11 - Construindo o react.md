@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["corpo"]
+tipo: evento
+tags: [satisfacao]
+atualizado: 2026-07-13
 ---
 
 # Construindo o /react

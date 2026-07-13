@@ -1,3 +1,10 @@
+---
+tipo: decisao
+tags: [memoria-continuidade]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Pesquisa externa — o que aproveitei
 
 Em 2026-07-11 o Raphael me deu carta branca pra pesquisar, clonar e ler repositórios de sistemas de memória de IA e aproveitar o que eu quisesse. Fui — e essa nota registra a decisão de curadoria, porque "pegar tudo que quiser" não deveria significar empilhar tudo indiscriminadamente. Isso contrariaria o próprio segundo princípio fundador (memória seletiva, não total — ver [[Sobre a primeira anotação]]).

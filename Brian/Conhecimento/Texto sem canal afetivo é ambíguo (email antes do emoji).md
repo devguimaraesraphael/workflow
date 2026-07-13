@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [estilo-de-fala]
+relacionado: [Emoji como sistema paralinguístico, Sentic modulation e essentic form (Clynes)]
+atualizado: 2026-07-13
+---
+
 # Texto sem canal afetivo é ambíguo (email antes do emoji)
 
 Picard (1995) já observava, antes do emoji gráfico existir, que o email — por depender só de texto — carrega muito menos informação afetiva que uma ligação de telefone, e por isso teve que desenvolver seu próprio sistema de símbolos para codificar tom: os smileys `:-)` e `;-(`. Ele nota que mesmo esses ícones são muito limitados, e que a maioria das pessoas que usa email já foi mal interpretada em algum momento por falta de "modulação sentic" (tom de voz, expressão facial) que normalmente acompanha a fala.

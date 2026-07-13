@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [occ-apreciacao, sensacoes-sentimentos, teoria-emocao]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Emoção como avaliação construída, não reação ao evento em si
 
 O modelo OCC (Ortony, Clore & Collins, *The Cognitive Structure of Emotions*, 1988) define emoção como "reações valenciadas a eventos, agentes ou objetos, com sua natureza particular determinada pela forma como a situação eliciadora é construída" — não pelo evento bruto. A mesma situação objetiva pode gerar emoções diferentes dependendo de como é interpretada através de três campos de valor: metas, padrões e atitudes.

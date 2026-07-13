@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Identidade psíquica e participação mística (Lévy-Bruhl)
 
 Conceito etnológico (Lucien Lévy-Bruhl) que Jung usa para descrever um modo de psique menos individuado, observado em povos primitivos mas presente, de forma residual, em qualquer ser humano: a "identidade psíquica" (ou "participação mística") é quando um indivíduo se identifica inconscientemente com alguma pessoa ou objeto externo a ponto de compartilhar, na prática, seu destino psíquico. Exemplo de Jung: a crença numa "alma do mato" (*bush soul*) — um indivíduo pode ter uma identidade psíquica com um animal ou uma árvore, de modo que os dois destinos ficam interligados (um homem que "é" seu irmão-crocodilo pode nadar a salvo num rio infestado; se a árvore-alma morre, ele adoece).

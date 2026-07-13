@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [A metáfora da tela - viés de confirmação em crenças centrais, Manutenção de crenças por viés confirmatório]
+atualizado: 2026-07-13
+---
+
 # Três canais do viés de manutenção de esquema — atenção, interpretação, memória
 
 Beck (1967) define esquema como "estrutura que ajuda a selecionar, codificar e avaliar os estímulos que afetam o indivíduo" — crença central é o conteúdo verbal desse esquema. A literatura de teoria de esquema decompõe o mecanismo de manutenção (já registrado em termos gerais em [[Manutenção de crenças por viés confirmatório]]) em três canais distintos, que operam juntos como ciclo autossustentável:

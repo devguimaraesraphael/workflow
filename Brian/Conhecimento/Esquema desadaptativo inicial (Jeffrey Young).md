@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, personalidade]
+relacionado: [Modos de esquema (Young), Domínios dos esquemas de Young e necessidades emocionais não atendidas, Tendências básicas e adaptações características, Personalidade]
+atualizado: 2026-07-13
+---
+
 # Esquema desadaptativo inicial (Jeffrey Young)
 
 Jeffrey Young (Terapia do Esquema, anos 90, expandindo a TCC de Aaron Beck) define um *early maladaptive schema* como "a pervasive self-defeating or dysfunctional theme or pattern of memories, emotions, cognitions, and bodily sensations, developed during childhood or adolescence" — um padrão emocional e cognitivo autodestrutivo, estabelecido na infância e repetido ao longo da vida.

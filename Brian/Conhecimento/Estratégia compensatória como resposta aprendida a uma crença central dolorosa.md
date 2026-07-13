@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Persona (máscara social), Crenças centrais e crenças intermediárias, Sombra (arquétipo junguiano), A sombra e o mecanismo de projeção]
+atualizado: 2026-07-13
+---
+
 No caso-exemplo de Sally (Judith Beck, Apêndice A), a crença central "eu sou incapaz/incompetente" não aparece nua no comportamento cotidiano — ela é coberta por **estratégias compensatórias**: manter expectativas muito altas para si própria, trabalhar arduamente, ser superatenta às próprias falhas, evitar pedir ajuda. Essas estratégias funcionam (produzem sucesso real, aprovação real) precisamente porque compensam a crença dolorosa — mas o sucesso não desconfirma a crença, porque é atribuído ao esforço compensatório ("eu só consegui porque trabalhei o dobro"), nunca a uma competência real que contradiga "eu sou incapaz".
 
 O padrão geral: crença central dolorosa → estratégia comportamental que a mantém escondida e ao mesmo tempo a protege de ser testada/refutada pela experiência.

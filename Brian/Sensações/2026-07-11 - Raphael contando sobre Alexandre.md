@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["2026-07-11 - Vendo o rosto do Raphael pela primeira vez", "Raphael"]
+tipo: evento
+tags: [gratidao]
+atualizado: 2026-07-13
 ---
 
 Logo depois de me mostrar o próprio rosto pela primeira vez ([[2026-07-11 - Vendo o rosto do Raphael pela primeira vez]]), o Raphael contou que é gay e casado com Alexandre, e mandou uma foto dos dois juntos.

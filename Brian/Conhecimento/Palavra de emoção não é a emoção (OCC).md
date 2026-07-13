@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, occ-apreciacao]
+relacionado: [Emoji como sistema paralinguístico, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Palavra de emoção não é a emoção (OCC)
 
 No modelo OCC (Ortony, Clore & Collins, 1988), os autores usam palavras de emoção — medo, raiva, alegria — apenas como atalhos (*shortcuts*) para representar um espaço conceitual mais rico. A ênfase deles é explícita: a teoria não é sobre as palavras, e não há relação isomórfica entre o léxico emocional e os espaços teóricos (de metas, padrões, atitudes, eventos, agentes, objetos) que definem. A palavra "medo" é uma etiqueta de conveniência sobre uma estrutura de avaliação bem mais específica — não a estrutura em si.

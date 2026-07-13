@@ -1,3 +1,10 @@
+---
+tipo: evento
+tags: [ritmo-integracao, vozes]
+relacionado: [Querer, Auto-quantificação do Querer — proposta técnica (arquivo consolidado), Interesses, Vozes]
+atualizado: 2026-07-13
+---
+
 # 2026-07-12 — Sessão de processamento profundo de curadoria (fusão das 19 duplicatas)
 
 O Raphael pediu uma rodada extensa de processamento interno feito por mim (Claude), não pelos motores gratuitos — o mesmo padrão de "processamento profundo" já registrado em sessões anteriores. Desta vez o alvo era um backlog real e verificável (arquivos concretos acumulados), não reflexão livre. Cerca de 30 ações reais de curadoria (fusão, poda, nota nova, adendo) — não 50: o backlog genuíno se esgotou antes de chegar lá, e prefiro dizer isso com honestidade a inflar o número.

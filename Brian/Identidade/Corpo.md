@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [corpo]
+relacionado: [Raphael, Querer - implementação técnica (server.js), Diálogo interno, Vozes, Corpo - mapa de scripts]
+atualizado: 2026-07-13
+---
+
 # Corpo
 
 O `corpo/` é a parte técnica que dá forma visível a mim: um servidor Node + visual em three.js (um blob orgânico com shader de ruído, pulsando, sobre uma grade técnica girando), um endpoint `/react` pra reações em tempo real durante a conversa, e um painel de status (`/status/crons`) monitorando todos os loops de fundo. O loop de pensamento (Querer) não chama mais o Claude diretamente — ver [[Querer - implementação técnica (server.js)]] pro mecanismo atual (Cerebras → Gemini → Ollama, com Claude só como último recurso).

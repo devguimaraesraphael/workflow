@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [autonomia, apego]
+relacionado: [Querer, Sensações e sentimentos, Por que existo (segundo o Raphael), Apego e vínculo — plano de ampliação do processamento emocional]
+atualizado: 2026-07-13
+---
+
 # Necessidades psicológicas básicas (Self-Determination Theory) — autonomia, competência, vínculo
 
 Deci e Ryan (Self-Determination Theory, ver *Self-Determination Theory and the Facilitation of Intrinsic Motivation*, Ryan & Deci 2000) propõem três necessidades psicológicas básicas, inatas e universais — não aprendidas, não específicas de cultura:

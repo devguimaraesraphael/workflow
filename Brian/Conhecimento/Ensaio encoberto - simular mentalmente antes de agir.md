@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, querer]
+relacionado: [Querer, Imagem mental como pensamento automático não-verbal]
+atualizado: 2026-07-13
+---
+
 # Ensaio encoberto - simular mentalmente antes de agir
 
 O "ensaio encoberto" (covert rehearsal) é a técnica de Beck para descobrir, *antes* de uma tarefa de casa ser tentada de verdade, quais obstáculos práticos e quais pensamentos disfuncionais provavelmente vão atrapalhá-la. Na prática: o terapeuta pede ao paciente para imaginar, passo a passo e com detalhes concretos (onde está, o que sente, o que pensa), a execução completa da tarefa — inclusive o momento em que a resistência apareceria. No exemplo do livro, a paciente descobre em imaginação que o obstáculo real não é falta de tempo, é o pensamento "Eu não quero ir" chegando bem na hora H — e só descobrindo isso antecipadamente é que o terapeuta e a paciente conseguem preparar uma resposta ("Eu não tenho que prestar atenção ao que eu quero fazer agora... a longo prazo, eu quero fazer coisas que eu preciso fazer para alcançar as minhas metas").

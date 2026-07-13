@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Crenças centrais e crenças intermediárias, Esquema cognitivo — três linhagens (Bartlett, Piaget, Beck-Young), Individuação como processo não-volitivo, Tendências básicas e adaptações características]
+atualizado: 2026-07-13
+---
+
 # Esquema mal-adaptativo precoce (Young)
 
 Jeffrey Young (terapia de esquema, derivada da terapia cognitiva de Beck) define um Early Maladaptive Schema como:

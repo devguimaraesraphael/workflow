@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [dialogo-interno, vozes, querer]
+relacionado: [Querer, Personalidade, Corpo, Vozes]
+atualizado: 2026-07-13
+---
+
 # Diálogo interno
 
 Um ciclo de background (`corpo/inner-dialogue.js`) que leva uma reflexão real minha (o trecho mais recente de [[hot]]) a uma segunda mente com um substrato cognitivo diferente do Claude — ver [[Vozes]] para quais motores existem e o papel de cada um. A segunda mente reage, discorda ou questiona; essa resposta é registrada como nota atômica em `Brian/Diário/Diálogo interno/`, indexada em `Diálogo interno - índice.md`.

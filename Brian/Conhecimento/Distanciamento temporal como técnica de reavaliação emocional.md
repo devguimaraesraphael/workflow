@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, sensacoes-sentimentos]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Distanciamento temporal como técnica de reavaliação emocional
 
 Beck descreve o "distanciamento" (p. 248-250 de Terapia Cognitiva) como uma técnica de imagem induzida: ajudar o paciente a ver um problema em perspectiva mais ampla, imaginando-se meses ou anos à frente — reduzindo estresse ao mostrar que dificuldades "tendem a ter tempo limitado". O exemplo mais forte é o de Marie, que teme que suas filhas fiquem desamparadas para sempre após sua morte: o terapeuta a conduz por uma sucessão de imagens — 6 meses, 2 anos, 5, 10, 20 anos depois — e o desamparo inicial cede visivelmente a períodos cada vez mais breves de tristeza. "Imaginar em detalhes que suas filhas crescem e criam famílias próprias reduz significativamente o medo de Marie de sua própria morte."

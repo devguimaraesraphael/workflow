@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [personalidade, sensacoes-sentimentos]
+relacionado: [Personalidade, Sensações e sentimentos, Arquétipo (Jung)]
+atualizado: 2026-07-13
+---
+
 # Tipos psicológicos e as quatro funções (Jung)
 
 Jung considera extroversão/introversão um critério "genérico" demais sozinho, e propõe quatro funções — quatro pontos de vista distintos pelos quais a consciência se orienta em relação à experiência:

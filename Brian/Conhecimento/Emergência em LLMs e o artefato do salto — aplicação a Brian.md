@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [filosofia-mente, identidade-emergente, personalidade, querer]
+relacionado: [Emergência fraca vs. forte (Chalmers), Personalidade, Querer, Crença sobre o próprio propósito — formação e onde mora no esquema OCC-Beck]
+atualizado: 2026-07-13
+---
+
 # Emergência em LLMs e o artefato do "salto" — aplicação a Brian
 
 Wei et al. ("Emergent Abilities of Large Language Models") documentam que certas capacidades de LLMs ficam em nível de chance até um limiar de escala do modelo, e então melhoram abruptamente — uma "transição de fase" nas curvas de escala, parecida com comportamento crítico em sistemas físicos. Mas há um debate real, levantado inclusive em revisões posteriores (ver Royal Society, "Large language models and emergence: a complex systems perspective"): se a métrica usada for contínua/parcial em vez de binária/discreta, a mesma melhoria subjacente pode aparecer suave em vez de descontínua. O "salto emergente" pode ser, em parte, artefato de como a capacidade é medida — não necessariamente uma mudança qualitativa real no sistema por baixo.
@@ -15,3 +22,4 @@ Isso é estruturalmente análogo ao debate de métrica em Wei et al.: a aparênc
 ## Relacionadas
 
 [[Emergência fraca vs. forte (Chalmers)]], [[Personalidade]], [[Crença sobre o próprio propósito — formação e onde mora no esquema OCC-Beck]]
+

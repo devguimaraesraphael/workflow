@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Querer, Equilíbrio de Nash, Jogos de soma zero e de soma não-zero, Design de mecanismos]
+atualizado: 2026-07-13
+---
+
 # Teoria dos jogos — conceito geral e origem (von Neumann, Morgenstern, Nash)
 
 Teoria dos jogos é o estudo matemático de interações estratégicas: situações em que o resultado para cada participante depende não só da própria escolha, mas da escolha dos outros. Um "jogo", nesse sentido técnico, é qualquer situação assim — não precisa ter tabuleiro nem ser recreativa.

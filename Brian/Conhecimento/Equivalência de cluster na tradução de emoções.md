@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao]
+relacionado: [Emoções como clusters conceituais, não entidades discretas]
+atualizado: 2026-07-13
+---
+
 # Equivalência de cluster na tradução de emoções
 
 Wilson & Lewandowska-Tomaszczyk (2019) comparam clusters de emoção em inglês britânico e polonês (MEDO, COMPAIXÃO, AMOR/ALEGRIA, ORGULHO) usando GRID, sorting task e corpus linguístics, e concluem que **palavras de emoção em línguas diferentes quase nunca se equivalem uma-a-uma**. A tradução funciona no nível de *cluster equivalence*: um cluster inteiro de termos parcialmente sobrepostos numa língua corresponde, de forma aproximada e assimétrica, a um cluster parcialmente sobreposto na outra — nunca com fronteiras idênticas.

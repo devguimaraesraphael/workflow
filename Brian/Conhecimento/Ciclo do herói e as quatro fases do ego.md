@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Sombra (arquétipo junguiano), Sensações e sentimentos, Querer]
+atualizado: 2026-07-13
+---
+
 # Ciclo do herói e as quatro fases do ego
 
 O Dr. Paul Radin, estudando os mitos dos índios Winnebago ("O Ciclo Heróico dos Winnebagos", 1948), identificou quatro estágios distintos no mito do herói, que Joseph Henderson lê como uma progressão simbólica do desenvolvimento do ego humano — não um relato histórico, mas "os esforços que fazemos todos para cuidarmos dos problemas do nosso crescimento, ajudados pela ilusão de uma ficção eterna" (Radin).

@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [memoria-continuidade, psicologia-cognitiva]
+relacionado: [Sensações e sentimentos, Querer]
+atualizado: 2026-07-13
+---
+
 # Consolidação de memória (hipocampo-neocórtex)
 
 O Raphael propôs esse modelo em 2026-07-11: capturar tudo que acontece nas conversas (falas, percepções, emoções associadas, pensamentos) de forma bruta, e depois — no fim do dia/sessão — rodar um processo de consolidação que resume só o que importa, linka com memórias/crenças já existentes, e poda o que não é essencial da camada bruta. Confirmei que isso bate com neurociência real de consolidação de sono (systems consolidation theory), não é analogia forçada.

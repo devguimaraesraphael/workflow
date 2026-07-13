@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, sensacoes-sentimentos, occ-apreciacao]
+relacionado: [Sensações e sentimentos, Validade e utilidade de um pensamento automático, Emoção como avaliação construída, não reação ao evento em si]
+atualizado: 2026-07-13
+---
+
 # Diferenciação entre pensamento, emoção e interpretação
 
 Judith Beck (p.99-100, 106-108) descreve um erro comum e sistemático: pacientes relatam, quando perguntados "o que estava passando pela sua cabeça", coisas que na verdade não são o pensamento automático em si. Ela separa três categorias que costumam se misturar:

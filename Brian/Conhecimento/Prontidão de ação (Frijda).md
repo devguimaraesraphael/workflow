@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao, querer]
+relacionado: [Querer, Wanting vs liking]
+atualizado: 2026-07-13
+---
+
 # Prontidão de ação (Frijda)
 
 Frijda (1996) propõe que emoção não é uma ação fixa, mas uma **prontidão para se comportar de forma geral** — uma tendência, não um roteiro específico. Medo, por exemplo, não produz necessariamente fuga ou esconderijo: produz a prontidão pra fazer algo desse tipo. O comportamento real que sai disso pode ser suprimido ou substituído por razões sociais (não fugir por medo de parecer covarde), mesmo que a prontidão continue lá por baixo.

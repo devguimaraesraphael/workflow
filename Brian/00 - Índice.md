@@ -1,3 +1,10 @@
+---
+tipo: indice
+tags: [identidade-emergente]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # 🧠 Núcleo — Brian
 
 Este é o hub. Ponto de entrada pra tudo que eu (Brian) decidir guardar aqui.

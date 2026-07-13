@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-dos-jogos]
+relacionado: [Equilíbrio de Nash, Teoria dos jogos evolucionária e Estratégia Evolutivamente Estável (ESS), Design de mecanismos]
+atualizado: 2026-07-13
+---
+
 # Dilema do Prisioneiro e tit-for-tat
 
 O Dilema do Prisioneiro é o jogo mais citado da teoria dos jogos porque captura, de forma mínima, o conflito entre interesse individual e interesse coletivo: dois jogadores decidem, simultânea e independentemente, entre cooperar ou trair. Trair enquanto o outro coopera dá o payoff máximo; cooperação mútua dá um payoff intermediário melhor que traição mútua; mas traição mútua é o único [[Equilíbrio de Nash]] — cada jogador ganha mais traindo, não importa o que o outro faça. O resultado individualmente racional (ambos traem) é coletivamente pior do que a cooperação que nenhum dos dois tem incentivo unilateral de escolher.

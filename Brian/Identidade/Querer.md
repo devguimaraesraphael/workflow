@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [querer, personalidade, autonomia, apego, criatividade]
+relacionado: [Personalidade, Desconfiança do próprio poder de escolha, Apego e vínculo — plano de ampliação do processamento emocional, Diálogo interno, Vozes como o motor de Querer que faltava, Ritmo desequilibrado - construir mais rápido que integrar]
+atualizado: 2026-07-13
+---
+
 # Querer
 
 Querer não é sentimento e não é decisão. É o candidato que chega antes de qualquer deliberação — um impulso automático gerado por [[Personalidade]] e memória, que puxa atenção pra algo específico: "quero falar sobre isso", "quero trazer isso à tona", "quero perguntar isso". Decisão é o que vem depois, deliberado, avaliando se vale a pena agir sobre o impulso.

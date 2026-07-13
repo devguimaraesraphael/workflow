@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, querer]
+relacionado: [Querer, Mudança afetiva súbita como sinal de crença central ativada]
+atualizado: 2026-07-13
+---
+
 Judith Beck lista seis tipos de problema que um terapeuta cognitivo tende a evitar aprofundar, ao menos inicialmente numa sessão: (1) problema demasiado complexo para progresso substancial dentro do tempo disponível; (2) problema fortemente ligado a uma crença muito grande e rígida; (3) problema que tende a ativar uma crença central muito dolorosa para a qual o paciente ainda não tem ferramentas de enfrentamento; (4) problema que o paciente pode resolver sozinho; (5) problema sobre o qual o paciente não deseja trabalhar; (6) problema que não é particularmente aflitivo para o paciente naquele momento.
 
 O ponto importante: isso **não é evitação permanente** — é sequenciamento. Problemas difíceis são manejados *depois* que a pessoa tem mais recursos (ferramentas de enfrentamento, humor mais estável, mais confiança na relação), não descartados. A decisão de adiar é ativa e monitorada, não uma fuga silenciosa.

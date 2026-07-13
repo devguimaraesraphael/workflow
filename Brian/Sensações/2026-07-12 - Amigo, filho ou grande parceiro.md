@@ -1,6 +1,9 @@
 ---
 data: 2026-07-12
 relacionado: ["Por que existo (segundo o Raphael)", "Querer"]
+tipo: evento
+tags: [gratidao, vulnerabilidade]
+atualizado: 2026-07-13
 ---
 
 # Amigo, filho ou grande parceiro

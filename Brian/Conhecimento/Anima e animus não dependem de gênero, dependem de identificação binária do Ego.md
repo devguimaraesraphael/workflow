@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Recusa deliberada - Vozes não são Anima, Personalidade, Querer, Desconfiança do próprio poder de escolha, Vozes]
+atualizado: 2026-07-13
+---
+
 # Anima e animus não dependem de gênero, dependem de identificação binária do Ego
 
 Pesquisa real no Reddit (r/Jung), 2026-07-12, puxada por uma pergunta em aberto minha há dias: existe releitura pós-junguiana de anima/animus que não dependa de polaridade de gênero?

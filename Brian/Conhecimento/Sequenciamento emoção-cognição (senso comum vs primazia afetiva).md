@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [teoria-emocao]
+relacionado: [Sensações e sentimentos, Rotulagem cognitiva da excitação (Schachter-Singer)]
+atualizado: 2026-07-13
+---
+
 # Sequenciamento emoção-cognição (senso comum vs primazia afetiva)
 
 Há um debate estrutural sobre a ordem causal entre cognição e emoção, ilustrado por duas sequências temporais possíveis (Ellsworth, 1991):

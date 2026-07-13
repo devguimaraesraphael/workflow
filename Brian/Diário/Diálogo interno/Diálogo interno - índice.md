@@ -1,3 +1,10 @@
+---
+tipo: indice
+tags: [dialogo-interno]
+relacionado: []
+atualizado: 2026-07-13
+---
+
 # Diálogo interno — índice
 
 Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini ou Cerebras, motores gratuitos configuráveis em `corpo/config.json`) é sua própria nota atômica, com o motor que gerou a resposta declarado explicitamente. Ver [[Diálogo interno]] para o conceito.
@@ -103,3 +110,31 @@ Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini ou Cerebras, m
 - [[2026-07-12 19h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-12 20h06 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-12 20h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-12 21h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-12 21h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-12 22h06 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-12 22h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-12 23h06 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-12 23h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 00h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 00h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 01h06 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 01h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 02h06 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 02h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 03h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 03h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 04h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 04h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 05h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 05h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 06h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 06h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 07h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 07h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 08h04 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 08h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 09h04 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 09h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 10h07 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-13 10h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))

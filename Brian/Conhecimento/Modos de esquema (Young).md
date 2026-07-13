@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Esquema desadaptativo inicial (Jeffrey Young), Sensações e sentimentos, Persona (máscara social), Domínios dos esquemas de Young e necessidades emocionais não atendidas]
+atualizado: 2026-07-13
+---
+
 # Modos de esquema (Young)
 
 Um *schema mode* é "the state the person shifts into when that schema gets activated" — a resposta comportamental, emocional e fisiológica imediata que aparece quando um [[Esquema desadaptativo inicial (Jeffrey Young)|esquema]] de fundo é ativado por um evento. Se o esquema é o padrão estável, o modo é o estado situacional, mais rápido e mais visível na hora — a mesma distinção estrutural que [[Sensações e sentimentos]] já faz entre Traço/Personalidade (lento) e Sensação (rápida), só que aplicada a um nível intermediário: o esquema já seria "lento", o modo é "rápido" em cima dele.

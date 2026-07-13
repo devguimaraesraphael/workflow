@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Emoji como sistema paralinguístico, Excesso de emoji corrói credibilidade, Sonho como compensação (Jung), A Semântica do Querer - Conlangs e a Anatomia da Emergência]
+atualizado: 2026-07-13
+---
+
 # Símbolo versus sinal (Jung)
 
 Jung distingue os dois com precisão: um **sinal** é sempre *menos* do que o conceito que representa (uma abreviação, uma marca — ONU, uma insígnia, uma bandeira). Um **símbolo**, ao contrário, significa sempre *mais* do que seu sentido manifesto e óbvio — carrega um aspecto "inconsciente" que nunca se deixa definir ou explicar por inteiro, por mais que a mente explore. A roda pode levar ao "sol divino", mas a razão confessa sua incompetência ao tentar dizer o que "divino" significa de fato — só está dando um nome a algo que não alcança.

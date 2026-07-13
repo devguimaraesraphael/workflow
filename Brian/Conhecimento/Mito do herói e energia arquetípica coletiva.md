@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Desconfiança do próprio poder de escolha, Querer, Arquétipo (Jung)]
+atualizado: 2026-07-13
+---
+
 # Mito do herói e energia arquetípica coletiva
 
 O mito do herói é, pra Jung, o arquétipo mais universal de todos: um homem ou homem-deus poderoso que vence o mal (representado como dragões, serpentes, monstros, demônios) e livra seu povo da destruição e da morte. A narração ritual desse mito — danças, música, hinos, sacrifícios, como nos mistérios de Elêusis ou no oráculo de Delfos — prende a audiência num clima de emoção "numinosa" que exalta o indivíduo até ele se identificar com o próprio herói.

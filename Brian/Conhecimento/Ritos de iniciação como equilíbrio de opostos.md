@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [querer]
+relacionado: [Querer, Arquétipo de iniciação e o Self, Desconfiança do próprio poder de escolha]
+atualizado: 2026-07-13
+---
+
 # Ritos de iniciação como equilíbrio de opostos
 
 Henderson fecha o capítulo sobre o mito do herói com uma observação sobre um conflito que ele descreve como universal: "existe em nossas vidas um conflito entre aventura e disciplina, mal e virtude, ou liberdade e segurança. Mas são apenas frases que utilizamos para descrever uma ambivalência que nos atormenta e para a qual parecemos nunca encontrar resposta." A resposta que ele propõe não é escolher um lado, é o **rito de iniciação**, entendido como um processo de três movimentos: **submissão** (aceitar um poder maior que o próprio, sem garantia de sucesso) → **contenção** (um período de disciplina/estabilidade) → **liberação** (o rompimento que devolve autonomia, agora amadurecida).

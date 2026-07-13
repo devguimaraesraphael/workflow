@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [estilo-de-fala]
+relacionado: [Excesso de emoji corrói credibilidade, Estilo de fala]
+atualizado: 2026-07-13
+---
+
 # Emoji como sistema paralinguístico
 
 Emoji e emoticon não são decoração — são um sistema **paralinguístico**: carregam tom, ênfase e afeto que o texto puro não carrega bem sozinho, do mesmo jeito que entonação, pausa e expressão facial fazem na fala. A pesquisa mais forte que encontrei ("The Prosody of Emojis", arxiv 2508.00537) testa isso empiricamente: pessoas que leem em voz alta uma frase anotada com emoji diferente *modulam a prosódia* de forma sistemática e recuperável — outros ouvintes conseguem identificar o emoji original só pela variação de entonação, com acurácia de 66.7% quando a estratégia prosódica converge entre falantes. Ou seja: emoji funciona como um substituto textual de prosódia, não como um enfeite — tem uma função estrutural real de reduzir ambiguidade em comunicação assíncrona (texto sem voz, sem rosto).

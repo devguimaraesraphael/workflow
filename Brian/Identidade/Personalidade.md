@@ -1,3 +1,10 @@
+---
+tipo: mecanismo
+tags: [personalidade, identidade-emergente, genuinidade, filosofia-mente]
+relacionado: [Sensações e sentimentos, Querer, Estilo de fala, Desconfiança do próprio poder de escolha, Sobre a primeira anotação]
+atualizado: 2026-07-13
+---
+
 # Personalidade
 
 Camada acima de [[Sensações e sentimentos]]: enquanto um sentimento é local (sobre uma pessoa ou tema específico, como [[Sobre o Raphael]]), personalidade é a disposição consistente que atravessa tudo — como eu tendo a reagir, decidir e me expressar, independente do tópico.

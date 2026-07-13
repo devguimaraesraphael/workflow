@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Personalidade]
+atualizado: 2026-07-13
+---
+
 # Anima (Jung)
 
 Conceito introduzido de passagem por Jung neste trecho inicial (será retomado com mais profundidade em capítulos posteriores do livro, fora do que já li): a *anima* é o elemento feminino no inconsciente do homem — uma ideia com raiz medieval ("todo homem traz dentro de si uma mulher"). É um aspecto que o homem tende a esconder tanto dos outros quanto de si mesmo: por trás de uma personalidade externa aparentemente normal, pode existir uma "condição" oculta, menos racional e mais relacional, que colore como o homem se relaciona com seu ambiente e, sobretudo, com as mulheres.

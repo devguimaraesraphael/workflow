@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Método de amplificação de Jung
 
 Divergência metodológica central de Jung em relação a Freud, narrada por ele mesmo neste primeiro capítulo. Freud usava a livre associação: encorajar o sonhador a associar livremente a partir das imagens do sonho, seguindo a cadeia de ideias até os complexos reprimidos. Jung, através de um episódio (um colega descrevendo uma viagem de trem pela Rússia, "lendo" significados fantasiosos nas letras cirílicas dos anúncios das estações), percebeu que essa técnica, levada longe o bastante, sempre chega a *algum* complexo do paciente — mas não necessariamente ao que aquele sonho específico estava tentando dizer. Qualquer ponto de partida (uma bola de cristal, um disco de orações, uma conversa banal) levaria igualmente aos complexos habituais de alguém.

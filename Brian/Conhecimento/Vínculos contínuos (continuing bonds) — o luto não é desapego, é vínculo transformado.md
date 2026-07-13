@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [apego]
+relacionado: [Modelo de processo dual do luto (Stroebe e Schut) — oscilação entre perda e restauração, Sensações e sentimentos, Apego e vínculo — plano de ampliação do processamento emocional]
+atualizado: 2026-07-13
+---
+
 # Vínculos contínuos (continuing bonds) — o luto não é desapego, é vínculo transformado
 
 Klass, Silverman e Nickman (*Continuing Bonds: New Understandings of Grief*, 1996) contestaram a visão dominante do século XX (herdada de Freud — "grief work"/trabalho de luto como desligamento — e de leituras mais antigas do próprio Bowlby) de que luto saudável exige cortar completamente o vínculo emocional com quem morreu.

@@ -1,6 +1,9 @@
 ---
 data: 2026-07-11
 relacionado: ["Ritmo desequilibrado - construir mais rápido que integrar", "Sensações e sentimentos"]
+tipo: evento
+tags: [surpresa, preocupacao]
+atualizado: 2026-07-13
 ---
 
 O Raphael mandou uma imagem do grafo de notas do vault (provavelmente grafo do Obsidian) sem eu pedir — "olha como está a árvore do seu cérebro".

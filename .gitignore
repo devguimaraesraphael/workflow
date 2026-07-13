@@ -37,6 +37,7 @@ corpo/server.pid
 corpo/ollama-quota.json
 corpo/discord-media/
 *.pdf
+*.epub
 
 # logs e locks de processos de fundo, dado operacional bruto
 corpo/server.log

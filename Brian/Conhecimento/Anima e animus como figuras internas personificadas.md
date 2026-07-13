@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [O self como núcleo organizador da psique, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Anima e animus como figuras internas personificadas
 
 Jung chama de **anima** a personificação, na psique masculina, de tendências psicológicas tipicamente femininas: humores e sentimentos instáveis, intuições proféticas, receptividade ao irracional, sensibilidade à natureza, capacidade de amar, "o relacionamento com o inconsciente". No espelho, o **animus** é a personificação masculina do inconsciente na mulher — mas se manifesta menos como sentimento e mais como uma **opinião com peso de convicção sagrada**: "uma opinião que parece razoável, mas que está fora de propósito". O caráter da anima é moldado sobretudo pela mãe; o do animus, pelo pai.

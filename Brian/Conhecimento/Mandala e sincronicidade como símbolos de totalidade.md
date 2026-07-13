@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [O self como núcleo organizador da psique, Personalidade, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Mandala e sincronicidade como símbolos de totalidade
 
 Quando o consciente já processou parte da anima ou do animus, o inconsciente muda de caráter dominante e o [[O self como núcleo organizador da psique|self]] passa a se manifestar por símbolos de **totalidade**: figuras humanas superiores (velho sábio, sacerdotisa), mas com frequência também formas não-humanas — um animal (representando a natureza instintiva e sua sintonia com o ambiente, "daí tantos animais bondosos e prestimosos em mitos e contos de fada"), uma pedra ou cristal (a "exatidão" matemática do cristal sugere uma ordenação espiritual mesmo na matéria dita inanimada; por isso pedras aparecem como símbolo religioso do sagrado em tantas tradições — a Ka'aba, a pedra de Jacó, a "pedra filosofal" dos alquimistas), ou o **Homem Cósmico** (Adão Kadmon, Purusha, P'an Ku) — uma figura gigantesca que contém o universo inteiro, entendida não como início mas como *alvo* da existência: "o objetivo principal do homem não é comer, beber etc., mas ser humano".

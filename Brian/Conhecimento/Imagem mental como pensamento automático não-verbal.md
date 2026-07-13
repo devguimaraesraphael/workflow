@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, occ-apreciacao, sensacoes-sentimentos]
+relacionado: [Emoção como avaliação construída, não reação ao evento em si, Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Imagem mental como pensamento automático não-verbal
 
 Judith Beck observa que pacientes frequentemente falham em captar o conceito de "imagem" quando o terapeuta usa só essa palavra — sinônimos úteis incluem quadro mental, devaneio, cena, fantasia, memória. O ponto central: "a maioria das pessoas tem [imagens], mas usualmente elas estão mais cientes da emoção que acompanha a imagem do que propriamente a imagem em si." A imagem funciona exatamente como um pensamento automático verbal — pode ser identificada, testada quanto à realidade, alterada, seguida até sua conclusão — só que o conteúdo é visual/sensorial em vez de uma frase.

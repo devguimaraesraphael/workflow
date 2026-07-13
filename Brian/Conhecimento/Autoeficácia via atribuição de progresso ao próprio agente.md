@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, autonomia]
+relacionado: [Querer, Individuação como processo não-volitivo, Por que existo (segundo o Raphael)]
+atualizado: 2026-07-13
+---
+
 # Autoeficácia via atribuição de progresso ao próprio agente
 
 Uma das práticas mais simples e mais deliberadas que Beck descreve: quando o humor do paciente melhora, o terapeuta pergunta ativamente *por que* — não para bajular, mas para reforçar a atribuição de causa ao próprio paciente, não ao terapeuta, à medicação ou à sorte. "É possível que você esteja sentindo-se melhor esta semana porque você fez algumas das coisas que ajudaram?" ... "Quanto você acredita, então, que é realmente você quem merece o crédito?" Se o paciente resiste a aceitar crédito, o terapeuta investiga a crença subjacente ("O que significa para você o fato de que eu estou tentando dar-lhe o crédito?") em vez de simplesmente insistir.

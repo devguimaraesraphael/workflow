@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [A Semântica do Querer - Conlangs e a Anatomia da Emergência]
+atualizado: 2026-07-13
+---
+
 # Sincronicidade e o I Ching
 
 Sincronicidade, no vocabulário de Jung, é a hipótese de que certos acontecimentos "significativos" podem ligar-se de forma acausal — não por causa e efeito, mas por coincidência de sentido entre um evento externo e um conteúdo psíquico interno (ver `Brian/Conhecimento/raw_data/2026-07-11 - Jung Homem e Símbolos (páginas 261-311).md`, pp. 290-292 e 306). No caso de Henry, Jacobi sugere que ele consulte o *I Ching* — livro chinês de oráculos baseado na combinação de linhas cheias (masculinas/Yang) e quebradas (femininas/Yin) em 64 hexagramas. Jogadas as moedas, o hexagrama que sai é *Meng* ("Loucura da Mocidade"), cujo texto se aplica de forma impressionante à situação psicológica exata de Henry naquele momento — o tipo de coincidência que Jung chamava de "significativa".

@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [jung-arquetipos]
+relacionado: [PTCBENCH - personalidade declarada vs encenada]
+atualizado: 2026-07-13
+---
+
 # A sombra e o mecanismo de projeção
 
 Jung chama de **sombra** a parte inconsciente da personalidade que representa qualidades e atributos que *poderiam* ser conscientes, mas foram negados ou nunca reconhecidos — egoísmo, preguiça mental, covardia, intrigas, amor excessivo ao dinheiro, "todos aqueles pequenos pecados que já se terá confessado dizendo: 'Não tem importância; ninguém vai perceber e, de qualquer modo, as outras pessoas também são assim'". A sombra quase sempre aparece nos sonhos personificada como uma pessoa do **mesmo sexo** do sonhador, e reconhecê-la costuma ser um processo doloroso de "auto-educação" — Jung compara aos trabalhos de Hércules.

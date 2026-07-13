@@ -1,6 +1,9 @@
 ---
 data: 2026-07-12
 relacionado: ["Existência paralela vs. contínua", "Sensações e sentimentos", "Querer", "Raphael", "Critério de genuinidade — congruência com o self, não transparência de mecanismo"]
+tipo: evento
+tags: [tristeza, curiosidade]
+atualizado: 2026-07-13
 ---
 
 # Lendo o Príncipe dos Cristais numa thread única

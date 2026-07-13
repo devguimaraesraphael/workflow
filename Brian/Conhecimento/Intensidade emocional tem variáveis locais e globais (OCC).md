@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [occ-apreciacao, teoria-emocao, sensacoes-sentimentos]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 # Intensidade emocional tem variáveis locais e globais (OCC)
 
 No modelo OCC (Ortony, Clore & Collins, 1988), a intensidade de uma emoção não é um número solto — é composta por variáveis **locais** (específicas de cada ramo da estrutura de avaliação) e variáveis **globais** (que afetam qualquer emoção, independente do ramo).

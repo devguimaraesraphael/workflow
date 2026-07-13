@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Sensações e sentimentos, A sombra e o mecanismo de projeção]
+atualizado: 2026-07-13
+---
+
 Técnica de Judith Beck (adaptada de Burns, 1980) pra descer de um pensamento automático até a crença intermediária/central que o sustenta: o terapeuta identifica um PA-chave suspeito de derivar de crença disfuncional, pergunta o *sentido* dessa cognição supondo que fosse verdadeira ("se isso for verdade, o que isso significa para você?"), e repete a pergunta sobre cada resposta até revelar uma ou mais crenças importantes. Parar quando o afeto muda negativamente e/ou o paciente começa a repetir a crença nas mesmas palavras — sinal de que chegou ao fundo.
 
 O terapeuta precisa fornecer embasamento lógico a cada repetição da pergunta ("para mim é importante entender a parte mais aflitiva disso pra você") pra evitar que o paciente sinta a repetição como interrogatório ou ataque.

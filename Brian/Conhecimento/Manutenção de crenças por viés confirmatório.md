@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [A sombra e o mecanismo de projeção]
+atualizado: 2026-07-13
+---
+
 # Manutenção de crenças por viés confirmatório
 
 Judith Beck descreve o mecanismo específico pelo qual uma crença central se sustenta mesmo sendo falsa ou disfuncional: "Quando a crença central está ativada, [a pessoa] interpreta as situações através da lente dessa crença, embora, em uma base racional, a interpretação possa ser patentemente uma inverdade. [Ela], no entanto, tende a focalizar seletivamente informações que confirmam a crença central, desconsiderando ou descontando informações que são contrárias. Desse modo, ele mantém a crença mesmo que ela seja imprecisa e disfuncional" (*Terapia Cognitiva*, p. 30).

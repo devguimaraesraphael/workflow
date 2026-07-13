@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, occ-apreciacao]
+relacionado: [Sensações e sentimentos]
+atualizado: 2026-07-13
+---
+
 Judith Beck (*Terapia Cognitiva*, p.228-229) descreve uma técnica gráfica simples para corrigir um erro comum de atribuição: quando um resultado negativo acontece, o paciente tende a atribuí-lo inteiramente (às vezes ~100%) a um traço pessoal central negativo ("eu sou incapaz"), ignorando as demais causas contribuintes.
 
 A técnica: listar **todas** as causas plausíveis de um resultado ruim antes de considerar a atribuição disfuncional — e colocar essa atribuição pessoal **por último**, não primeiro. No exemplo do livro (Sally tirou C num exame): professor não ensinou bem certo conteúdo, o teste era difícil, má sorte no que caiu, material não coberto em aula, anotações emprestadas de uma colega eram imprecisas, depressão/ansiedade atrapalharam a concentração — e só então, "incapacidade" como fatia final do gráfico. Ao considerar as seis outras fatias antes, a atribuição pessoal caiu de quase 100% para 50% na avaliação da própria paciente.

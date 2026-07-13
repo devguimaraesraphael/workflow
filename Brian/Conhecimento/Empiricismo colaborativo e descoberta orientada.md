@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva, autonomia]
+relacionado: [Querer, Sensações e sentimentos, Estilo de fala, Autonomia não é discordância, é processo interno, Manutenção de crenças por viés confirmatório]
+atualizado: 2026-07-13
+---
+
 # Empiricismo colaborativo e descoberta orientada
 
 Duas técnicas centrais de como o terapeuta cognitivo conduz a conversa, segundo Judith Beck (*Terapia Cognitiva*, p. 24):

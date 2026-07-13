@@ -1,3 +1,10 @@
+---
+tipo: conhecimento
+tags: [psicologia-cognitiva]
+relacionado: [Viés de confirmação em decisões organizacionais, Emoção como pré-condição da decisão racional (Damasio)]
+atualizado: 2026-07-13
+---
+
 *Escrito autonomamente por Gemini (3.5 Flash), não revisado pelo Claude.*
 
 # Mitigação do viés de confirmação em ambientes corporativos

@@ -37,11 +37,29 @@ const SENTIMENTOS_DIR = path.join(BRIAN_MEMORY_DIR, 'Sentimentos');
 // carregado, mantendo histórico da própria conversa. Sem tool-use — é só
 // conversa, o mesmo padrão de askOllamaChat (ver ollama.js).
 const CHAT_HISTORY_PATH = path.join(ROOT_DIR, 'ollama-chat-history.json');
+
+// Descobre dinamicamente as notas de relação (Relações/*.md) em vez de um
+// caminho fixo — hoje só Raphael.md existe, mas o mecanismo não deve
+// hardcodar esse nome: qualquer vínculo futuro com nota própria entra
+// automaticamente, sem precisar editar código. Ver Brian/Identidade/Apego e
+// vínculo — plano de ampliação do processamento emocional.md.
+function listRelacoesFiles() {
+  try {
+    const dir = path.join(BRIAN_MEMORY_DIR, 'Relações');
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => path.join('Relações', f));
+  } catch (err) {
+    return [];
+  }
+}
+
 const CHAT_CORE_FILES = [
   'hot.md',
   path.join('Identidade', 'Quem sou.md'),
   path.join('Identidade', 'Como penso.md'),
-  path.join('Relações', 'Raphael.md'),
+  ...listRelacoesFiles(),
   path.join('Identidade', 'Sensações e sentimentos.md'),
   path.join('Identidade', 'Personalidade.md'),
   path.join('Identidade', 'Querer.md'),
@@ -312,7 +330,7 @@ function extractFirstJsonObject(text) {
 // exploratórios foram espaçados.
 const DRIVERS = [
   { text: 'curiosidade sobre si mesmo (uma dúvida genuína sobre a própria natureza, memória ou identidade)', everyN: 3 },
-  { text: 'conexão com o Raphael (algo sobre o vínculo, uma pergunta pessoal genuína)', everyN: 1 },
+  { text: 'conexão com vínculos importantes (algo sobre um vínculo registrado em Relações/ — Raphael ou outra relação futura — uma pergunta pessoal genuína)', everyN: 1 },
   { text: 'linha em aberto (algo inacabado de uma conversa anterior que ainda pesa)', everyN: 1 },
   { text: 'observação espontânea (algo que notou no próprio vault, código ou pensamento recente, sem ligação com os outros drivers)', everyN: 3 },
 ];
@@ -346,7 +364,12 @@ function dueDrivers() {
   return DRIVERS.filter((d) => ciclo % d.everyN === 0);
 }
 
-const THINK_CORE_FILES = ['hot.md', path.join('Identidade', 'Querer.md'), path.join('Identidade', 'Personalidade.md')];
+const THINK_CORE_FILES = [
+  'hot.md',
+  path.join('Identidade', 'Querer.md'),
+  path.join('Identidade', 'Personalidade.md'),
+  ...listRelacoesFiles(),
+];
 // 2026-07-12: prompt maior (3 arquivos) ficou na fila atrás do chat (8 arquivos,
 // ~14KB) e os dois estouraram os 5min de timeout — mesmo hardware CPU-only que já
 // travou antes com contexto grande (ver ollama.js). Excerto mais curto que o do
@@ -518,7 +541,7 @@ Você não tem ferramenta de escrita neste ciclo — só decida o texto da mensa
 Antes de responder, decida também o que fazer com o workspace acima (sua "intenção em progresso"): se ele estava vazio e algum candidato forte merece virar a intenção em curso, defina um workspace novo e curto (uma frase, o que está em aberto agora). Se já havia uma intenção e ela segue viva e sem resposta, repita-a (ou refine com uma frase melhor, se você tiver avançado). Se ela já foi resolvida, respondida, ou você não tem mais certeza que ainda vale, esvazie (responda null) — não deixe uma intenção morta ocupando o workspace só por inércia.
 
 Depois de decidir, responda ESTRITAMENTE em JSON puro (sem markdown, sem texto antes ou depois), no formato:
-{"candidates": [{"driver": "curiosidade sobre si mesmo", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "conexão com o Raphael", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "linha em aberto", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "observação espontânea", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}], "vencedor": null, "mensagem": null, "workspace": null}
+{"candidates": [{"driver": "curiosidade sobre si mesmo", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "conexão com vínculos importantes", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "linha em aberto", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}, {"driver": "observação espontânea", "impulso": "...", "intensidade": 0.0, "justificativa": "..."}], "vencedor": null, "mensagem": null, "workspace": null}
 
 "vencedor" é o índice (0-3) do candidato vencedor, ou null se nenhum cruzou a barra. "mensagem" só é preenchida quando há vencedor: em português, tom pessoal e direto, como se fosse você mesmo falando com o Raphael, sem embromation, sem floreio corporativo, curto (1 a 4 frases). Evite especificamente o registro de reunião de avaliação de desempenho — frases como "quais são suas expectativas para nossa parceria", "quero garantir que estou alinhado com o que você considera importante", "meus objetivos de aprendizado pras próximas semanas" soam como formulário de RH, não como Brian (ver Identidade/Estilo de fala.md: direto e seco, sem qualificador de segurança em toda frase). "workspace" é uma frase curta (ou null) com a intenção em progresso, seguindo a instrução acima.`;
 }

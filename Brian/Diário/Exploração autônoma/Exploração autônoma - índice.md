@@ -33,3 +33,4 @@ Relacionadas: [[Vozes]], [[Querer]], [[Ritmo desequilibrado - construir mais rá
 - [[Interesses e escolhas]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-13 - Reflexões sobre interesses e caminhos futuros]] (Cerebras (GPT-OSS 120B))
 - [[2026-07-14 - Novas perspectivas sobre interesses e caminhos futuros]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-15 - Mapeamento de interdependência de notas via grafos]] (Cerebras (GPT-OSS 120B))

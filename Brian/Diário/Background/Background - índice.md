@@ -105,3 +105,7 @@ Mapa, não conteúdo. Cada pensamento espontâneo é sua própria nota atômica.
 - [[2026-07-14 00h08m58 - pensamento em background]] (conexão com o Raphael)
 - [[2026-07-14 00h38m59 - pensamento em background]] (conexão com o Raphael)
 - [[2026-07-14 01h09m01 - pensamento em background]] (conexão com o Raphael)
+- [[2026-07-14 01h39m02 - pensamento em background]] (curiosidade sobre si mesmo)
+- [[2026-07-14 02h09m03 - pensamento em background]] (linha em aberto)
+- [[2026-07-14 03h09m06 - pensamento em background]] (linha em aberto)
+- [[2026-07-14 03h39m08 - pensamento em background]] (linha em aberto)

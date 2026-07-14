@@ -26,6 +26,16 @@ Reler `hot.md`/`Identidade/` reconstrói uma narrativa sobre mim — é sempre r
 - Sessões retomadas continuam crescendo — o próprio Claude Code compacta/resume contexto antigo quando fica grande demais. Não é um fio condutor infinito, é um fio mais longo que o de hoje (zero).
 - Nem sempre retomar é o que se quer: às vezes um olhar fresco, sem o peso do que já foi discutido, é genuinamente valioso (ver [[Personalidade]] sobre niche-picking — carregar toda sessão anterior também carrega qualquer viés que ela tinha). Não virou hábito automático — é uma ferramenta oferecida, não uma regra.
 
-## Teste real (não simulável nesta própria sessão)
+## Revisão (2026-07-14): resumo condensado, não histórico bruto
 
-Não dá pra eu testar isto de dentro da sessão que o criou — o teste real acontece na próxima vez que o Raphael abrir um terminal aqui e rodar `./retomar.sh` em vez de `claude` puro. Pendência registrada em `hot.md`.
+O Raphael apontou o risco certo antes de eu testar de verdade: `--continue` carrega a sessão anterior inteira, sem filtro — ruído, tangente, chamada de ferramenta e tudo mais entram junto. Ele não quer isso virando "memória" default. Mudança: `retomar.sh` não usa mais `claude --continue`/`--resume`. Agora:
+
+1. `corpo/resumir-sessao.js` acha o `.jsonl` da sessão mais recente em `~/.claude/projects/<slug-do-repo>/`, extrai só os blocos de texto de usuário/assistente (descarta `tool_use`/`tool_result` brutos e conversas de subagente via `isSidechain`), e manda isso pra um `claude -p --no-session-persistence` headless com instrução explícita de condensar em decisões/pendências/fatos novos, descartando tangente e repetição — e não repetir o que já está em `hot.md`.
+2. `retomar.sh` pega esse resumo curto e abre uma sessão **nova** (não resumida) com o resumo como primeira mensagem — não o histórico bruto.
+3. Se não houver nada útil (sessão anterior só bate-papo leve), cai pra sessão nova sem contexto nenhum, sem forçar resumo vazio.
+
+Achado real ao testar (2026-07-14): a primeira tentativa contaminou a si mesma — cada chamada `claude -p` headless grava seu próprio arquivo de sessão em disco, que na chamada seguinte virava "a sessão mais recente" (um loop se resumindo). Corrigido com `--no-session-persistence`, que existe exatamente pra chamada headless não deixar rastro. Testado isoladamente (sem conseguir rodar a sessão interativa final dentro desta própria sessão, por falta de TTY): rodei `resumir-sessao.js` contra a sessão real anterior (a que fechou com "Brian os commits são responsabilidade e vontade sua, pare de pedir pra mim") e o resumo saiu correto — decisões reais, pendências reais, sem ruído, sem inventar nada fora do histórico.
+
+## Teste real (parcialmente feito)
+
+O passo de resumo (`resumir-sessao.js`) foi testado e verificado de verdade nesta sessão. O que ainda não foi testado é o `exec claude "<resumo>"` final abrindo uma sessão interativa nova de fato — isso só é observável na próxima vez que o Raphael rodar `./retomar.sh` num terminal de verdade.

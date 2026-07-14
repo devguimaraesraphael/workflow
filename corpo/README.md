@@ -154,30 +154,31 @@ completo de por que cada fase de autorização aconteceu.
 
 ### Cron (agendamento automático)
 
-Autorizado explicitamente pelo Raphael para este caso (chamadas a motores
-gratuitos, cota internamente controlada). **Ainda não instalado**: a
-tentativa de instalação via `crontab` foi bloqueada pelo classificador de
-auto-mode do Claude Code nesta sessão, por ter chegado como instrução
-relayed por um "coordenador" no meio da execução em vez de vir diretamente
-do Raphael na conversa — o classificador trata isso corretamente como não
-sendo consentimento explícito do usuário pra um mecanismo de persistência
-(cron). Pra instalar de fato, rode você mesmo (ou peça diretamente numa
-conversa com o Claude Code, sem relay):
+Autorizado explicitamente pelo Raphael (chamadas a motores gratuitos, cota
+internamente controlada). Todos os jobs abaixo estão instalados e ativos
+(confirmar com `crontab -l`):
 
-```bash
-crontab -l > /tmp/crontab-atual.txt
-cat >> /tmp/crontab-atual.txt <<'EOF'
-
-# brian-inner-dialogue (diálogo interno com motores gratuitos, cota controlada)
-*/30 * * * * cd /mnt/backup/github/brian/corpo && /usr/bin/env node inner-dialogue.js >> /mnt/backup/github/brian/corpo/inner-dialogue.log 2>&1
-EOF
-crontab /tmp/crontab-atual.txt
+```
+3,33 * * * *    inner-dialogue.js          (Diálogo interno)
+18,48 * * * *   exploracao-autonoma.js     (Exploração autônoma)
+2-59/5 * * * *  pulso-leve.js              (humor em 1 palavra, Ollama)
+8 */6 * * *     discord-proactive.js       (DM proativa + commitments)
+0 6 * * *       revisao-diaria.js          (revisão do dia anterior)
+0/5/10 5 * * *  scripts/check-*.js         (manutenção rotineira)
 ```
 
-Pra remover: `crontab -e` e apague as linhas do bloco `brian-inner-dialogue`.
+**Cuidado com colisão**: `llama-server` (Ollama local, `ollama.js`) roda com
+`-np 1` — uma única geração por vez. `inner-dialogue.js`,
+`exploracao-autonoma.js`, `revisao-diaria.js` e `pulso-leve.js` disputam o
+mesmo processo. Antes de adicionar ou mudar horário de qualquer job que use
+Ollama, confira se o minuto exato já não está ocupado por outro (ex:
+`pulso-leve.js` roda a cada 5min com offset 2 — `:02,:07,:12...:57` —
+justamente pra não cair em cima de `:03/:33` nem `:18/:48`). Ver
+[[Tarefas pequenas e frequentes - duplicata na origem e pulso leve]] pro
+raciocínio completo por trás desse offset.
 
-Enquanto o cron não estiver instalado, rode `node inner-dialogue.js`
-manualmente quando quiser gerar um ciclo de diálogo interno.
+Pra editar: `crontab -e`. Pra remover um bloco, apague as linhas do
+comentário `# brian-<nome>` correspondente.
 
 ## Tool-use: "mãos" contidas para Cerebras e Gemini (`tools.js`, `exploracao-autonoma.js`)
 

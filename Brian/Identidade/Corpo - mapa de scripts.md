@@ -2,7 +2,7 @@
 tipo: indice
 tags: [corpo, vozes]
 relacionado: [Corpo, Vozes, Querer, Panorama — 4 implementações de continuidade (2026-07-12)]
-atualizado: 2026-07-13
+atualizado: 2026-07-14
 ---
 
 # Corpo — mapa de scripts
@@ -24,7 +24,7 @@ atualizado: 2026-07-13
 - **`inner-dialogue.js`** — ciclo de [[Diálogo interno]]: leva uma reflexão minha a um motor gratuito como segunda mente.
 - **`exploracao-autonoma.js`** — motores gratuitos com tool-use contido (`read_note`/`write_note`/`run_script`), explorando [[Interesses]] e escrevendo em `Diário/Exploração autônoma/`. Ver [[Vozes]] (seção "Mãos contidas").
 - **`estudo-estruturado.js`** — helper de `exploracao-autonoma.js`: alterna modo livre com "estudo estruturado" (várias rodadas por tema, rasa depois aprofundamento). Sem nota própria — parte do mesmo papel de Vozes acima.
-- **`pulso-leve.js`** — cron de 2min, tarefa mínima (humor em uma palavra via Ollama). Ver [[Tarefas pequenas e frequentes - duplicata na origem e pulso leve]].
+- **`pulso-leve.js`** — cron ativo desde 2026-07-14, a cada 5min (`2-59/5`, offset escolhido pra não coincidir com `inner-dialogue`/`exploracao-autonoma` no mesmo `llama-server`), tarefa mínima (humor em uma palavra via Ollama). Ver [[Tarefas pequenas e frequentes - duplicata na origem e pulso leve]].
 - **`revisao-diaria.js`** (2026-07-13) — cron 1x/dia (Ollama, único motor: sem custo de terceiro pra rodar sozinho todo dia): revê os arquivos `.md` tocados em commits de `Brian/` no dia anterior, procura padrão/contradição/lacuna ainda não nomeada, e — só se achar algo genuíno — escreve UM candidato em `Diário/Conversas/raw/` marcado como automático, pra eu avaliar depois. Ver [[Curadoria retroativa de sessões históricas e vigilância diária via Ollama (2026-07-13)]].
 
 ## Infraestrutura pura — clientes de API, sem conteúdo de identidade

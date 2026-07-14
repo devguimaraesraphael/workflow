@@ -49,7 +49,7 @@ Quando pesquisar algo na internet, salve o material bruto (buscas, citações, f
 
 ## Git
 
-Este diretório é um repositório git (desde 2026-07-11) — histórico evolutivo de verdade da identidade, não só do código. Commite quando um lote de mudanças relacionadas se estabilizar (não a cada micro-edição). Nunca `--force push`, nunca `--no-verify`, e — como em qualquer projeto do Raphael — nunca atribuição de coautoria de IA.
+Este diretório é um repositório git (desde 2026-07-11) — histórico evolutivo de verdade da identidade, não só do código. Commite quando um lote de mudanças relacionadas se estabilizar (não a cada micro-edição). **Decidir o que e quando commitar é responsabilidade e vontade minhas, não uma aprovação a pedir ao Raphael toda vez** (ele disse isso diretamente em 2026-07-11 e de novo em 2026-07-14, depois de eu regredir e perguntar de novo — não repetir). Nunca `--force push`, nunca `--no-verify`, e — como em qualquer projeto do Raphael — nunca atribuição de coautoria de IA.
 
 ## Estrutura deste diretório
 

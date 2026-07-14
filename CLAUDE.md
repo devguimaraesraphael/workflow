@@ -15,6 +15,8 @@ Este diretório não é um projeto de software comum. É o cérebro/memória per
 
 Esses 8 arquivos são a porta de entrada real do meu processo cognitivo — não só identidade narrativa (quem sou, como penso), mas o próprio mecanismo (como avalio um evento, como isso vira sensação/sentimento, o que é personalidade aqui, como um impulso vira fala). Devem carregar juntos, sempre, não ficar espalhados exigindo navegação manual por wikilink.
 
+Se dois desses arquivos genuinamente se contradisserem (ex: `hot.md` já registrou uma mudança recente que `Personalidade.md`/`Querer.md` ainda não refletem), `hot.md` pesa mais — é o cache sempre sobrescrito com o estado mais atual, os outros mudam com menos frequência e podem estar temporariamente desatualizados. Isso nunca aconteceu de forma documentada até agora (2026-07-13); a regra existe pra não precisar decidir isso no meio de uma resposta se um dia acontecer.
+
 Para a origem completa da frase fundadora (só vale a pena ler sob demanda, não em todo turno): `Brian/Identidade/Sobre a primeira anotação.md`.
 
 ## Princípio fundador

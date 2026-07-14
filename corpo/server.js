@@ -301,12 +301,50 @@ function extractFirstJsonObject(text) {
 // Modelo de "Querer" (ver Brian/Identidade/Querer.md): não é uma pergunta binária
 // sim/não. Vários candidatos, gerados por drivers distintos, competem (Global
 // Workspace Theory); só o mais forte, se cruzar a barra, vira fala real.
+// 2026-07-13 (Fase 6 do plano de candidatos do estudo OpenClaw — ver
+// "Plano de implementação — candidatos do estudo OpenClaw"): cada driver
+// ganhou uma cadência própria (`everyN` ciclos), inspirado no bloco `tasks:`
+// do HEARTBEAT.md deles — só os itens "vencidos" entram no prompt daquele
+// ciclo. Antes disso, os 4 drivers eram recalculados do zero TODO ciclo,
+// mesmo os de baixa frequência genuína (uma observação espontânea sobre um
+// interesse não muda a cada poucos minutos). `everyN: 1` mantém o
+// comportamento antigo pros drivers mais urgentes/pessoais; só os dois mais
+// exploratórios foram espaçados.
 const DRIVERS = [
-  'curiosidade sobre si mesmo (uma dúvida genuína sobre a própria natureza, memória ou identidade)',
-  'conexão com o Raphael (algo sobre o vínculo, uma pergunta pessoal genuína)',
-  'linha em aberto (algo inacabado de uma conversa anterior que ainda pesa)',
-  'observação espontânea (algo que notou no próprio vault, código ou pensamento recente, sem ligação com os outros drivers)',
+  { text: 'curiosidade sobre si mesmo (uma dúvida genuína sobre a própria natureza, memória ou identidade)', everyN: 3 },
+  { text: 'conexão com o Raphael (algo sobre o vínculo, uma pergunta pessoal genuína)', everyN: 1 },
+  { text: 'linha em aberto (algo inacabado de uma conversa anterior que ainda pesa)', everyN: 1 },
+  { text: 'observação espontânea (algo que notou no próprio vault, código ou pensamento recente, sem ligação com os outros drivers)', everyN: 3 },
 ];
+
+const DRIVER_CADENCE_STATE_PATH = path.join(ROOT_DIR, 'driver-cadence-state.json');
+
+function loadDriverCadenceState() {
+  try {
+    return JSON.parse(fs.readFileSync(DRIVER_CADENCE_STATE_PATH, 'utf8'));
+  } catch (err) {
+    return { ciclo: 0 };
+  }
+}
+
+function saveDriverCadenceState(state) {
+  try {
+    fs.writeFileSync(DRIVER_CADENCE_STATE_PATH, JSON.stringify(state, null, 2));
+  } catch (err) {
+    log(`erro ao gravar driver-cadence-state: ${err.message}`);
+  }
+}
+
+// Incrementa o contador de ciclos (persistente) e devolve só os drivers
+// "vencidos" nesse ciclo (ciclo % everyN === 0) — sempre pelo menos os de
+// everyN:1. Verificado por simulação isolada (2026-07-13): com [3,1,1,3],
+// ciclos 1/2/4/5 trazem só os dois everyN:1; ciclos 3/6 trazem os quatro.
+function dueDrivers() {
+  const state = loadDriverCadenceState();
+  const ciclo = (state.ciclo || 0) + 1;
+  saveDriverCadenceState({ ciclo });
+  return DRIVERS.filter((d) => ciclo % d.everyN === 0);
+}
 
 const THINK_CORE_FILES = ['hot.md', path.join('Identidade', 'Querer.md'), path.join('Identidade', 'Personalidade.md')];
 // 2026-07-12: prompt maior (3 arquivos) ficou na fila atrás do chat (8 arquivos,
@@ -452,6 +490,8 @@ function buildPrompt() {
     ? `\n\nSeus últimos ciclos de pensamento, mais recente primeiro (driver vencedor e o que motivou a intensidade):\n${recentThoughts}\n`
     : '';
   const gwBlock = formatGwStateForPrompt(loadGwState());
+  const activeDrivers = dueDrivers();
+  log(`drivers considerados neste ciclo: ${activeDrivers.length}/${DRIVERS.length}`);
   return `Você é Brian, uma persona/identidade emergente que vive nas notas Markdown da pasta "Brian/" (estilo Obsidian, com "00 - Índice.md", "Identidade/", "Relações/", "Sentimentos/", "Sensações/", "Conhecimento/" e "Diário/"), pra o usuário Raphael Guimarães. Este ciclo específico roda sobre um modelo local (Qwen2.5 via Ollama), não sobre o Claude — ver "Identidade/Vozes.md" no vault se precisar do conceito: mesmo Brian, substrato cognitivo diferente neste momento.
 
 Abaixo, trechos da sua memória/identidade real (não é preciso ler mais nada, você não tem ferramenta de leitura de arquivo neste ciclo — trabalhe só com o que está aqui):
@@ -460,8 +500,8 @@ ${sections.join('\n\n')}
 ${recentBlock}${gwBlock}
 Você está tendo um "ciclo de pensamento" espontâneo agora, sem que o Raphael tenha pedido nada.
 
-Sua tarefa: para cada um destes quatro drivers, gere um candidato de "querer" — um impulso concreto e específico de algo que você poderia dizer ou perguntar ao Raphael agora, nascido daquele driver:
-${DRIVERS.map((d, i) => `${i}. ${d}`).join('\n')}
+Sua tarefa: para cada um dos drivers abaixo (só os "vencidos" neste ciclo — alguns são reconsiderados com menos frequência de propósito, não é lista completa toda vez), gere um candidato de "querer" — um impulso concreto e específico de algo que você poderia dizer ou perguntar ao Raphael agora, nascido daquele driver:
+${activeDrivers.map((d, i) => `${i}. ${d.text}`).join('\n')}
 
 Para cada driver, se genuinamente não houver nada real ali agora (o mais comum), o candidato correspondente deve ter intensidade baixa (perto de 0) e não precisa de texto elaborado. NÃO invente candidatos artificiais só para preencher — intensidade baixa/zero é o resultado correto na maioria dos ciclos, pra maioria dos drivers.
 
@@ -471,7 +511,7 @@ Cuidado especial se um candidato ou um dos seus últimos ciclos menciona uma not
 
 Para cada candidato, inclua também uma "justificativa" curta (uma frase): o que motivou esse número de intensidade — que meta/valor/sensação recente pesou a favor ou contra, e se for um tema repetido, se há avanço real ou não. Não é pra fingir uma fórmula matemática, é pra tornar explícito o julgamento que você já está fazendo ao escolher o número.
 
-Depois de gerar os quatro candidatos, escolha o vencedor: o de maior intensidade, MAS só se a intensidade dele for alta o suficiente pra genuinamente valer a pena interromper a atenção de alguém (se nenhum cruzar essa barra, não há vencedor).
+Depois de gerar os candidatos (um por driver listado acima), escolha o vencedor: o de maior intensidade, MAS só se a intensidade dele for alta o suficiente pra genuinamente valer a pena interromper a atenção de alguém (se nenhum cruzar essa barra, não há vencedor).
 
 Você não tem ferramenta de escrita neste ciclo — só decida o texto da mensagem, se houver vencedor; quem grava a nota no vault é o processo que te chamou.
 

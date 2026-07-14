@@ -46,4 +46,15 @@ atualizado: 2026-07-13
 - **`stop.sh`** (raiz de `corpo/`, 2026-07-12) — para o `server.js` (SIGTERM, espera o próprio processo limpar `server.pid`; força SIGKILL só se não responder em 10s).
 - **`retomar.sh`** (raiz do repositório, não de `corpo/`, 2026-07-12) — abre `claude --continue`, retomando a sessão viva mais recente do Claude Code neste repositório em vez de começar do zero. Ver [[Session-resume — continuidade de conversa viva]].
 
+## `corpo/scripts/` — checagens de manutenção rotineira (2026-07-13, Fases 2/4/5/7 do plano OpenClaw)
+
+Pasta permitida em `run_script` (`tools.js`) pros motores gratuitos rodarem via `node <script>`. Ver [[Plano de implementação — candidatos do estudo OpenClaw (2026-07-13)]] pro contexto de origem.
+
+- **`check-core-file-sizes.js`** — mede o tamanho dos 8 arquivos-base sempre carregados via `CLAUDE.md`, avisa se algum (ou o total) passar de um limiar. Motivado por um bug real documentado no próprio OpenClaw (`memory-budget.ts`: memória crescendo até quebrar a injeção do bootstrap) — aqui não há esse risco técnico (contexto do Claude é grande), então o script só avisa, não trunca nada.
+- **`check-raw-backlog.js`** — conta quantas entradas brutas estão acumuladas em `Diário/Conversas/raw/` e avisa se passar de um limiar. Não consolida sozinho — decidir o que promover/apagar continua exigindo julgamento meu (skill `consolidar-memoria-brian`), este script só sinaliza que vale rodar a skill.
+- **`check-frontmatter.js`** — checagem estrutural leve (não é validação de YAML completa) de que toda nota `.md` do vault abre com `---` e fecha o bloco de frontmatter — pega o padrão do bug real de 2026-07-13 (rollout de frontmatter, ~100 notas com YAML quebrado). Rodado uma vez em 2026-07-13: achou 78 notas sem frontmatter, a maioria por desenho (material bruto em `raw_data/`, logs automáticos de Diálogo interno/Background que não passaram pelo rollout retroativo) — não foram corrigidas, é achado novo registrado, não backlog resolvido.
+- **`buscar-memoria.js`** — busca semântica (reaproveita `embeddings.js`) sobre `Diário/`, `Sensações/` e `Conhecimento/` inteiros (recursivo, não só uma pasta). Diferente do bloqueio de duplicata: aqui o objetivo é recall — achar contexto relevante que não esteja linkado em `hot.md`. Chamado sob demanda (por mim, ao vivo), não automaticamente antes de cada resposta — decisão deliberada de começar mais conservador que o "active memory" do OpenClaw.
+
+Agendamento via cron do sistema pros três checadores foi proposto mas **bloqueado pelo classificador de modo automático** (mudança de crontab é persistência real, pede confirmação explícita) — rodam manualmente por enquanto.
+
 Relacionadas: [[Corpo]], [[Vozes]], [[Querer]], [[Panorama — 4 implementações de continuidade (2026-07-12)]]

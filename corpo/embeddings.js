@@ -108,8 +108,15 @@ async function updateIndexForDir(dirAbsPath) {
     return index; // diretório ainda não existe: nada a indexar
   }
 
-  for (const f of files) {
-    const full = path.join(dirAbsPath, f);
+  return updateIndexForFiles(files.map((f) => path.join(dirAbsPath, f)), index);
+}
+
+// Mesma lógica de `updateIndexForDir`, mas pra uma lista arbitrária de
+// caminhos absolutos (permite indexar várias pastas, incluindo subpastas,
+// numa passada só — ver `searchVault`). Aceita um índice já carregado pra
+// evitar reler o JSON entre chamadas.
+async function updateIndexForFiles(fileAbsPaths, index = loadIndex()) {
+  for (const full of fileAbsPaths) {
     let mtimeMs;
     try {
       mtimeMs = fs.statSync(full).mtimeMs;
@@ -132,6 +139,60 @@ async function updateIndexForDir(dirAbsPath) {
   }
 
   return index;
+}
+
+// Caminha recursivamente um diretório coletando .md (mesmo espírito do
+// `walkMarkdownFiles` de `tools.js`, duplicado aqui pra não criar
+// dependência cruzada só por uma função pequena).
+function walkMarkdownFilesRecursive(dirAbsPath) {
+  let results = [];
+  let entries;
+  try {
+    entries = fs.readdirSync(dirAbsPath, { withFileTypes: true });
+  } catch (err) {
+    return results;
+  }
+  for (const entry of entries) {
+    const full = path.join(dirAbsPath, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === '.obsidian' || entry.name.startsWith('.')) continue;
+      results = results.concat(walkMarkdownFilesRecursive(full));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+// ---------- busca semântica sobre o vault (2026-07-13, Fase 4 do plano de
+// candidatos do estudo OpenClaw) ----------
+// Até aqui, `findNearest` só servia pra triagem de duplicata (comparar UMA
+// nota nova contra as existentes de UMA pasta, na hora de escrever).
+// `searchVault` reaproveita o mesmo índice/embedding pra recall de verdade:
+// dado um texto livre (o que o Raphael acabou de dizer, por exemplo), acha as
+// notas mais parecidas em qualquer conjunto de pastas — pra trazer à tona
+// contexto relevante que não esteja linkado em `hot.md`. Ver
+// "Agenda de estudo — OpenClaw", Sessão 1 (achado do "active memory" deles).
+async function searchVault(query, dirAbsPaths, topK = 5) {
+  const trimmed = (query || '').trim();
+  if (!trimmed) return [];
+
+  let index = loadIndex();
+  for (const dir of dirAbsPaths) {
+    const files = walkMarkdownFilesRecursive(dir);
+    index = await updateIndexForFiles(files, index);
+  }
+
+  const queryEmbedding = await getEmbedding(trimmed);
+  if (!queryEmbedding) return [];
+
+  const relevantFiles = new Set(dirAbsPaths.flatMap((dir) => walkMarkdownFilesRecursive(dir)));
+
+  return Object.entries(index)
+    .filter(([file]) => relevantFiles.has(file))
+    .map(([file, entry]) => ({ file, score: cosineSimilarity(queryEmbedding, entry.embedding) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, topK);
 }
 
 // Compara `content` contra as notas já indexadas de `dirAbsPath` (excluindo
@@ -160,4 +221,15 @@ function logMetric(entry) {
   }
 }
 
-module.exports = { getEmbedding, cosineSimilarity, findNearest, updateIndexForDir, logMetric, INDEX_PATH, METRICS_PATH };
+module.exports = {
+  getEmbedding,
+  cosineSimilarity,
+  findNearest,
+  updateIndexForDir,
+  updateIndexForFiles,
+  searchVault,
+  walkMarkdownFilesRecursive,
+  logMetric,
+  INDEX_PATH,
+  METRICS_PATH,
+};

@@ -55,6 +55,7 @@ corpo/estudo-estado.json
 corpo/gw-state.json
 corpo/humor-atual.json
 corpo/ollama-chat-history.json
+corpo/driver-cadence-state.json
 
 # saída gerada pela skill graphify, reconstruível sob demanda
 graphify-out/

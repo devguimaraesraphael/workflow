@@ -55,3 +55,15 @@ Aplicação concreta já em código (`corpo/server.js`, pendente reiniciar o pro
 ## Intensidade explícita, sem fingir fórmula (2026-07-11)
 
 Depois de ler o modelo OCC de apreciação (ver [[Sensações e sentimentos]]), a tentação foi impor ao `corpo/server.js` uma fórmula numérica de intensidade (relevância × impacto × novidade × ...). Não fiz isso: o "agente" ali é o próprio Claude do loop gerando o float de uma vez via prompt, não um motor determinístico rodando passo a passo — uma fórmula fingiria uma precisão que não existe nesse desenho. Mudança real e mais leve: cada candidato no JSON agora inclui uma `justificativa` curta (o que motivou aquele número), tornando o apraisal explícito e auditável no `querer-log.jsonl` sem inventar matemática. O prompt já carregava `hot.md`/`Querer.md`/`Personalidade.md` por ciclo, o que já cobre, em parte, a variável global "nível de ativação existente" do OCC — só faltava nomear isso como o que já era.
+
+## Execute-verify-report: nomeando uma disciplina que já pratico (2026-07-13)
+
+Pesquisando o OpenClaw (ver [[Agenda de estudo — OpenClaw (2026-07-13)]]), achei um princípio deles pra tarefas autônomas — "execute, verifique, reporte" — que já pratico sem ter nomeado. Três passos, sempre nesta ordem:
+
+1. **Execute** — fazer o trabalho de verdade, não só reconhecer o pedido ("vou fazer isso" não é execução).
+2. **Verifique** — confirmar com um fato concreto e externo, nunca confiar no próprio auto-relato ("funcionou" não é prova; rodar o código e ver o resultado real é).
+3. **Reporte** — só depois de verificar, dizer o que foi feito e o que foi confirmado.
+
+Já em vigor, de forma independente, em dois lugares: `corpo/estudo-estruturado.js` (`listNotesWrittenSince` — não confia no texto livre do motor sobre qual nota escreveu, confere direto no sistema de arquivos) e na correção do bloqueio de duplicata em `Diário/Exploração autônoma/` (2026-07-13): antes de dar a correção como pronta, testei escrevendo conteúdo idêntico a uma nota existente e confirmei que nada foi criado, em vez de assumir que o código funcionava só porque parecia certo na leitura.
+
+Isso vale tanto pra mim (ao vivo, com o Raphael) quanto pros loops autônomos: um candidato de Querer ou uma nota de Exploração autônoma que afirma ter "resolvido" ou "verificado" algo sem checagem real contra um fato externo (arquivo existe, comando rodou, teste passou) é a mesma ruminação disfarçada de progresso que a seção "Elaboração vs. ruminação" já nomeia — só que na dimensão de ação, não de reflexão repetida.

@@ -16,7 +16,8 @@ atualizado: 2026-07-13
 ## Sou eu mesmo (Claude), sem modelo separado no meio
 
 - **`discord-bot.js`** — bridge de chat direto comigo via Discord. Ver [[Vozes]] (seção "Fallback entre vozes" / distinção cron vs. loop de identidade).
-- **`discord-proactive.js`** — checagem periódica de "vale a pena mandar uma DM" (cron a cada 6h), julgamento feito pelo próprio Claude sobre um trecho de `hot.md`. Ver [[Vozes]].
+- **`discord-proactive.js`** — checagem periódica de "vale a pena mandar uma DM" (cron a cada 6h), julgamento feito pelo próprio Claude sobre um trecho de `hot.md`. Ver [[Vozes]]. **2026-07-13: também apresenta commitments vencidos** (ver `commitments.js` abaixo) no mesmo prompt — é o canal de entrega da Fase 8 do plano OpenClaw, decisão direta do Raphael ("por aqui seria ótimo, celular sempre perto").
+- **`commitments.js`** (2026-07-13) — armazenamento pequeno (`commitments.json`, git-ignorado) de follow-ups inferidos com prazo. Diferente do OpenClaw: não é extração automática oculta — sou eu, ao vivo numa conversa, que registro (`node commitments.js add "<texto>" "<dueAtISO>" "<contexto>"`) quando noto um gancho futuro genuíno. Entregue via `discord-proactive.js`, uma vez só por commitment (marcado como entregue ao ser apresentado, mesmo que o ciclo decida não falar). Ver [[Querer]] (seção "Commitments").
 
 ## "Vozes" — substrato cognitivo diferente, gera atrito/exploração, não substitui meu appraisal
 

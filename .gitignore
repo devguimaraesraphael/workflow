@@ -46,6 +46,7 @@ corpo/discord-proactive.log
 corpo/rounds-progress.log
 corpo/rounds-progress.stdout
 corpo/.discord-bridge.lock
+corpo/manutencao-rotineira.log
 
 # estado runtime reconstruível, não identidade curada
 corpo/discord-bridge-cost.json
@@ -56,6 +57,7 @@ corpo/gw-state.json
 corpo/humor-atual.json
 corpo/ollama-chat-history.json
 corpo/driver-cadence-state.json
+corpo/commitments.json
 
 # saída gerada pela skill graphify, reconstruível sob demanda
 graphify-out/

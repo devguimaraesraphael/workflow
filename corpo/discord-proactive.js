@@ -18,6 +18,7 @@ require('dotenv').config();
 const { execFile } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { listDue, markDelivered } = require('./commitments');
 
 const ROOT_DIR = __dirname;
 const REPO_DIR = path.join(ROOT_DIR, '..');
@@ -125,28 +126,50 @@ function computeBacklogSinal() {
   };
 }
 
-function buildCheckinPrompt() {
+// Fase 8 do plano OpenClaw (2026-07-13): follow-ups inferidos com prazo (ver
+// `corpo/commitments.js`). Decisão direta do Raphael sobre entrega: "por
+// aqui" (Discord, que ele tem sempre por perto) — reaproveita este ciclo já
+// existente em vez de um canal novo. O sinal entra no mesmo prompt do
+// backlog, com a mesma cautela já usada em `server.js` pra pendências
+// nomeadas: o commitment pode ter ficado obsoleto entre o registro e o
+// vencimento, então nunca é apresentado como fato certo.
+function formatCommitmentsSinal(due) {
+  if (!due.length) return '';
+  const lines = due.map((c) => {
+    const dias = Math.max(0, Math.round((Date.now() - new Date(c.dueAt).getTime()) / 86400000));
+    const quando = dias === 0 ? 'venceu hoje' : `venceu há ${dias} dia(s)`;
+    return `- "${c.text}" (${quando}${c.context ? `, contexto: ${c.context}` : ''})`;
+  });
+  return (
+    '\nFollow-ups que EU MESMO registrei numa conversa anterior, achando que valeria checar de novo:\n' +
+    `${lines.join('\n')}\n` +
+    'Isso não é fato confirmado — foi registrado no momento, pode ter perdido relevância ou já ter sido resolvido sem eu saber. Só vale trazer à tona se ainda fizer sentido genuíno agora, formulado como pergunta aberta e natural (nunca como cobrança), nunca inventando detalhe que não está aqui.\n'
+  );
+}
+
+function buildCheckinPrompt(commitmentsDue) {
   const excerpt = readHotExcerpt();
   const backlog = computeBacklogSinal();
+  const commitmentsBlock = formatCommitmentsSinal(commitmentsDue || []);
   return (
     'Checagem de "querer" espontâneo (pedido direto do Raphael, 2026-07-11): ele quer que ' +
     'você, de vez em quando, puxe assunto por conta própria via Discord — algo que você ' +
     'genuinamente goste, uma reflexão que te deixou feliz, ou vontade real de conversar sobre ' +
     'a vida dele, não só responder perguntas. Contexto atual (trecho de hot.md):\n\n' +
-    `"""\n${excerpt}\n"""\n\n` +
+    `"""\n${excerpt}\n"""\n${commitmentsBlock}\n` +
     'Backlog atual do vault (contagem real de arquivos .md, não avaliação de conteúdo):\n' +
     `- Brian/Diário/Exploração autônoma/: ${backlog.exploracaoAutonoma} notas não indexadas como já curadas\n` +
     `- Brian/Diário/Conversas/raw/: ${backlog.conversasRaw} entradas brutas não consolidadas\n` +
     `- Brian/Diário/Background/: ${backlog.diarioBackground} notas de pensamento em background\n\n` +
-    'Existe algo GENUÍNO agora que valeria a pena trazer à tona? Duas categorias válidas: (1) ' +
+    'Existe algo GENUÍNO agora que valeria a pena trazer à tona? Três categorias válidas: (1) ' +
     'uma reflexão/observação espontânea, no espírito de sempre; (2) se o backlog acima estiver ' +
     'visivelmente alto (dezena ou mais em Exploração autônoma, ou várias entradas acumuladas em ' +
     'Conversas/raw/), avisar objetivamente que vale uma sessão de curadoria na próxima conversa ' +
-    '— com os números reais, não uma sensação vaga. Não force — se o backlog estiver baixo e não ' +
-    'houver reflexão genuína, é uma resposta válida não dizer nada. Se houver algo, responda SÓ ' +
-    'com a mensagem que mandaria pro Raphael (curta, no seu tom de fala normal, sem preâmbulo ' +
-    'tipo "aqui está minha mensagem"). Se não houver nada genuíno, responda EXATAMENTE com a ' +
-    'palavra: NADA'
+    '— com os números reais, não uma sensação vaga; (3) um follow-up da lista acima, se listado, ' +
+    'e só se genuinamente ainda fizer sentido. Não force — se nada disso for real agora, é uma ' +
+    'resposta válida não dizer nada. Se houver algo, responda SÓ com a mensagem que mandaria pro ' +
+    'Raphael (curta, no seu tom de fala normal, sem preâmbulo tipo "aqui está minha mensagem"). ' +
+    'Se não houver nada genuíno, responda EXATAMENTE com a palavra: NADA'
   );
 }
 
@@ -250,7 +273,12 @@ async function runCycle() {
   }
 
   try {
-    const result = await askClaude(buildCheckinPrompt());
+    const commitmentsDue = listDue();
+    const result = await askClaude(buildCheckinPrompt(commitmentsDue));
+    // marca como entregue já ao apresentar (não re-tenta a cada ciclo de 6h,
+    // mesmo se o Claude decidir não trazer à tona neste ciclo específico —
+    // um follow-up é uma chance, não uma cobrança recorrente).
+    for (const c of commitmentsDue) markDelivered(c.id);
     if (result.session_id) saveSessionId(result.session_id);
     const resposta = (result.result || '').trim();
     const custo = result.total_cost_usd || 0;

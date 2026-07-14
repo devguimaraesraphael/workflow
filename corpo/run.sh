@@ -26,9 +26,10 @@ disown
 
 # server.js grava o próprio server.pid ao subir (ver writePidFile) — espera
 # isso acontecer em vez de assumir o PID do processo pai do nohup.
+PORT="${PORT:-4141}"
 for _ in $(seq 1 20); do
   if [[ -f "$PID_PATH" ]] && kill -0 "$(cat "$PID_PATH")" 2>/dev/null; then
-    echo "Brian de pé (PID $(cat "$PID_PATH")). Log: $LOG_PATH"
+    echo "Brian de pé (PID $(cat "$PID_PATH")) em http://localhost:$PORT — Log: $LOG_PATH"
     exit 0
   fi
   sleep 0.5

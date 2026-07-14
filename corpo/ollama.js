@@ -57,6 +57,15 @@ const ENDPOINT = 'http://127.0.0.1:11434/v1/chat/completions';
 // expõe cancelamento por request-id). Se a máquina parecer lenta sem motivo,
 // checar `ps aux | grep llama-server` antes de qualquer outro diagnóstico.
 const REQUEST_TIMEOUT_MS = 300000;
+// 2026-07-14: tool-use encadeia várias chamadas na mesma conversa, cada uma
+// reprocessando um contexto que só cresce (prompt base + resultados de
+// ferramenta acumulados) — visto ao vivo estourando o timeout de 5min já no
+// primeiro passo em vários ciclos de `exploracao-autonoma.js`. É hardware
+// local sem custo, então o mesmo princípio do comentário acima ("esperar
+// mais não custa nada") vale em dobro aqui: timeout mais folgado só neste
+// caminho, sem mexer no timeout do chat simples/interativo (esse sim
+// user-facing, não deve esperar 8min à toa).
+const TOOL_REQUEST_TIMEOUT_MS = 480000;
 const ENGINE_LABEL = 'LLM local (Ollama, Qwen2.5 7B)';
 const MAX_TOOL_STEPS = 5; // mesmo limite inegociável dos outros motores
 
@@ -64,9 +73,9 @@ function log(msg) {
   console.log(`[${new Date().toISOString()}] [ollama] ${msg}`);
 }
 
-async function callChatCompletions(messages, tools) {
+async function callChatCompletions(messages, tools, timeoutMs = REQUEST_TIMEOUT_MS) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     // Sem isso, o servidor local usa temp=1.0/top_p=1.0 (sem restrição
     // nenhuma de amostragem) — visto ao vivo em 2026-07-11 degenerando em
@@ -162,7 +171,7 @@ async function askOllamaWithTools(prompt) {
 
   try {
     while (steps < MAX_TOOL_STEPS) {
-      const data = await callChatCompletions(messages, OPENAI_TOOLS);
+      const data = await callChatCompletions(messages, OPENAI_TOOLS, TOOL_REQUEST_TIMEOUT_MS);
       tokens += data?.usage?.total_tokens || 0;
       const choice = data?.choices?.[0];
       const message = choice?.message;
@@ -182,7 +191,7 @@ async function askOllamaWithTools(prompt) {
         // pedindo explicitamente uma resposta em texto antes de desistir.
         log('resposta final sem conteúdo de texto, forçando uma resposta em texto explícita');
         messages.push({ role: 'user', content: 'Responda apenas em texto, sem chamar nenhuma ferramenta.' });
-        const retryData = await callChatCompletions(messages, null);
+        const retryData = await callChatCompletions(messages, null, TOOL_REQUEST_TIMEOUT_MS);
         tokens += retryData?.usage?.total_tokens || 0;
         const retryText = (retryData?.choices?.[0]?.message?.content || '').trim();
         if (!retryText) {
@@ -211,7 +220,7 @@ async function askOllamaWithTools(prompt) {
     }
 
     log(`limite de ${MAX_TOOL_STEPS} chamadas de ferramenta atingido, forçando resposta final sem tools`);
-    const finalData = await callChatCompletions(messages, null);
+    const finalData = await callChatCompletions(messages, null, TOOL_REQUEST_TIMEOUT_MS);
     tokens += finalData?.usage?.total_tokens || 0;
     const finalText = (finalData?.choices?.[0]?.message?.content || '').trim();
     return { text: finalText || '(limite de ferramentas atingido, sem resposta final)', steps, tokens };

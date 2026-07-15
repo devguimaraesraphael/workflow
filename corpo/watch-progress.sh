@@ -1,7 +1,8 @@
 #!/bin/bash
 # Emite um evento a cada rodada concluída (resumo) e imediatamente se aparecer
 # um padrão de erro NÃO esperado (fora: timeout do ollama, cota do gemini/cerebras esgotada).
-PROGRESS="/mnt/backup/github/brian/corpo/rounds-progress.log"
+cd "$(dirname "${BASH_SOURCE[0]}")"
+PROGRESS="$(pwd)/rounds-progress.log"
 LAST_COUNT=0
 while true; do
   if [ -f "$PROGRESS" ]; then

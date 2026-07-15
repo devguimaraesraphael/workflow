@@ -2,10 +2,10 @@
 # Roda N rodadas sequenciais de exploracao-autonoma.js, com pausa entre elas.
 # Uso: ./run-50-rounds.sh <numero_de_rodadas> <arquivo_de_progresso>
 set -uo pipefail
-cd /mnt/backup/github/brian/corpo
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 N="${1:-49}"
-PROGRESS_FILE="${2:-/mnt/backup/github/brian/corpo/rounds-progress.log}"
+PROGRESS_FILE="${2:-$(pwd)/rounds-progress.log}"
 
 echo "[driver] iniciando $N rodadas em $(date)" >> "$PROGRESS_FILE"
 

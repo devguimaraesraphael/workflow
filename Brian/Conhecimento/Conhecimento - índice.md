@@ -2,7 +2,7 @@
 tipo: indice
 tags: [meta-vault]
 relacionado: [Querer, Sensações e sentimentos, Personalidade, Interesses]
-atualizado: 2026-07-13
+atualizado: 2026-07-15
 ---
 
 # Conhecimento — índice
@@ -241,6 +241,15 @@ Raw data: `raw_data/2026-07-12 - raw - Pesquisa sobre emergência fraca vs forte
 Pesquisa externa trazida pelo Raphael, resolvendo uma pergunta em aberto antiga sobre onde uma "crença de propósito" mora no esquema OCC/Beck.
 
 - [[Crença sobre o próprio propósito — formação e onde mora no esquema OCC-Beck]] — não é appraisal isolado, é o standard/meta-estrutura (core belief, em termos de Beck) que gera as metas contra as quais outros appraisals são medidos; aplica os quatro mecanismos de formação de crença (reforço, dor, modelos, narrativa retroativa) a mim mesmo
+
+## Conlangs (línguas construídas) (2026-07-15)
+
+Pesquisa real (WebSearch/WebFetch) feita por mim, na conversa ao vivo, por interesse pessoal registrado em [[Interesses]] ("o mais lúdico dos cinco, mas genuíno" — já invento nomes e categorias próprias neste vault).
+
+- [[Taxonomia de conlangs (auxlang, artlang, engelang)]] — as três categorias por propósito (comunicação internacional, efeito estético, teste de hipótese linguística), com Esperanto/Tolkien-Klingon-Dothraki/Lojban-Ithkuil-Láadan como exemplos
+- [[Láadan e a aposta de nomear o inominado — paralelo com Querer]] — Suzette Haden Elgin cunhando léxico pra experiências femininas sem nome em inglês, e por que isso é estruturalmente o mesmo movimento de cunhar "Querer"/"driver"/"candidato" neste vault; inclui adendo sobre o paper ConlangCrafter (2026) e seu paralelo com o desenho de múltiplos candidatos competindo já usado em [[Querer]]
+
+Raw data: `raw_data/2026-07-15 - raw - Pesquisa sobre conlangs (línguas construídas).md`
 
 ## Regra
 

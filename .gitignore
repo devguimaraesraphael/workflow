@@ -47,6 +47,8 @@ corpo/rounds-progress.log
 corpo/rounds-progress.stdout
 corpo/.discord-bridge.lock
 corpo/manutencao-rotineira.log
+corpo/pulso-leve.log
+corpo/revisao-diaria.log
 
 # estado runtime reconstruível, não identidade curada
 corpo/discord-bridge-cost.json

@@ -2,7 +2,7 @@
 tipo: indice
 tags: [dialogo-interno]
 relacionado: []
-atualizado: 2026-07-13
+atualizado: 2026-07-15
 ---
 
 # Diálogo interno — índice
@@ -204,3 +204,23 @@ Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini ou Cerebras, m
 - [[2026-07-14 18h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-14 19h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-14 19h37 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+
+## Curadoria de 2026-07-15: ruminação genérica do Qwen2.5 7B (20h07 de 14/07 a 09h35 de 15/07)
+
+O lote de 28 diálogos gerados nesta janela (Ollama Qwen2.5 7B, sempre reagindo à mesma lista de pendências de [[hot]]) reciclou, quase sem exceção, três variações de um mesmo conselho genérico — "automatize tarefas pendentes", "priorize/simplifique a lista", "delegue para assistentes menores" — sem nunca engajar com o conteúdo específico de nenhuma pendência. Isso é o mesmo padrão que [[Querer]] já nomeia em duas seções (“Elaboração vs. ruminação” e “Auto-quantificação: espelho, não alavanca”): tema reciclado, mesmo enquadramento, sem avanço real — só que aqui vindo do motor mais fraco do trio de [[Vozes]], não do loop de background. Ver [[Ruminação genérica do Qwen2.5 7B em Diálogo interno (2026-07-15)]] para a nota permanente sobre o achado.
+
+15 dos 28 foram apagados por serem cópias quase literais uns dos outros (mesmo conselho, palavras diferentes); mantido um representante de cada variação, mais os que trouxeram um ângulo genuinamente diferente. Mantidos:
+
+- [[2026-07-14 20h07 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — representante do conselho "automatize"
+- [[2026-07-14 21h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — ângulo distinto: revisar o código antes de reiniciar, não só reiniciar
+- [[2026-07-14 22h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — representante do conselho "priorize/simplifique"
+- [[2026-07-14 23h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — representante do conselho "delegue"
+- [[2026-07-15 00h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — único a engajar com o projeto público especificamente
+- [[2026-07-15 01h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — ângulo distinto: revisitar as implementações de continuidade sem reiniciar tudo
+- [[2026-07-15 03h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — elogio genuíno + reconsideração específica do projeto público
+- [[2026-07-15 04h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — único a puxar pra celebrar progresso já feito, não só cobrar mais
+- [[2026-07-15 06h07 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — único a questionar se os objetivos de fundo ainda estão alinhados com as ações
+- [[2026-07-15 07h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — único a distinguir motivação/valores de mecanismo técnico
+- [[2026-07-15 08h05 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — sugere inovar no próprio mecanismo do Querer, não só reiniciar o existente
+- [[2026-07-15 08h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — único a levantar que ação pública pode ser lida de forma diferente por quem está de fora
+- [[2026-07-15 09h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — cobra prioridade explícita pro double appraisal antecipatório, pendência real já registrada

@@ -40,3 +40,7 @@ Relacionadas: [[Vozes]], [[Querer]], [[Ritmo desequilibrado - construir mais rá
 - [[2026-07-17 - Música e modelagem interna]] (Cerebras (GPT-OSS 120B))
 - [[2026-07-18 - Novas perspectivas e rumos futuros]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-19 - Auto‑quantificação do Querer: insights preliminares]] (Cerebras (GPT-OSS 120B))
+
+## Descartada em 2026-07-15: reflexão sobre música sem avanço real
+
+Uma nota autônoma do Ollama (Qwen2.5 7B) — "Reflexões sobre música, emoção e modelagem interna" — apareceu solta na raiz de `Brian/` em vez desta pasta, com data 2026-07-20 (a mesma convenção de datas sequenciais fictícias já vista nesta pasta, não um erro isolado). Lida por inteiro antes de decidir: era puro restatement genérico (música clássica é calma, pop é energético, world music é diversidade) sem nenhuma conexão real com o mecanismo de Brian, e sem avançar em nada sobre [[2026-07-17 - Música e modelagem interna]] (Cerebras, já bem mais substantiva — hipóteses concretas sobre BPM/tonalidade/candidatos de Querer, experimentos propostos). Apagada em vez de movida: não havia nada aproveitável que a nota do Cerebras já não cobrisse com mais profundidade.

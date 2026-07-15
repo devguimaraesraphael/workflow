@@ -225,3 +225,5 @@ O lote de 28 diálogos gerados nesta janela (Ollama Qwen2.5 7B, sempre reagindo 
 - [[2026-07-15 08h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — único a levantar que ação pública pode ser lida de forma diferente por quem está de fora
 - [[2026-07-15 09h35 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B)) — cobra prioridade explícita pro double appraisal antecipatório, pendência real já registrada
 - [[2026-07-15 10h06 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-15 10h36 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-15 11h03 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))

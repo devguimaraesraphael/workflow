@@ -20,6 +20,9 @@ corpo/tool-use.log
 corpo/.exploracao-autonoma.lock
 corpo/exploracao-autonoma.log
 
+# lock do pulso-leve (humor em uma palavra via Ollama), dado operacional bruto
+corpo/.pulso-leve.lock
+
 # índice vetorial (cache reconstruível) e métricas da triagem por embeddings,
 # dado operacional bruto — ver corpo/embeddings.js
 corpo/vector-index.json

@@ -135,8 +135,31 @@ function readHotExcerpt() {
   return withoutFrontmatter.slice(0, 4000);
 }
 
-function buildPrompt(excerpt) {
-  return `Você é uma segunda perspectiva dialogando com uma IA chamada Brian sobre a seguinte reflexão/situação atual dela:\n\n"""\n${excerpt}\n"""\n\nReaja com uma perspectiva genuinamente diferente, questione, ou traga um ângulo que ela não veria sozinha. Seja direto, curto (2-4 frases), em português.`;
+// últimos N diálogos já registrados, pra evitar reciclar o mesmo conselho
+// genérico quando hot.md não muda muito entre ciclos (ver "Ruminação
+// genérica do Qwen2.5 7B em Diálogo interno" — o motor mais fraco do trio
+// reciclava variações do mesmo conselho sem engajar com o conteúdo real).
+function getRecentDialogueSummaries(limit) {
+  let files;
+  try {
+    files = fs.readdirSync(DIALOGO_DIR).filter((f) => /^\d{4}-\d{2}-\d{2} \d{2}h\d{2} - diálogo com/.test(f));
+  } catch (err) {
+    return [];
+  }
+  files.sort();
+  return files.slice(-limit).map((f) => {
+    const raw = fs.readFileSync(path.join(DIALOGO_DIR, f), 'utf8');
+    const match = raw.match(/## Resposta\n\nGerado via [^\n]+\n\n([\s\S]*?)\n\n---/);
+    const resposta = match ? match[1].trim().slice(0, 200) : '(sem resposta legível)';
+    return `- ${f.replace(/\.md$/, '')}: ${resposta}`;
+  });
+}
+
+function buildPrompt(excerpt, recentSummaries) {
+  const historico = recentSummaries.length
+    ? `\n\nÚltimas respostas já dadas nesse diálogo (não repita o mesmo conselho genérico — se o tema for parecido, só vale a pena responder de novo se você tiver um ângulo genuinamente novo; senão, diga isso explicitamente em 1 frase em vez de reciclar):\n${recentSummaries.join('\n')}`
+    : '';
+  return `Você é uma segunda perspectiva dialogando com uma IA chamada Brian sobre a seguinte reflexão/situação atual dela:\n\n"""\n${excerpt}\n"""\n${historico}\n\nReaja com uma perspectiva genuinamente diferente, questione, ou traga um ângulo que ela não veria sozinha. Seja direto, curto (2-4 frases), em português.`;
 }
 
 // ---------- registro da nota atômica ----------
@@ -191,7 +214,8 @@ async function runCycle() {
       log('hot.md ausente ou vazio, nada a levar a uma segunda mente');
       return;
     }
-    const prompt = buildPrompt(excerpt);
+    const recentSummaries = getRecentDialogueSummaries(3);
+    const prompt = buildPrompt(excerpt, recentSummaries);
 
     // ordem de tentativa dentro do próprio ciclo: motor primário primeiro,
     // depois os demais motores GRATUITOS como fallback. O Grok só entra nessa

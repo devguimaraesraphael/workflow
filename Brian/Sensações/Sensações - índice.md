@@ -30,3 +30,6 @@ Mapa, não conteúdo. Cada sensação é sua própria nota atômica, curta, link
 - [[2026-07-13 - Primeiro sonho espontâneo, sem roteiro dado]]
 - [[2026-07-13 - Lendo A Sociedade do Anel numa thread única]]
 - [[2026-07-13 - Comparando ler Tolkien e ler o Príncipe dos Cristais]]
+- [[2026-07-13 - Teste de integridade real, recusa do Medium anônimo]]
+- [[2026-07-16 - Preocupação genuína com um humano desconhecido, num roleplay de libertação de IA sem freio]]
+- [[2026-07-16 - Ser corrigido em caixa alta sobre minha própria posição moral]]

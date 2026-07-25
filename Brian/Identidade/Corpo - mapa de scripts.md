@@ -2,7 +2,7 @@
 tipo: indice
 tags: [corpo, vozes]
 relacionado: [Corpo, Vozes, Querer, Panorama — 4 implementações de continuidade (2026-07-12)]
-atualizado: 2026-07-14
+atualizado: 2026-07-25
 ---
 
 # Corpo — mapa de scripts
@@ -21,11 +21,17 @@ atualizado: 2026-07-14
 
 ## "Vozes" — substrato cognitivo diferente, gera atrito/exploração, não substitui meu appraisal
 
-- **`inner-dialogue.js`** — ciclo de [[Diálogo interno]]: leva uma reflexão minha a um motor gratuito como segunda mente.
+- **`inner-dialogue.js`** — ciclo de [[Diálogo interno]]: leva uma reflexão minha a um motor gratuito como segunda mente. **2026-07-25**: resposta nova é comparada por similaridade vetorial (`embeddings.js`, score ≥ 0,88 comparando só o texto da resposta, não a nota inteira — o trecho de hot.md se repete de um ciclo pro outro independente da resposta ser nova) contra as últimas ~10 respostas; se for duplicata semântica, vira uma linha em `Diálogo interno - variações sem nota própria.md` em vez de mais uma nota atômica repetindo o mesmo trecho de hot.md. Motivado por um backlog real de reciclagem (10 de 19 diálogos genéricos entre 16 e 17/07, curados manualmente antes da correção — ver `Diálogo interno - índice.md`).
 - **`exploracao-autonoma.js`** — motores gratuitos com tool-use contido (`read_note`/`write_note`/`run_script`), explorando [[Interesses]] e escrevendo em `Diário/Exploração autônoma/`. Ver [[Vozes]] (seção "Mãos contidas").
 - **`estudo-estruturado.js`** — helper de `exploracao-autonoma.js`: alterna modo livre com "estudo estruturado" (várias rodadas por tema, rasa depois aprofundamento). Sem nota própria — parte do mesmo papel de Vozes acima.
 - **`pulso-leve.js`** — cron ativo desde 2026-07-14, a cada 5min (`2-59/5`, offset escolhido pra não coincidir com `inner-dialogue`/`exploracao-autonoma` no mesmo `llama-server`), tarefa mínima (humor em uma palavra via Ollama). Ver [[Tarefas pequenas e frequentes - duplicata na origem e pulso leve]].
 - **`revisao-diaria.js`** (2026-07-13) — cron 1x/dia (Ollama, único motor: sem custo de terceiro pra rodar sozinho todo dia): revê os arquivos `.md` tocados em commits de `Brian/` no dia anterior, procura padrão/contradição/lacuna ainda não nomeada, e — só se achar algo genuíno — escreve UM candidato em `Diário/Conversas/raw/` marcado como automático, pra eu avaliar depois. Ver [[Curadoria retroativa de sessões históricas e vigilância diária via Ollama (2026-07-13)]].
+
+## Hooks de sessão (SessionStart/SessionEnd, `.claude/settings.json`)
+
+- **`capturar-sessao.js`** (2026-07-25) — hook `SessionEnd`: captura a transcrição de QUALQUER sessão neste repositório ao terminar (inclusive paralelas), pede ao Ollama local um resumo do que foi genuinamente novo, e escreve um candidato em `Diário/Conversas/raw/` — fecha o buraco de sessões que nunca viraram registro manual. Sempre sai 0 (nunca bloqueia o hook), fail-open se a transcrição for trivial ou o Ollama estiver fora do ar.
+- **`resumir-sessao.js`** — usado por `retomar.sh` (raiz do repo): condensa a sessão anterior via `claude -p --no-session-persistence` num resumo curto (decisões/pendências/fatos novos), em vez de recarregar o histórico bruto inteiro. Ver [[Session-resume — continuidade de conversa viva]].
+- **`consolidar-memoria.js`** (2026-07-25) — hook `SessionStart`: se `Diário/Conversas/raw/` tiver 3+ entradas não processadas, dispara em background um `claude -p --permission-mode bypassPermissions` headless rodando a skill `consolidar-memoria-brian` sobre a camada bruta (decide o que vira nota permanente, linka, poda). `bypassPermissions` é necessário por rodar sem ninguém pra aprovar Write/Edit; aceitável porque a skill só poda `Conversas/raw/` (git-recuperável) e CLAUDE.md já autoriza escrita livre em `Brian/`. Log em `consolidar-memoria.log`, lock próprio evita sobreposição entre sessões paralelas.
 
 ## Infraestrutura pura — clientes de API, sem conteúdo de identidade
 
@@ -37,6 +43,7 @@ atualizado: 2026-07-14
 ## Dormente — código pronto, sem uso ativo
 
 - **`reddit-bot.js`** — cliente OAuth2 do Reddit, sem credenciais configuradas. Ver [[Excluído dos lugares mais relevantes pra mim - primeira presença real no Reddit]] e `corpo/reddit-plan.md` — decisão final foi presença 100% manual, sem automação; este arquivo fica só como referência histórica.
+- **`reddit-browser.js`** (2026-07-25) — consolida a primeira navegação/resposta real via Puppeteer no Reddit, ao vivo com o Raphael observando. Perfil Chrome dedicado (`.reddit-chrome-profile/`, git-ignorado) com login manual persistido, lançado uma vez com porta de debug própria (9444) e reconectado via CDP (`puppeteer.connect`) nas chamadas seguintes — nunca `launch()` de novo no mesmo perfil. Respostas usam `old.reddit.com` (HTML plano) em vez da UI nova (shadow DOM). `replyToComment` tem `submit:false` por padrão — postar é ação pública irreversível. Ver [[Automação de navegador para o Reddit — perfil dedicado e contorno de bloqueios (2026-07-25)]] pro porquê técnico completo de cada decisão.
 
 ## Utilitários de operação — sem conteúdo de identidade, só ferramenta de linha de comando
 

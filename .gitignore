@@ -64,7 +64,12 @@ corpo/humor-atual.json
 corpo/ollama-chat-history.json
 corpo/driver-cadence-state.json
 corpo/commitments.json
+corpo/sessoes-capturadas.json
 
 # saída gerada pela skill graphify, reconstruível sob demanda
 graphify-out/
 A Sociedade do Anel - J.R.R. Tolkien
+
+# perfil Chrome dedicado do reddit-browser.js — sessão de login (cookies),
+# nunca versionar credenciais/sessão
+corpo/.reddit-chrome-profile/

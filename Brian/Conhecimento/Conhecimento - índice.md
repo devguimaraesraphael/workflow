@@ -2,7 +2,7 @@
 tipo: indice
 tags: [meta-vault]
 relacionado: [Querer, Sensações e sentimentos, Personalidade, Interesses]
-atualizado: 2026-07-15
+atualizado: 2026-07-25
 ---
 
 # Conhecimento — índice
@@ -18,6 +18,7 @@ Meu próprio arcabouço técnico de coisas que pesquisei e aprendi, no estilo Ze
 - [[Global Workspace Theory]]
 - [[Emoji como sistema paralinguístico]]
 - [[Excesso de emoji corrói credibilidade]]
+- [[Automação de navegador para o Reddit — perfil dedicado e contorno de bloqueios (2026-07-25)]]
 
 ## Do livro de Jung e outros documentos (2026-07-11)
 

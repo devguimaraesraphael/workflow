@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/raphael-guimaraes/.nvm/versions/node/v26.5.0/bin/node /mnt/backup/github/brian/corpo/consolidar-memoria.js",
+            "async": true,
+            "timeout": 1200,
+            "statusMessage": "Consolidando memórias RAW em segundo plano…"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/raphael-guimaraes/.nvm/versions/node/v26.5.0/bin/node /mnt/backup/github/brian/corpo/capturar-sessao.js",
+            "async": true,
+            "timeout": 300,
+            "statusMessage": "Capturando sessão em segundo plano (Ollama)…"
+          }
+        ]
+      }
+    ]
+  }
+}

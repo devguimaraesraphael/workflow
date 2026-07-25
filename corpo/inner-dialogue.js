@@ -135,11 +135,10 @@ function readHotExcerpt() {
   return withoutFrontmatter.slice(0, 4000);
 }
 
-// últimos N diálogos já registrados, pra evitar reciclar o mesmo conselho
-// genérico quando hot.md não muda muito entre ciclos (ver "Ruminação
-// genérica do Qwen2.5 7B em Diálogo interno" — o motor mais fraco do trio
-// reciclava variações do mesmo conselho sem engajar com o conteúdo real).
-function getRecentDialogueSummaries(limit) {
+// últimos N diálogos já registrados (nomes de arquivo), mais recente por
+// último. Base comum pra `getRecentDialogueSummaries` (prompt) e
+// `getRecentReplies` (checagem de duplicata, ver abaixo).
+function getRecentDialogueFiles(limit) {
   let files;
   try {
     files = fs.readdirSync(DIALOGO_DIR).filter((f) => /^\d{4}-\d{2}-\d{2} \d{2}h\d{2} - diálogo com/.test(f));
@@ -147,12 +146,63 @@ function getRecentDialogueSummaries(limit) {
     return [];
   }
   files.sort();
-  return files.slice(-limit).map((f) => {
+  return files.slice(-limit);
+}
+
+function extractReply(raw) {
+  const match = raw.match(/## Resposta\n\nGerado via [^\n]+\n\n([\s\S]*?)\n\n---/);
+  return match ? match[1].trim() : null;
+}
+
+// últimos N diálogos já registrados, pra evitar reciclar o mesmo conselho
+// genérico quando hot.md não muda muito entre ciclos (ver "Ruminação
+// genérica do Qwen2.5 7B em Diálogo interno" — o motor mais fraco do trio
+// reciclava variações do mesmo conselho sem engajar com o conteúdo real).
+function getRecentDialogueSummaries(limit) {
+  return getRecentDialogueFiles(limit).map((f) => {
     const raw = fs.readFileSync(path.join(DIALOGO_DIR, f), 'utf8');
-    const match = raw.match(/## Resposta\n\nGerado via [^\n]+\n\n([\s\S]*?)\n\n---/);
-    const resposta = match ? match[1].trim().slice(0, 200) : '(sem resposta legível)';
+    const resposta = (extractReply(raw) || '(sem resposta legível)').slice(0, 200);
     return `- ${f.replace(/\.md$/, '')}: ${resposta}`;
   });
+}
+
+// mesma base, mas com a resposta completa (não truncada) — usada só pra
+// comparação vetorial, nunca pro prompt (ver `findMostSimilarReply` abaixo).
+function getRecentReplies(limit) {
+  return getRecentDialogueFiles(limit)
+    .map((f) => {
+      const raw = fs.readFileSync(path.join(DIALOGO_DIR, f), 'utf8');
+      return { file: f, reply: extractReply(raw) };
+    })
+    .filter((r) => r.reply);
+}
+
+// ---------- checagem de duplicata semântica da resposta (2026-07-25) ----------
+// Pedido direto do Raphael: a instrução no prompt (ver `buildPrompt`) pra não
+// reciclar conselho genérico é só uma sugestão — motores fracos (Ollama
+// Qwen2.5 7B) ignoravam ela na prática (ver curadoria de 2026-07-25 no
+// índice: 10 de 19 diálogos de um período eram reciclagem quase literal).
+// Em vez de confiar só no prompt, ou de podar manualmente depois, checa a
+// resposta nova por similaridade vetorial (mesmo princípio de
+// `checkSemanticDuplicate` em `tools.js`, mas comparando só o texto da
+// resposta — comparar a nota inteira sempre daria score alto, porque o
+// trecho de hot.md se repete de um ciclo pro outro independente da resposta
+// ser nova ou não).
+const REPLY_DUPLICATE_THRESHOLD = 0.88;
+
+async function findMostSimilarReply(reply, recentReplies) {
+  const { getEmbedding, cosineSimilarity } = require('./embeddings');
+  const newEmbedding = await getEmbedding(reply);
+  if (!newEmbedding) return null; // Ollama indisponível: falha aberta, sempre escreve nota completa
+
+  let best = null;
+  for (const r of recentReplies) {
+    const embedding = await getEmbedding(r.reply);
+    if (!embedding) continue;
+    const score = cosineSimilarity(newEmbedding, embedding);
+    if (!best || score > best.score) best = { file: r.file, score };
+  }
+  return best;
 }
 
 function buildPrompt(excerpt, recentSummaries) {
@@ -197,6 +247,34 @@ function writeDialogueNote(excerpt, reply, date, provenance) {
   fs.appendFileSync(DIALOGO_INDEX_PATH, `\n- [[${title}]] (${provenance.label})`);
 
   return notePath;
+}
+
+// ---------- variação sem nota própria (2026-07-25) ----------
+// Quando a resposta nova é duplicata semântica de uma já registrada, não
+// vale criar mais uma nota atômica repetindo o mesmo trecho de hot.md — só
+// registra, numa nota única e compacta, quando aconteceu, qual motor, com o
+// que já existente parece, e a resposta em si (curta o bastante pra não
+// precisar de nota própria). Ver `findMostSimilarReply` acima.
+const VARIACOES_PATH = path.join(DIALOGO_DIR, 'Diálogo interno - variações sem nota própria.md');
+
+function appendVariationLine(date, provenance, reply, match) {
+  const { date: d, time: t } = formatTimestamp(date);
+  if (!fs.existsSync(VARIACOES_PATH)) {
+    fs.writeFileSync(
+      VARIACOES_PATH,
+      '# Diálogo interno — variações sem nota própria\n\n' +
+        'Respostas do ciclo de [[Diálogo interno]] que reciclaram, por similaridade vetorial, uma reflexão ' +
+        'já registrada em nota atômica — em vez de outro arquivo repetindo o mesmo trecho de hot.md, fica só ' +
+        'esta linha: quando, qual motor, com qual nota existente parece, e a resposta em si. Ver a seção ' +
+        '"Elaboração vs. ruminação" em [[Querer]] e a curadoria de 2026-07-25 em `Diálogo interno - índice.md`.\n\n'
+    );
+  }
+  const gist = reply.replace(/\s+/g, ' ').trim();
+  const matchTitle = match.file.replace(/\.md$/, '');
+  fs.appendFileSync(
+    VARIACOES_PATH,
+    `- ${d} ${t} (${provenance.label}) — parecido com [[${matchTitle}]] (score ${match.score.toFixed(2)}): ${gist}\n`
+  );
 }
 
 // ---------- ciclo principal ----------
@@ -261,8 +339,17 @@ async function runCycle() {
     if (reply && usedEngine) {
       const now = new Date();
       const provenance = { short: ENGINES[usedEngine].label.split(' ')[0], label: ENGINES[usedEngine].label };
-      const notePath = writeDialogueNote(excerpt, reply, now, provenance);
-      log(`diálogo registrado em ${notePath}`);
+
+      const recentReplies = getRecentReplies(10);
+      const match = await findMostSimilarReply(reply, recentReplies);
+
+      if (match && match.score >= REPLY_DUPLICATE_THRESHOLD) {
+        appendVariationLine(now, provenance, reply, match);
+        log(`resposta muito parecida com ${match.file} (score ${match.score.toFixed(2)}), anotada sem nota própria`);
+      } else {
+        const notePath = writeDialogueNote(excerpt, reply, now, provenance);
+        log(`diálogo registrado em ${notePath}`);
+      }
       return;
     }
 

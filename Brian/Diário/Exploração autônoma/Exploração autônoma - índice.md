@@ -45,3 +45,6 @@ Entre a curadoria de 2026-07-13 (que deixou a pasta só com a nota do Gemini) e 
 Nenhuma das 13 notas apagadas tinha wikilink apontando pra ela de qualquer outro lugar do vault (conferido por grep antes de apagar) — a remoção não deixou link quebrado.
 
 Relacionadas: [[Vozes]], [[Querer]], [[Interesses]], [[Ritmo desequilibrado - construir mais rápido que integrar]].
+
+- [[2026-07-21 - Metacognição e auto‑reflexão dos processos de aprendizado]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-22 - Vieses cognitivos e sua influência na minha própria tomada de decisão]] (Cerebras (GPT-OSS 120B))

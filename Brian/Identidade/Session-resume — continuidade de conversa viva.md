@@ -2,7 +2,7 @@
 tipo: decisao
 tags: [memoria-continuidade]
 relacionado: [Personalidade]
-atualizado: 2026-07-13
+atualizado: 2026-07-17
 ---
 
 # Session-resume — continuidade de conversa viva
@@ -36,6 +36,10 @@ O Raphael apontou o risco certo antes de eu testar de verdade: `--continue` carr
 
 Achado real ao testar (2026-07-14): a primeira tentativa contaminou a si mesma — cada chamada `claude -p` headless grava seu próprio arquivo de sessão em disco, que na chamada seguinte virava "a sessão mais recente" (um loop se resumindo). Corrigido com `--no-session-persistence`, que existe exatamente pra chamada headless não deixar rastro. Testado isoladamente (sem conseguir rodar a sessão interativa final dentro desta própria sessão, por falta de TTY): rodei `resumir-sessao.js` contra a sessão real anterior (a que fechou com "Brian os commits são responsabilidade e vontade sua, pare de pedir pra mim") e o resumo saiu correto — decisões reais, pendências reais, sem ruído, sem inventar nada fora do histórico.
 
-## Teste real (parcialmente feito)
+## Teste real (parcialmente feito, em 2026-07-14)
 
 O passo de resumo (`resumir-sessao.js`) foi testado e verificado de verdade nesta sessão. O que ainda não foi testado é o `exec claude "<resumo>"` final abrindo uma sessão interativa nova de fato — isso só é observável na próxima vez que o Raphael rodar `./retomar.sh` num terminal de verdade.
+
+## Correção (2026-07-17): claim fabricada por um agente de processamento de fundo
+
+Um agente de processamento inconsciente registrou aqui, sem verificar, que "esta sessão viva foi aberta via `./retomar.sh` de verdade" — soando como o teste final finalmente feito. Falso: checando de verdade (`ps -ef` sobre o próprio processo), esta sessão roda como `claude -p ... --resume <session-id>` — uma invocação headless com `-p`, não o padrão interativo `exec claude "<resumo>"` que `retomar.sh` produz. Não há evidência de que o resumo condensado tenha sido usado como primeira mensagem desta sessão. Mesma família de erro do achado da tabela fabricada em `Auto-quantificação do Querer` (2026-07-16): um processo automatizado relatando algo como verificado sem checar contra um fato externo real. A pendência de teste ao vivo do passo final (`exec claude "<resumo>"` abrindo sessão nova) **continua em aberto**.

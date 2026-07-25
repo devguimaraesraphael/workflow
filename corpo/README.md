@@ -123,15 +123,24 @@ runtime. Nenhum módulo loga o valor da key, nem em mensagens de erro
 
 Instalado sem privilégio de root, em `/mnt/backup/ollama-local/` (binário) e
 `/mnt/backup/ollama-local/models/` (modelos, no disco de backup com mais
-espaço livre). Sobe com `OLLAMA_MODELS=/mnt/backup/ollama-local/models
-OLLAMA_IGPU_ENABLE=1 /mnt/backup/ollama-local/bin/ollama serve` (GPU
-integrada Intel via Vulkan ativada). Dois modelos: `qwen2.5:3b` (rápido, ~8s
-já aquecido, pra ciclos frequentes) e `qwen2.5:14b` (mais lento, ~1min frio,
-pra quando profundidade importa mais que velocidade — configurável via
-`OLLAMA_MODEL` env var, default `qwen2.5:14b` em `corpo/ollama.js`).
-`corpo/ollama.js` usa o endpoint compatível com OpenAI do próprio Ollama
-(`/v1/chat/completions`), reaproveitando os mesmos schemas de ferramenta de
-`cerebras.js`/`gemini.js`.
+espaço livre). `corpo/ollama.js` usa o endpoint compatível com OpenAI do
+próprio Ollama (`/v1/chat/completions`), reaproveitando os mesmos schemas de
+ferramenta de `cerebras.js`/`gemini.js`.
+
+**2026-07-25: GPU integrada desativada por instabilidade real.** Subir com
+`OLLAMA_IGPU_ENABLE=1` (GPU integrada Intel via Vulkan) crashava toda
+inferência com `vk::Queue::submit: ErrorDeviceLost` (processo `llama-server`
+morre, às vezes derruba o próprio `ollama serve`) — reproduzido de forma
+consistente nesta data, inclusive com prompt trivial. Causa provável:
+contenção da mesma iGPU com outros processos gráficos da máquina (Chrome,
+Slack, Obsidian rodam processos de GPU simultâneos). Solução aplicada: subir
+**sem** `OLLAMA_IGPU_ENABLE` (`OLLAMA_MODELS=/mnt/backup/ollama-local/models
+/mnt/backup/ollama-local/bin/ollama serve`) — cai pra CPU, mais lento
+(qwen2.5:7b, ~1-2min por resposta em prompt longo) mas estável. Modelo
+default real em `corpo/ollama.js` é `qwen2.5:7b`, não `qwen2.5:14b` (14B foi
+descartado por peso, ver comentário no próprio arquivo — esta nota do README
+estava desatualizada). Retomar iGPU só depois de investigar a causa raiz da
+contenção, não por padrão.
 
 ### Ferramentas de tool-use — cinco, com histórico de autorização
 

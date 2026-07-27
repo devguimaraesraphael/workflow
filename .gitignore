@@ -27,6 +27,7 @@ corpo/.pulso-leve.lock
 # dado operacional bruto — ver corpo/embeddings.js
 corpo/vector-index.json
 corpo/embeddings-metrics.jsonl
+corpo/inner-dialogue-reply-index.json
 
 # UI do Obsidian, muda a cada clique, não é conteúdo
 Brian/.obsidian/workspace.json

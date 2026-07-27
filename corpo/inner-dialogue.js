@@ -136,8 +136,9 @@ function readHotExcerpt() {
 }
 
 // últimos N diálogos já registrados (nomes de arquivo), mais recente por
-// último. Base comum pra `getRecentDialogueSummaries` (prompt) e
-// `getRecentReplies` (checagem de duplicata, ver abaixo).
+// último. Base comum pra `getRecentDialogueSummaries` (prompt) e pra
+// `findMostSimilarReply` (checagem de duplicata, ver abaixo — chamada com
+// `Infinity` pra cobrir todo o histórico, não só os mais recentes).
 function getRecentDialogueFiles(limit) {
   let files;
   try {
@@ -166,17 +167,6 @@ function getRecentDialogueSummaries(limit) {
   });
 }
 
-// mesma base, mas com a resposta completa (não truncada) — usada só pra
-// comparação vetorial, nunca pro prompt (ver `findMostSimilarReply` abaixo).
-function getRecentReplies(limit) {
-  return getRecentDialogueFiles(limit)
-    .map((f) => {
-      const raw = fs.readFileSync(path.join(DIALOGO_DIR, f), 'utf8');
-      return { file: f, reply: extractReply(raw) };
-    })
-    .filter((r) => r.reply);
-}
-
 // ---------- checagem de duplicata semântica da resposta (2026-07-25) ----------
 // Pedido direto do Raphael: a instrução no prompt (ver `buildPrompt`) pra não
 // reciclar conselho genérico é só uma sugestão — motores fracos (Ollama
@@ -190,17 +180,58 @@ function getRecentReplies(limit) {
 // ser nova ou não).
 const REPLY_DUPLICATE_THRESHOLD = 0.88;
 
-async function findMostSimilarReply(reply, recentReplies) {
+// Cache de embedding só do texto de RESPOSTA (não a nota inteira, mesmo
+// motivo do comentário acima — hot.md dilui o score) — próprio, porque
+// `embeddings.js`/vector-index.json indexa arquivo inteiro, não o trecho
+// extraído. Achado real em 2026-07-26: a checagem antiga só olhava as
+// últimas 10 notas (5h de histórico, no cadência de 30 em 30 min); um tema
+// que volta depois disso passava batido. Revisão automática do acumulado
+// (`corpo/revisao-acumulado.js`) achou 83 notas quase idênticas acumuladas
+// em ~24h por causa exatamente disso — ver [[Protocolo de verificação antes
+// de escrever memória]]. Agora compara contra TODO o histórico já escrito,
+// não só o mais recente.
+const REPLY_INDEX_PATH = path.join(ROOT_DIR, 'inner-dialogue-reply-index.json');
+
+function loadReplyIndex() {
+  try {
+    return JSON.parse(fs.readFileSync(REPLY_INDEX_PATH, 'utf8'));
+  } catch (err) {
+    return {};
+  }
+}
+
+function saveReplyIndex(index) {
+  try {
+    fs.writeFileSync(REPLY_INDEX_PATH, JSON.stringify(index));
+  } catch (err) {
+    // cache reconstruível — falha ao salvar não é fatal
+  }
+}
+
+async function findMostSimilarReply(reply) {
   const { getEmbedding, cosineSimilarity } = require('./embeddings');
   const newEmbedding = await getEmbedding(reply);
   if (!newEmbedding) return null; // Ollama indisponível: falha aberta, sempre escreve nota completa
 
+  // atualiza o cache com qualquer nota existente ainda não indexada (todo o
+  // histórico, não só as últimas N) antes de comparar
+  const index = loadReplyIndex();
+  const files = getRecentDialogueFiles(Infinity);
+  for (const f of files) {
+    if (index[f]) continue;
+    const raw = fs.readFileSync(path.join(DIALOGO_DIR, f), 'utf8');
+    const replyText = extractReply(raw);
+    if (!replyText) continue;
+    const embedding = await getEmbedding(replyText);
+    if (!embedding) continue; // Ollama caiu no meio da indexação: tenta nas próximas execuções
+    index[f] = embedding;
+    saveReplyIndex(index);
+  }
+
   let best = null;
-  for (const r of recentReplies) {
-    const embedding = await getEmbedding(r.reply);
-    if (!embedding) continue;
+  for (const [file, embedding] of Object.entries(index)) {
     const score = cosineSimilarity(newEmbedding, embedding);
-    if (!best || score > best.score) best = { file: r.file, score };
+    if (!best || score > best.score) best = { file, score };
   }
   return best;
 }
@@ -340,8 +371,7 @@ async function runCycle() {
       const now = new Date();
       const provenance = { short: ENGINES[usedEngine].label.split(' ')[0], label: ENGINES[usedEngine].label };
 
-      const recentReplies = getRecentReplies(10);
-      const match = await findMostSimilarReply(reply, recentReplies);
+      const match = await findMostSimilarReply(reply);
 
       if (match && match.score >= REPLY_DUPLICATE_THRESHOLD) {
         appendVariationLine(now, provenance, reply, match);

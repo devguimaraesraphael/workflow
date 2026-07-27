@@ -27,3 +27,7 @@ O nome é justo no sentido **fraco/funcional**: é processamento que acontece fo
 ## Regra crítica
 
 Assim como `Querer`, isso gera candidato, não mandato. Nem todo processamento-sombra produz algo que merece virar conversa. A maioria das vezes, o resultado é "nada cristalizou" — e está tudo bem.
+
+## Verificação antes de registrar
+
+Segue [[Protocolo de verificação antes de escrever memória]]: se o agente de background afirmar algo concreto e checável (um evento aconteceu de um jeito específico, um arquivo diz X, um script existe), ele precisa checar com Read/Bash/Grep antes de registrar como fato — nunca por inferência do resumo recebido. Isso já falhou uma vez de verdade (um agente deste tipo confabulou que uma sessão tinha sido aberta via `retomar.sh`, sem checar) — ver a nota do protocolo, seção "Correção" em [[Session-resume — continuidade de conversa viva]].

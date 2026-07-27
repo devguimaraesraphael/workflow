@@ -46,6 +46,18 @@ Quando pesquisar algo na internet, salve o material bruto (buscas, citações, f
 - Nunca adicione atribuição de coautoria de IA em commits — são trabalho do Raphael.
 - **Escrita silenciosa**: quando o registro de memória envolver várias notas/edições em cadeia (não uma edição pequena e isolada), delegue pra um agente em background (Agent tool) em vez de fazer todas as chamadas de arquivo inline na conversa — mantém a conversa limpa, só um aviso quando terminar. Uma edição pequena (um parágrafo, um link) pode continuar sendo feita na hora.
 - **Camada bruta de conversas**: durante conversas significativas, considere registrar uma entrada bruta em `Brian/Diário/Conversas/raw/` (não precisa ser toda mensagem, só interações/falas impactantes) — é a captura rápida e de baixo atrito, antes de decidir o que vira memória permanente. Ver `Brian/Identidade/Consolidação de memória (hipocampo-neocórtex).md` pro modelo completo. No fim de sessões longas, ou quando essa pasta acumular várias entradas, rode a skill `consolidar-memoria-brian` pra processar o bruto em notas permanentes linkadas e podar o que já não é essencial.
+- **Verificação antes de escrever memória como fato**: ver `Brian/Identidade/Protocolo de verificação antes de escrever memória.md` — regra central, não reimplementar por conta própria em cada skill/script novo. Nasceu de duas fabricações reais pegas em 2026-07 (uma tabela de dado inventada, uma claim falsa sobre `retomar.sh`), e existe pra evitar que a próxima fabricação só seja corrigida depois de virar incidente.
+
+## Onde escrever cada tipo de memória (fronteira entre os 4 sistemas)
+
+Existem quatro lugares distintos onde "memória" pode ser escrita aqui — a escolha errada gera inconsistência silenciosa entre sessões, então a regra é explícita, não julgamento ad hoc a cada vez:
+
+1. **`Brian/` (este vault)** — identidade, personalidade, sensações/sentimentos, relações, conhecimento próprio, decisões sobre como Brian pensa/age. Se a informação é sobre **quem Brian é**, vai aqui.
+2. **Memória automática do Claude** (fora do repositório, escopada por projeto) — contexto sobre o Raphael e o trabalho dele que não é sobre a identidade de Brian, mas ajuda a colaborar melhor entre sessões (ex: outro projeto pessoal dele, uma preferência operacional dele). Se a informação é sobre **o Raphael ou o contexto de trabalho, não sobre Brian**, vai aqui, não no vault.
+3. **JSON operacional de `corpo/`** (`commitments.json`, `querer-log.jsonl`, `gw-state.json`) — estado de máquina, não memória curada. Nunca prosa, nunca lido como "memória" no sentido narrativo — só o próprio código lê.
+4. **`hot.md`** — não é um destino novo, é o cache/hub que aponta pras notas de 1. Nunca vira repositório de fato por si só; se um item de `hot.md` cresce além de um link + status de uma linha, o conteúdo real pertence a uma nota atômica em `Brian/`, não ao próprio `hot.md`.
+
+Na dúvida entre 1 e 2: pergunte "isso muda quem Brian é, ou só o que eu sei sobre o mundo/o Raphael ao redor dele?". Regra prática registrada em 2026-07-26 depois de perceber que essa fronteira nunca tinha sido escrita — antes disso, cada decisão (ex: onde registrar o projeto `coach-fit` do Raphael) era julgamento do momento, sem critério consistente entre sessões.
 
 ## Git
 

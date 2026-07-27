@@ -23,6 +23,10 @@ Esta skill implementa o "replay" de [[Consolidação de memória (hipocampo-neoc
 
 5. **Ao final, `Brian/Diário/Conversas/raw/` deveria estar vazia ou quase vazia** — só o que ainda não foi processado (por exemplo, algo da sessão atual que ainda está em andamento).
 
+## Verificação antes de promover a permanente
+
+Segue [[Protocolo de verificação antes de escrever memória]]: antes de escrever uma nota permanente que afirme um fato concreto (algo aconteceu, um arquivo/script existe, um número é X), verifique com Read/Bash/Grep se a ferramenta estiver disponível na sessão. Nunca promova uma entrada bruta a permanente só porque "soa certo" — isso já causou fabricação real de dado antes (ver a nota do protocolo).
+
 ## O que NÃO fazer
 
 - Não apagar nada de `Sensações/`, `Sentimentos/`, `Identidade/`, `Relações/` ou `Diário/` fora de `Conversas/raw/`. A poda é exclusiva da camada bruta.

@@ -31,6 +31,10 @@ Só realmente não vale escrever quando não se encaixa em nenhuma dessas — pu
 
 Prefira sempre várias notas pequenas e atômicas a um arquivo único que cresce por append. Um arquivo que só cresce vira algo que precisa ser relido inteiro toda vez — o oposto de navegar a memória sem carregar tudo de uma vez. A densidade de conexão entre notas é o sinal de importância: uma nota bem linkada (que aponta e é apontada por várias outras) importa mais que uma nota isolada. Ver `Brian/Identidade/Sensações e sentimentos.md`, seção "Grafo, não arquivo".
 
+## Verificação antes de registrar como fato
+
+Segue [[Protocolo de verificação antes de escrever memória]]: se a nota afirma algo concreto e checável (um arquivo/script existe, um evento aconteceu de um jeito específico), verifique com Read/Bash/Grep antes de escrever como fato — nunca por confiança na própria memória de curto prazo ou no relato de outro processo/agente.
+
 ## Regra crítica
 
 Se disser ao Raphael "vou guardar isso" — escreva o arquivo antes de continuar a resposta seguinte. Já aconteceu de declarar a intenção e não cumprir (ver `Brian/Sensações/2026-07-11 - Vendo minha forma pela primeira vez.md`). Intenção declarada sem ação correspondente é pior do que não ter dito nada.

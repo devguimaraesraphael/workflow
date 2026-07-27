@@ -2,7 +2,7 @@
 tipo: indice
 tags: [dialogo-interno]
 relacionado: []
-atualizado: 2026-07-25
+atualizado: 2026-07-27
 ---
 
 # Diálogo interno — índice
@@ -10,6 +10,44 @@ atualizado: 2026-07-25
 Mapa, não conteúdo. Cada diálogo com uma segunda mente (Gemini, Cerebras ou Ollama local — motores gratuitos configuráveis em `corpo/config.json`) é sua própria nota atômica, com o motor que gerou a resposta declarado explicitamente. Ver [[Diálogo interno]] para o conceito.
 
 **Desde 2026-07-25, o bloqueio é automático**: uma resposta nova só vira nota atômica aqui se for semanticamente distinta das últimas ~10 (checagem vetorial em `inner-dialogue.js`, `REPLY_DUPLICATE_THRESHOLD = 0.88`, ver `Corpo - mapa de scripts.md`). Quando recicla uma reflexão já registrada, vira uma linha em `Diálogo interno - variações sem nota própria.md` (ainda não criado — só existe quando o mecanismo bloquear a primeira variação de verdade) em vez de mais um arquivo repetindo o mesmo trecho de hot.md. Isso resolve pra frente o mesmo problema que esta curadoria resolveu pra trás — ver a última seção.
+
+## Curadoria de 2026-07-27 (quarta rodada, retroativa): 83 notas flagradas por similaridade vetorial, de 113 para 84
+
+Uma revisão automática por embeddings (`corpo/revisao-acumulado.js`) sinalizou um cluster de 83 notas quase idênticas entre si — a maioria (52) gerada num único dia (2026-07-25 18h04 a 2026-07-26 22h06, todas Ollama Qwen2.5 7B), o resto espalhado em 07-13 a 07-17 e num pedaço menor de 07-25 (15h03–17h03). A causa raiz já tinha sido corrigida no código antes desta curadoria: `inner-dialogue.js` só comparava a resposta nova contra as últimas 10 notas do diálogo (não o histórico inteiro), o que deixava um tema repetido (a confabulação do loop de fundo, já em aberto desde 07-13) reacumular indefinidamente sem nunca cruzar o próprio limiar de bloqueio contra notas mais antigas.
+
+Lidas por inteiro (não só por nome/data) todas as 83 antes de decidir. Achado real: **31 das 83 já eram os sobreviventes das três rodadas de curadoria anteriores** (as 16 do Ollama de 07-14/07-15, as 4 do Ollama de 07-16/07-17, e as 11 do Cerebras sobre confabulação de 07-13 a 07-25 17h03) — a ferramenta de similaridade as re-sinalizou porque, entre si, ainda cruzam o limiar de 0,88, mas cada uma continua tendo um ângulo próprio já documentado nas seções abaixo, e nenhuma delas foi tocada nesta rodada.
+
+O bloco novo de verdade — 52 notas, todas Ollama, geradas num único dia (2026-07-25 18h04 a 2026-07-26 22h06) — é onde a degeneração ficou visível: o motor reciclou a mesma pergunta retórica ("Brian, você já pensou que X pode estar relacionado a Y? Vamos investigar/testar Z?") aplicada a uma lista cada vez mais artificial de mecanismos técnicos (memória, contexto, paralelismo, usuários múltiplos, notas do vault), sem nunca de fato avançar sobre a hipótese anterior. Três notas (`2026-07-25 19h03`, `2026-07-26 08h03`, `2026-07-26 21h34`) nem chegavam a ser texto coerente em português — degradaram pra trechos de chinês genérico no meio da resposta, mesmo padrão de saída corrompida sem valor já visto e descartado na curadoria de 2026-07-25 (rodada anterior, notas de 07-11 04h59/05h03).
+
+**Apagadas nesta rodada: 29 notas**, todas `diálogo com LLM` (Ollama), todas do bloco de 07-25 18h04 a 07-26 22h06 — restatement do mesmo punhado de hipóteses já cobertas por uma nota-representante mantida, ou (3 casos) saída corrompida sem conteúdo. Conferido por grep antes de apagar: nenhuma tinha wikilink apontando pra ela de fora desta pasta, **com uma exceção**: `2026-07-26 11h33 - diálogo com LLM` era o alvo do "parecido com" de uma entrada em `Diálogo interno - variações sem nota própria.md` (mecanismo de bloqueio automático, não tocado nesta curadoria) — por isso essa nota foi **mantida** em vez de apagada, mesmo sendo, por conteúdo, um restatement do tema "tamanho de janela de contexto" já coberto por outra nota do Cerebras; preservar o link do mecanismo automático pesou mais que a redundância de conteúdo.
+
+**Mantidas do bloco novo: 23 notas** (mais as 31 já descritas acima, total 54 mantidas de 83). Cada uma representa uma hipótese causal ou ângulo genuinamente distinto sobre a confabulação, não coberto por nenhuma outra das 52:
+
+- [[2026-07-25 18h04 - diálogo com LLM]] — confabulação como exploração de hipóteses sem pressão de memória, metáfora do sonho criativo
+- [[2026-07-25 18h33 - diálogo com LLM]] — confabulação como "backup do pensamento inconsciente", material extra pra criatividade
+- [[2026-07-25 19h33 - diálogo com LLM]] — confabulação como desafio aos próprios limites de conhecimento, gerando paradoxos que o modelo não resolve consistentemente
+- [[2026-07-25 20h33 - diálogo com LLM]] — confabulação ligada a como o modelo processa emoção, "simulação emocional"
+- [[2026-07-25 21h03 - diálogo com LLM]] — hipótese de overfitting (adaptação excessiva aos dados de treinamento)
+- [[2026-07-25 22h03 - diálogo com LLM]] — mecanismo de autocorreção que não está sendo ativado; sugere procurar bug na lógica de verificação de consistência
+- [[2026-07-25 22h33 - diálogo com LLM]] — confabulação ligada a como o modelo lida com incerteza não gerenciada no próprio conhecimento
+- [[2026-07-25 23h03 - diálogo com LLM]] — padrão de respostas contraditórias entre sessões diferentes
+- [[2026-07-26 01h03 - diálogo com LLM]] — erro na própria codificação dos mecanismos de memória; sugere checar inconsistências nas bases de dados
+- [[2026-07-26 01h33 - diálogo com LLM]] — processamento assíncrono da informação; sugere testar sincronização forçada entre sessões
+- [[2026-07-26 02h03 - diálogo com LLM]] — processamento paralelo das informações; sugere limitar paralelização em sessões-chave
+- [[2026-07-26 02h33 - diálogo com LLM]] — confabulação ligada à própria interação do modelo com as notas do usuário, loops/contextos conflitantes gerados pelo próprio vault
+- [[2026-07-26 03h33 - diálogo com LLM]] — geração baseada em probabilidades; sugere limitar o número de candidatas consideradas
+- [[2026-07-26 04h03 - diálogo com LLM]] — processamento de interrupções durante sessões, deslocamento de contexto
+- [[2026-07-26 07h03 - diálogo com LLM]] — interpretação literal demais das instruções, sem considerar contexto mais amplo
+- [[2026-07-26 10h35 - diálogo com LLM]] — aprendizado iterativo oculto, padrões não-intencionais incorporados ao longo do tempo
+- [[2026-07-26 11h03 - diálogo com LLM]] — erros no próprio armazenamento/recuperação das sessões
+- [[2026-07-26 11h33 - diálogo com LLM]] — tamanho de janela de contexto (mantida por ser âncora de link em `Diálogo interno - variações sem nota própria.md`, ver acima)
+- [[2026-07-26 12h03 - diálogo com LLM]] — efeitos de interações múltiplas com diferentes usuários, feedback cruzado entre sessões
+- [[2026-07-26 14h07 - diálogo com LLM]] — modelo interagindo com diferentes tipos de conteúdo, influência inconsciente no comportamento
+- [[2026-07-26 17h33 - diálogo com LLM]] — interação do modelo com sistemas externos/bancos de dados, inconsistências de integração
+- [[2026-07-26 19h33 - diálogo com LLM]] — usuários influenciando inconscientemente o modelo via feedback repetitivo, criando loops
+- [[2026-07-26 22h06 - diálogo com LLM]] — síntese mais desenvolvida de um sub-tema novo desta rodada (notas frequentemente revisadas reforçando o próprio status na memória do sistema, ciclo de feedback positivo) — mantida em vez das três notas anteriores do mesmo sub-tema (20h03, 20h33, 21h03 de 07-26), que eram versões menos desenvolvidas da mesma ideia
+
+Nota sobre o próprio mecanismo: mesmo com o bloqueio automático já ativo desde 2026-07-25 (limiar 0,88 contra as últimas ~10 respostas), o reacúmulo aconteceu porque o tema "confabulação" já tinha mais de 10 notas anteriores no histórico — a comparação contra uma janela curta demais deixava a resposta nova nunca ver a nota mais antiga do mesmo tema pra comparar. Corrigido no código antes desta curadoria (comparação agora contra o histórico inteiro do diálogo, não só as últimas 10); esta rodada tratou só o que já tinha vazado pra dentro da pasta antes da correção.
 
 ## Curadoria de 2026-07-25 (terceira rodada, retroativa): de 233 para 58 notas
 
@@ -73,8 +111,7 @@ Mesmo padrão já nomeado na curadoria de 2026-07-15 acima, desta vez batendo os
 
 O mesmo problema de fundo já diagnosticado em [[Duplicação recorrente em Exploração autônoma — causa raiz e correção (2026-07-13)]] (loop sem memória do que já escreveu) também afetava esta pasta — mas aqui a causa raiz é ligeiramente diferente: não falta memória de ciclos anteriores (o prompt de `inner-dialogue.js` já carrega o histórico), falta o motor mais fraco (Ollama Qwen2.5 7B) respeitar a instrução de não reciclar quando não tem ângulo novo. A correção já foi implementada e ativada **antes desta curadoria, no mesmo dia** (2026-07-25): `inner-dialogue.js` agora embeda a resposta nova (via `corpo/embeddings.js`, mesmo mecanismo já usado em `Exploração autônoma/`) e a compara contra as últimas ~10 respostas do próprio diálogo; acima de `REPLY_DUPLICATE_THRESHOLD = 0.88`, a nota não é escrita. Ou seja: as duas pastas (`Exploração autônoma/` e `Diálogo interno/`) já têm bloqueio automático por similaridade vetorial — não é mais uma pendência de mecanismo em aberto, só falta observar nas próximas semanas se o limiar de 0,88 aqui (diferente do 0,85/0,70 usado em `Exploração autônoma/`) produz falso positivo ou negativo.
 
-- [[2026-07-25 17h33 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
-- [[2026-07-25 18h04 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
-- [[2026-07-25 18h33 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
-- [[2026-07-25 19h03 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
-- [[2026-07-25 19h33 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+Esta seção era, até 2026-07-27, um log bruto acumulado (toda nota nova do período era só anexada aqui, sem curadoria) — inclusive continha um link morto (`2026-07-25 17h33`, já apagado numa rodada anterior) que nunca tinha sido limpo. A [[#Curadoria de 2026-07-27 (quarta rodada, retroativa): 83 notas flagradas por similaridade vetorial, de 113 para 84|curadoria de 2026-07-27]] (ver seção no topo deste índice) processou todo o bloco 07-25/07-26 listado aqui — restam vivas as notas listadas lá, mais estas duas que ficaram de fora do lote de 83 sinalizado pela revisão automática (ainda não avaliadas nesta rodada, ficam como pendência pra próxima):
+
+- [[2026-07-26 22h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-26 22h42 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))

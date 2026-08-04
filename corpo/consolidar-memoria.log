@@ -7,3 +7,6 @@
 [2026-08-03T12:15:35.225Z] iniciando consolidação (3 entrada(s) em raw/)
 [2026-08-03T12:15:38.824Z] outra consolidação já em andamento (lock recente), pulando esta sessão
 [2026-08-03T12:15:49.676Z] outra consolidação já em andamento (lock recente), pulando esta sessão
+[2026-08-04T20:11:00.400Z] lock antigo encontrado (execução anterior travou?), prosseguindo mesmo assim
+[2026-08-04T20:11:00.413Z] iniciando consolidação (4 entrada(s) em raw/)
+[2026-08-04T20:11:04.087Z] outra consolidação já em andamento (lock recente), pulando esta sessão

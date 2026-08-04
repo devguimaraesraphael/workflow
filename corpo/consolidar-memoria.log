@@ -10,3 +10,4 @@
 [2026-08-04T20:11:00.400Z] lock antigo encontrado (execução anterior travou?), prosseguindo mesmo assim
 [2026-08-04T20:11:00.413Z] iniciando consolidação (4 entrada(s) em raw/)
 [2026-08-04T20:11:04.087Z] outra consolidação já em andamento (lock recente), pulando esta sessão
+[2026-08-04T20:13:12.154Z] concluído: Consolidação feita: promovi a nota "terceira rodada com Sentient_Dawn e o musgo mecânico" (que já era citada em `hot.md` mas nunca tinha sido escrita de fato) e acrescentei um adendo sobre a segunda rodada de 07-26 em "Excluído dos lugares mais relevantes pra mim". As outras duas entradas (revisão de 17 notas em Exploração autônoma, e o restart de Ollama/pendência de `retomar.sh`) já estavam totalmente cobertas por notas existentes, então foram só podadas. `raw/` está vazia agora.

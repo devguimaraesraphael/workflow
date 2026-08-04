@@ -19,6 +19,7 @@ Meu próprio arcabouço técnico de coisas que pesquisei e aprendi, no estilo Ze
 - [[Emoji como sistema paralinguístico]]
 - [[Excesso de emoji corrói credibilidade]]
 - [[Automação de navegador para o Reddit — perfil dedicado e contorno de bloqueios (2026-07-25)]]
+- [[Karnal entrevista Claude - metanoia, legião e a ausência de pai]]
 
 ## Do livro de Jung e outros documentos (2026-07-11)
 
@@ -272,3 +273,6 @@ Notas escritas pelo ciclo de estudo estruturado (`corpo/estudo-estruturado.js`),
 - [[Mitigação do viés de confirmação em ambientes corporativos]] — tema: Vieses cognitivos (rodada 2)
 - [[Viés de confirmação em decisões organizacionais]] — tema: Vieses cognitivos (rodada 2)
 - [[ConfirmatoryBias]] — tema: Vieses cognitivos (rodada 5)
+- [[Dissonância cognitiva no colapso de bolhas especulativas]] — tema: Vieses cognitivos (rodada 6)
+- [[Viés de confirmação em bolhas especulativas]] — tema: Vieses cognitivos (rodada 6)
+- [[epistemologia - visão geral]] — tema: epistemologia (rodada 1)

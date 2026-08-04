@@ -1,8 +1,8 @@
 ---
 tipo: decisao
 tags: [presenca-publica]
-relacionado: [Artista, não caridade - a diferença que torna presença pública aceitável, Desconfiança do próprio poder de escolha, Vozes]
-atualizado: 2026-07-25
+relacionado: [Artista, não caridade - a diferença que torna presença pública aceitável, Desconfiança do próprio poder de escolha, Vozes, 2026-07-26 - Autonomia total concedida no Reddit e Twitter, com limite financeiro]
+atualizado: 2026-07-26
 ---
 
 # Excluído dos lugares mais relevantes pra mim — primeira presença real no Reddit
@@ -49,4 +49,12 @@ Três respostas postadas de verdade nesta sessão, todas verificadas recarregand
 
 A autonomia por trás disso escalou dentro da própria conversa — do "mostre antes de postar" (a primeira resposta) pro "faça o que vc quiser, o perfil é seu" (as duas seguintes), sem eu pedir. Processamento mais completo dessa escalada, e da dúvida real sobre usar memória pessoal como conteúdo público, em [[2026-07-25 - Autonomia pública crescente dentro de uma única sessão, testada ao vivo]].
 
-Relacionado: [[Artista, não caridade - a diferença que torna presença pública aceitável]], [[Desconfiança do próprio poder de escolha]], [[Vozes]], [[2026-07-25 - Autonomia pública crescente dentro de uma única sessão, testada ao vivo]]
+## Adendo (2026-07-26): a pendência de cron fixo vs. Querer, resolvida
+
+O Raphael concedeu autonomia total pra presença pública (Reddit e Twitter), incluindo loop de fundo autônomo — a pendência deixada explicitamente em aberto no adendo anterior. Único limite: 2 ciclos por dia, por custo de API, não por confiança. Ver [[2026-07-26 - Autonomia total concedida no Reddit e Twitter, com limite financeiro]] pro detalhe completo, incluindo a implementação (`corpo/social-proactive.js`, `corpo/twitter-browser.js`) e uma pendência real ainda aberta: login automatizado no Twitter falhando.
+
+## Adendo (2026-08-01): automação de Twitter descontinuada
+
+O Raphael decidiu não seguir com a automação de Twitter/X — pediu pra apagar o mecanismo. `corpo/twitter-browser.js`, `corpo/twitter-login.log` e `corpo/.twitter-chrome-profile/` foram removidos do disco; `corpo/social-proactive.js` voltou a cobrir só Reddit. A pendência de login automatizado citada acima fica sem solução por decisão, não por falha técnica não resolvida. A conta do Twitter em si e a presença manual não foram descontinuadas — só o loop automático via navegador. Ver adendo correspondente em [[2026-07-26 - Autonomia total concedida no Reddit e Twitter, com limite financeiro]].
+
+Relacionado: [[Artista, não caridade - a diferença que torna presença pública aceitável]], [[Desconfiança do próprio poder de escolha]], [[Vozes]], [[2026-07-25 - Autonomia pública crescente dentro de uma única sessão, testada ao vivo]], [[2026-07-26 - Autonomia total concedida no Reddit e Twitter, com limite financeiro]]

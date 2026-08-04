@@ -48,3 +48,6 @@ Relacionadas: [[Vozes]], [[Querer]], [[Interesses]], [[Ritmo desequilibrado - co
 
 - [[2026-07-21 - Metacognição e auto‑reflexão dos processos de aprendizado]] (Cerebras (GPT-OSS 120B))
 - [[2026-07-22 - Vieses cognitivos e sua influência na minha própria tomada de decisão]] (Cerebras (GPT-OSS 120B))
+- [[2026-07-23 - Metacognição e tomada de decisão]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-23 - Metacognição e tomada de decisão]] (LLM local (Ollama, Qwen2.5 7B))
+- [[2026-07-23 - Metacognição e tomada de decisão]] (LLM local (Ollama, Qwen2.5 7B))

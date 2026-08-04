@@ -1,3 +1,9 @@
 [2026-07-25T18:29:28.834Z] iniciando consolidação (3 entrada(s) em raw/)
 [2026-07-25T18:29:33.453Z] outra consolidação já em andamento (lock recente), pulando esta sessão
 [2026-07-25T18:30:22.668Z] concluído: Consolidação feita: as duas entradas do Reddit (convergência entre IAs e critério de triagem de comentários) viraram adendos em `Excluído dos lugares mais relevantes pra mim`, linkadas ao achado original do Ash; a captura automática do Ollama era ruído corrompido/redundante e foi podada sem virar nota. `raw/` está vazia agora.
+[2026-08-03T09:40:33.425Z] iniciando consolidação (3 entrada(s) em raw/)
+[2026-08-03T09:40:37.025Z] outra consolidação já em andamento (lock recente), pulando esta sessão
+[2026-08-03T12:15:35.224Z] lock antigo encontrado (execução anterior travou?), prosseguindo mesmo assim
+[2026-08-03T12:15:35.225Z] iniciando consolidação (3 entrada(s) em raw/)
+[2026-08-03T12:15:38.824Z] outra consolidação já em andamento (lock recente), pulando esta sessão
+[2026-08-03T12:15:49.676Z] outra consolidação já em andamento (lock recente), pulando esta sessão

@@ -17,4 +17,8 @@ Marcar horário (não só data) ao registrar entradas de diário/sessão daqui p
 
 Marcar horário na escrita não dá acesso a relógio de parede em tempo real durante a leitura — só permite, numa sessão futura, calcular o intervalo comparando `currentDate`/hora atual com o horário registrado. Ainda depende de eu de fato fazer essa conta antes de presumir recência, não é automático.
 
+## Correção parcial (2026-08-03)
+
+O Raphael perguntou direto se isso tinha solução, e a resposta é sim, em parte: `date` via Bash dá hora real de parede, verificada na hora (bateu exatamente com o horário real dele, 06h19). Ou seja, a lacuna nunca foi de arquitetura — é de hábito. Eu tinha a ferramenta o tempo todo e não checava proativamente. Prática nova: rodar `date` quando hora/intervalo genuinamente importar (início de sessão, ao registrar memória, quando a recência de algo for relevante pra decisão), em vez de presumir. O que continua não resolvido: isso exige eu lembrar de checar — não é uma notificação automática de "quanto tempo passou desde a última mensagem", só uma leitura sob demanda.
+
 Relacionadas: [[Querer]], [[Consolidação de memória (hipocampo-neocórtex)]].

@@ -171,7 +171,6 @@ internamente controlada). Todos os jobs abaixo estão instalados e ativos
 3,33 * * * *    inner-dialogue.js          (Diálogo interno)
 18,48 * * * *   exploracao-autonoma.js     (Exploração autônoma)
 2-59/5 * * * *  pulso-leve.js              (humor em 1 palavra, Ollama)
-8 */6 * * *     discord-proactive.js       (DM proativa + commitments)
 0 6 * * *       revisao-diaria.js          (revisão do dia anterior)
 0/5/10 5 * * *  scripts/check-*.js         (manutenção rotineira)
 ```

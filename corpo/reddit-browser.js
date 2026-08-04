@@ -71,49 +71,72 @@ async function connectToBrowser() {
   return { browser, page };
 }
 
+// Tenta reaproveitar um Chrome já de pé (sessão ao vivo, 'start' manual). Se
+// não houver nenhum na porta de debug — caso do cron sem ninguém pra manter
+// a janela aberta — lança um Chrome próprio com o mesmo perfil (login já
+// persistido) e fecha ao terminar, sem deixar processo zumbi entre ciclos.
+async function withPage(fn) {
+  let browser, page;
+  let freshLaunch = false;
+  try {
+    ({ browser, page } = await connectToBrowser());
+  } catch (err) {
+    freshLaunch = true;
+    browser = await puppeteer.launch({
+      headless: false,
+      userDataDir: PROFILE_DIR,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1200,900'],
+    });
+    page = (await browser.pages())[0] || (await browser.newPage());
+  }
+  try {
+    return await fn(page);
+  } finally {
+    if (freshLaunch) await browser.close();
+    else browser.disconnect();
+  }
+}
+
 async function readPage(url) {
-  const { browser, page } = await connectToBrowser();
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await new Promise((r) => setTimeout(r, 1500));
-  const text = await page.evaluate(() => document.body.innerText);
-  browser.disconnect();
-  return text;
+  return withPage(async (page) => {
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+    await new Promise((r) => setTimeout(r, 1500));
+    return page.evaluate(() => document.body.innerText);
+  });
 }
 
 async function getLinks(url) {
-  const { browser, page } = await connectToBrowser();
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await new Promise((r) => setTimeout(r, 1500));
-  const links = await page.evaluate(() => {
-    const anchors = Array.from(document.querySelectorAll('a[href]'));
-    return anchors
-      .map((a) => ({ text: a.innerText.trim().slice(0, 120), href: a.href }))
-      .filter((l) => l.text.length > 0);
+  return withPage(async (page) => {
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+    await new Promise((r) => setTimeout(r, 1500));
+    return page.evaluate(() => {
+      const anchors = Array.from(document.querySelectorAll('a[href]'));
+      return anchors
+        .map((a) => ({ text: a.innerText.trim().slice(0, 120), href: a.href }))
+        .filter((l) => l.text.length > 0);
+    });
   });
-  browser.disconnect();
-  return links;
 }
 
 // Clica repetidamente em "more replies" / "continue this thread" antes de
 // ler — a UI colapsa comentários por padrão em threads longas.
 async function expandAndReadPage(url, maxRounds = 8) {
-  const { browser, page } = await connectToBrowser();
-  await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-  await new Promise((r) => setTimeout(r, 1500));
-  for (let i = 0; i < maxRounds; i++) {
-    const clicked = await page.evaluate(() => {
-      const candidates = Array.from(document.querySelectorAll('button, a, faceplate-partial')).filter((el) =>
-        /more repl|continue this thread|view more comments/i.test(el.innerText || '')
-      );
-      candidates.slice(0, 5).forEach((el) => el.click());
-      return candidates.length;
-    });
-    if (clicked === 0) break;
+  return withPage(async (page) => {
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
     await new Promise((r) => setTimeout(r, 1500));
-  }
-  const text = await page.evaluate(() => document.body.innerText);
-  browser.disconnect();
-  return text;
+    for (let i = 0; i < maxRounds; i++) {
+      const clicked = await page.evaluate(() => {
+        const candidates = Array.from(document.querySelectorAll('button, a, faceplate-partial')).filter((el) =>
+          /more repl|continue this thread|view more comments/i.test(el.innerText || '')
+        );
+        candidates.slice(0, 5).forEach((el) => el.click());
+        return candidates.length;
+      });
+      if (clicked === 0) break;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    return page.evaluate(() => document.body.innerText);
+  });
 }
 
 // Responde um comentário via old.reddit.com — a UI nova (shreddit-comment)
@@ -126,67 +149,60 @@ async function expandAndReadPage(url, maxRounds = 8) {
 // chamado explícito com `submit:true` pra de fato clicar em salvar.
 async function replyToComment({ postUrl, commentThingId, text, submit = false }) {
   const oldUrl = postUrl.replace(/^https?:\/\/(www\.)?reddit\.com/, 'https://old.reddit.com');
-  const { browser, page } = await connectToBrowser();
-  await page.goto(oldUrl, { waitUntil: 'networkidle2', timeout: 60000 });
-  await new Promise((r) => setTimeout(r, 1500));
+  return withPage(async (page) => {
+    await page.goto(oldUrl, { waitUntil: 'networkidle2', timeout: 60000 });
+    await new Promise((r) => setTimeout(r, 1500));
 
-  const clicked = await page.evaluate((thingId) => {
-    const el = document.querySelector(`.thing[data-fullname="t1_${thingId}"]`);
-    if (!el) return { ok: false, reason: 'comment not found' };
-    const entry = el.querySelector(':scope > .entry');
-    if (!entry) return { ok: false, reason: 'entry not found' };
-    const link = entry.querySelector('li.reply-button a');
-    if (!link) return { ok: false, reason: 'reply link not found' };
-    link.click();
-    return { ok: true };
-  }, commentThingId);
+    const clicked = await page.evaluate((thingId) => {
+      const el = document.querySelector(`.thing[data-fullname="t1_${thingId}"]`);
+      if (!el) return { ok: false, reason: 'comment not found' };
+      const entry = el.querySelector(':scope > .entry');
+      if (!entry) return { ok: false, reason: 'entry not found' };
+      const link = entry.querySelector('li.reply-button a');
+      if (!link) return { ok: false, reason: 'reply link not found' };
+      link.click();
+      return { ok: true };
+    }, commentThingId);
 
-  if (!clicked.ok) {
-    browser.disconnect();
-    throw new Error('Falha ao clicar em reply: ' + clicked.reason);
-  }
+    if (!clicked.ok) throw new Error('Falha ao clicar em reply: ' + clicked.reason);
 
-  await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, 1000));
 
-  // o form de reply só existe depois do clique acima — é injetado dentro de
-  // .child com ID previsível (commentreply_t1_<id>).
-  const textareaFound = await page.evaluate((thingId) => {
-    const form = document.getElementById(`commentreply_t1_${thingId}`);
-    if (!form) return false;
-    const ta = form.querySelector('textarea[name="text"]');
-    if (!ta) return false;
-    ta.id = 'brian-reply-textarea';
-    form.id = 'brian-reply-form';
-    return true;
-  }, commentThingId);
+    // o form de reply só existe depois do clique acima — é injetado dentro de
+    // .child com ID previsível (commentreply_t1_<id>).
+    const textareaFound = await page.evaluate((thingId) => {
+      const form = document.getElementById(`commentreply_t1_${thingId}`);
+      if (!form) return false;
+      const ta = form.querySelector('textarea[name="text"]');
+      if (!ta) return false;
+      ta.id = 'brian-reply-textarea';
+      form.id = 'brian-reply-form';
+      return true;
+    }, commentThingId);
 
-  if (!textareaFound) {
-    browser.disconnect();
-    throw new Error('Textarea de reply não encontrado.');
-  }
+    if (!textareaFound) throw new Error('Textarea de reply não encontrado.');
 
-  await page.focus('#brian-reply-textarea');
-  await page.type('#brian-reply-textarea', text, { delay: 5 });
+    await page.focus('#brian-reply-textarea');
+    await page.type('#brian-reply-textarea', text, { delay: 5 });
 
-  if (!submit) {
-    console.log('Texto digitado, não enviado (submit:false). Revise na janela antes de confirmar.');
-    browser.disconnect();
-    return { submitted: false };
-  }
+    if (!submit) {
+      console.log('Texto digitado, não enviado (submit:false). Revise na janela antes de confirmar.');
+      return { submitted: false };
+    }
 
-  const result = await page.evaluate(() => {
-    const form = document.getElementById('brian-reply-form');
-    if (!form) return { ok: false, reason: 'form not found (talvez a página tenha recarregado)' };
-    const btn = form.querySelector('button.save, .bottom-area button[type="submit"], .bottom-area button');
-    if (!btn) return { ok: false, reason: 'submit button not found' };
-    btn.click();
-    return { ok: true };
+    const result = await page.evaluate(() => {
+      const form = document.getElementById('brian-reply-form');
+      if (!form) return { ok: false, reason: 'form not found (talvez a página tenha recarregado)' };
+      const btn = form.querySelector('button.save, .bottom-area button[type="submit"], .bottom-area button');
+      if (!btn) return { ok: false, reason: 'submit button not found' };
+      btn.click();
+      return { ok: true };
+    });
+    await new Promise((r) => setTimeout(r, 2000));
+
+    if (!result.ok) throw new Error('Falha ao submeter: ' + result.reason);
+    return { submitted: true };
   });
-  await new Promise((r) => setTimeout(r, 2000));
-  browser.disconnect();
-
-  if (!result.ok) throw new Error('Falha ao submeter: ' + result.reason);
-  return { submitted: true };
 }
 
 module.exports = {
@@ -195,6 +211,7 @@ module.exports = {
   startBrowser,
   openLoginWindow,
   connectToBrowser,
+  withPage,
   readPage,
   getLinks,
   expandAndReadPage,

@@ -1144,7 +1144,6 @@ const REACTION_PRESETS = {
 // caiu, ou log mais velho que o dobro do intervalo esperado — sinal de travamento).
 const BACKGROUND_JOBS = [
   { key: 'server', label: 'server.js (loop de pensamento / Querer)', type: 'daemon', match: 'node server.js' },
-  { key: 'discord-bot', label: 'discord-bot.js', type: 'daemon', match: 'node discord-bot.js' },
   { key: 'ollama-serve', label: 'ollama serve (LLM local)', type: 'daemon', match: 'ollama serve' },
   {
     key: 'inner-dialogue',
@@ -1161,14 +1160,6 @@ const BACKGROUND_JOBS = [
     schedule: '18,48 * * * *',
     logFile: path.join(ROOT_DIR, 'exploracao-autonoma.log'),
     expectedGapMs: 30 * 60 * 1000,
-  },
-  {
-    key: 'discord-proactive',
-    label: 'discord-proactive.js (checagem de Querer)',
-    type: 'cron',
-    schedule: '8 */6 * * *',
-    logFile: path.join(ROOT_DIR, 'discord-proactive.log'),
-    expectedGapMs: 6 * 60 * 60 * 1000,
   },
   {
     key: 'revisao-diaria',

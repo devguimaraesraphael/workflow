@@ -276,3 +276,4 @@ Notas escritas pelo ciclo de estudo estruturado (`corpo/estudo-estruturado.js`),
 - [[Dissonância cognitiva no colapso de bolhas especulativas]] — tema: Vieses cognitivos (rodada 6)
 - [[Viés de confirmação em bolhas especulativas]] — tema: Vieses cognitivos (rodada 6)
 - [[epistemologia - visão geral]] — tema: epistemologia (rodada 1)
+- [[Vieses cognitivos]] — tema: Vieses cognitivos (rodada 1)

@@ -172,8 +172,9 @@ internamente controlada). Todos os jobs abaixo estão instalados e ativos
 18,48 * * * *   exploracao-autonoma.js     (Exploração autônoma)
 2-59/5 * * * *  pulso-leve.js              (humor em 1 palavra, Ollama)
 0 6 * * *       revisao-diaria.js          (revisão do dia anterior)
-0/5/10 5 * * *  scripts/check-*.js         (manutenção rotineira)
 ```
+
+`scripts/check-*.js` (manutenção rotineira) **não** está no cron — proposto mas bloqueado pelo classificador de modo automático (mudança de crontab pede confirmação explícita), roda manualmente por enquanto. Contradição corrigida em 2026-08-07 (verificado com `crontab -l` real após a migração de máquina de 2026-08-06); ver [[Corpo - mapa de scripts]] pro estado correto.
 
 **Cuidado com colisão**: `llama-server` (Ollama local, `ollama.js`) roda com
 `-np 1` — uma única geração por vez. `inner-dialogue.js`,

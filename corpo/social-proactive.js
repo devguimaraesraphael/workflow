@@ -6,6 +6,13 @@
 // e o Raphael decidiu não seguir) — este script cobre só o Reddit agora.
 // Ver Brian/hot.md e Brian/Identidade/Querer.md pro contexto completo.
 //
+// QUEBRADO desde 2026-08-06: `reddit-browser.js` (Puppeteer) foi apagado a
+// pedido do Raphael, substituído pelas ferramentas `mcp__claude-in-chrome__*`
+// (Chrome real, sessão interativa). Essas ferramentas não existem fora de uma
+// conversa ao vivo — este ciclo headless (`claude -p`, sem MCP conectado) não
+// tem mais como navegar no Reddit sozinho. Sem substituto ainda; não reativar
+// o cron até decidir um mecanismo novo.
+//
 // Chama o Claude Code real (headless, `claude -p`) numa sessão dedicada,
 // persistida por resume — custo real de API por ciclo, ver COST_LOG_PATH
 // abaixo. A diferença central é que aqui o Claude não só GERA TEXTO — ele mesmo decide

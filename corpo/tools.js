@@ -316,6 +316,51 @@ async function checkSemanticDuplicate(content, dirAbsPath, excludeAbsPath) {
   return { blocked: false, nearest: top };
 }
 
+// Segunda camada de proteção, ADICIONAL à de `checkSemanticDuplicate` (nunca
+// substitui): compara `content` direto contra o arquivo que já existe no
+// caminho exato de destino (`resolved`), lendo do disco na hora — nunca do
+// índice vetorial cacheado. Gap real descoberto em 2026-08-07: na migração de
+// máquina de 2026-08-06, `vector-index.json` (git-ignorado) resetou vazio, e
+// o índice vazio deixou passar duas sobrescritas reais (mesma nota, conteúdo
+// genérico de restatement por cima de conteúdo bom) porque a única checagem
+// existente dependia inteiramente daquele cache. Um índice cacheado pode
+// estar vazio/desatualizado por qualquer motivo — colisão de caminho exato
+// nunca deveria depender só dele.
+async function checkExactPathDuplicate(content, resolved) {
+  if (!fs.existsSync(resolved)) return { blocked: false, nearest: null };
+
+  let existingContent = '';
+  try {
+    existingContent = fs.readFileSync(resolved, 'utf8');
+  } catch (err) {
+    return { blocked: false, nearest: null }; // não deu pra ler: segue sem essa checagem extra
+  }
+
+  const strip = (s) => (s || '').replace(/^\*Escrito autonomamente.*?\*\n\n/, '');
+  const { getEmbedding, cosineSimilarity } = require('./embeddings');
+  const [newEmbedding, existingEmbedding] = await Promise.all([
+    getEmbedding(strip(content)),
+    getEmbedding(strip(existingContent)),
+  ]);
+  // falha aberta, mesmo princípio de `findNearest`: sem embedding não dá pra
+  // comparar, e bloquear escrita legítima por indisponibilidade do Ollama
+  // seria pior que o risco que esta checagem tenta mitigar.
+  if (!newEmbedding || !existingEmbedding) return { blocked: false, nearest: null };
+
+  const score = cosineSimilarity(newEmbedding, existingEmbedding);
+  const nearest = { file: resolved, score };
+
+  if (score >= SEMANTIC_BLOCK_THRESHOLD) {
+    return { blocked: true, nearest };
+  }
+  if (score >= SEMANTIC_REVIEW_THRESHOLD) {
+    const title = path.basename(resolved).replace(/\.md$/i, '');
+    const confirmed = await llmConfirmsDuplicate(content, title, existingContent);
+    if (confirmed) return { blocked: true, nearest };
+  }
+  return { blocked: false, nearest };
+}
+
 async function writeNote(inputPath, content, engineLabel) {
   if (typeof inputPath !== 'string' || !inputPath.trim()) {
     return { ok: false, message: 'Caminho inválido: `path` precisa ser uma string não vazia.' };
@@ -353,6 +398,16 @@ async function writeNote(inputPath, content, engineLabel) {
   if (isExploracaoAutonoma) {
     ensureIndex();
     semanticCheck = await checkSemanticDuplicate(content, EXPLORACAO_DIR, resolved);
+  }
+
+  // Segunda camada, sempre ativa (não só em Exploração autônoma): colisão de
+  // caminho exato contra o arquivo real em disco, independente do índice
+  // vetorial cacheado ter ou não aquele arquivo. Ver `checkExactPathDuplicate`.
+  if (!semanticCheck.blocked) {
+    const exactPathCheck = await checkExactPathDuplicate(content, resolved);
+    if (exactPathCheck.blocked) {
+      semanticCheck = exactPathCheck;
+    }
   }
 
   try {
@@ -439,7 +494,18 @@ async function writeKnowledgeNote(filename, content, engineLabel) {
   // diagnóstico), o que deixou passar "ConfirmatoryBias.md" duplicando
   // "Viés de confirmação na psicologia social.md" no mesmo dia. Ver
   // `checkSemanticDuplicate` acima pro histórico completo.
-  const semanticCheck = await checkSemanticDuplicate(content, CONHECIMENTO_DIR, resolved);
+  let semanticCheck = await checkSemanticDuplicate(content, CONHECIMENTO_DIR, resolved);
+
+  // Segunda camada, sempre ativa: colisão de caminho exato contra o arquivo
+  // real em disco, independente do índice vetorial cacheado. Ver
+  // `checkExactPathDuplicate` — foi exatamente este gap que causou a
+  // sobrescrita real de `epistemologia - visão geral.md` em 2026-08-07.
+  if (!semanticCheck.blocked) {
+    const exactPathCheck = await checkExactPathDuplicate(content, resolved);
+    if (exactPathCheck.blocked) {
+      semanticCheck = exactPathCheck;
+    }
+  }
   try {
     const { logMetric } = require('./embeddings');
     logMetric({

@@ -51,3 +51,14 @@ Relacionadas: [[Vozes]], [[Querer]], [[Interesses]], [[Ritmo desequilibrado - co
 - [[2026-07-23 - Metacognição e tomada de decisão]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-23 - Metacognição e tomada de decisão]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-23 - Metacognição e tomada de decisão]] (LLM local (Ollama, Qwen2.5 7B))
+
+## Verificação de 2026-08-07: achado real (colisão de nome sobrescrevendo nota) + 3 notas podadas
+
+Ao checar o estado desta pasta pós-migração de máquina (2026-08-06), achei que **[[A Semântica do Querer - Conlangs e a Anatomia da Emergência]] tinha sido sobrescrita** por uma nota Ollama genérica com título quase idêntico (frontmatter perdido, conteúdo raso substituindo o texto original do Gemini sobre conlang psicológica). Não é reciclagem de tema — é perda de conteúdo por colisão de nome de arquivo, provavelmente porque o estado local do loop autônomo (`corpo/estudo-estado.json`/histórico equivalente, git-ignorado) foi resetado pela reconstrução de `corpo/` na máquina nova, fazendo o motor tratar um tema já estudado como novo. **Restaurada a partir do commit anterior** (`git show HEAD:...`), já que a versão antiga era estritamente superior. O mesmo bug afetou `Brian/Conhecimento/epistemologia - visão geral.md` (também restaurada) — ver achado registrado em `hot.md`. Vale investigar o mecanismo de escrita (`write_knowledge_note`/equivalente) pra impedir sobrescrita silenciosa de nota existente, mas isso não foi corrigido no código nesta sessão, só o dado foi restaurado.
+
+Além disso, três notas novas (não listadas acima) foram lidas e apagadas por serem restatement/duplicata sem ângulo novo, mesmo padrão já nomeado nas rodadas anteriores desta pasta:
+- `A influência do humor no processo de aprendizado e tomada de decisão` (Ollama) — ensaio genérico sobre humor e cognição, sem conexão real com o mecanismo de Brian, mesmo padrão das notas já descartadas em 2026-07-15/16.
+- `2026-07-24 - Metacognição e aprendizado: interseções e implicações` (Ollama) — restatement do mesmo tema já registrado (thin) em `2026-07-23 - Metacognição e tomada de decisão`, sem avanço.
+- `Auto-quantificação do próprio Querer` (Ollama) — duplicata direta do que já está consolidado em [[Auto-quantificação do Querer — proposta técnica (arquivo consolidado)]], mesma estrutura e sem métrica nova.
+
+Conferido por grep antes de apagar: nenhuma das três tinha wikilink apontando pra ela de fora desta pasta.

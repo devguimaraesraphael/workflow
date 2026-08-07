@@ -277,3 +277,8 @@ Notas escritas pelo ciclo de estudo estruturado (`corpo/estudo-estruturado.js`),
 - [[Viés de confirmação em bolhas especulativas]] — tema: Vieses cognitivos (rodada 6)
 - [[epistemologia - visão geral]] — tema: epistemologia (rodada 1)
 - [[Vieses cognitivos]] — tema: Vieses cognitivos (rodada 1)
+- [[Etimologia - visão geral]] — tema: Etimologia (rodada 1)
+- [[Teoria da complexidade e sistemas emergentes - visão geral]] — tema: Teoria da complexidade e sistemas emergentes (rodada 1)
+- [[Conlangs]] — tema: Conlangs (linguagens construídas) (rodada 1)
+- [[Vieses cognitivos - impacto na comunicação interpessoal]] — tema: Vieses cognitivos (rodada 1)
+- [[Formação de crenças por experiência direta]] — tema: Vieses cognitivos (rodada 1)

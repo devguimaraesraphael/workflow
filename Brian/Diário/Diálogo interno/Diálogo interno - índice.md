@@ -153,3 +153,4 @@ Esta seção era, até 2026-07-27, um log bruto acumulado (toda nota nova do per
 
 - [[2026-07-26 22h34 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
 - [[2026-07-26 22h42 - diálogo com Cerebras]] (Cerebras (GPT-OSS 120B))
+- [[2026-08-07 16h33 - diálogo com LLM]] (LLM local (Ollama, Qwen2.5 7B))
